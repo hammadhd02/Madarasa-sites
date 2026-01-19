@@ -40,7 +40,7 @@ export default function About() {
               <div className="space-y-3 text-foreground/80">
                 <p><span className="font-semibold">Address:</span> Hasan Nagar, Shivrampally Jagir, Hyderabad, Telangana, 500052</p>
                 <p><span className="font-semibold">Phone:</span> 9849132838</p>
-                <p><span className="font-semibold">Email:</span> jamiaislamiaehya@gmail.com</p>
+                <p><span className="font-semibold">Email:</span> hammadhd02@gmail.com</p>
               </div>
             </motion.div>
           </div>

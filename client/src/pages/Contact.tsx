@@ -96,7 +96,7 @@ export default function Contact() {
                   <div>
                     <h4 className="font-bold text-lg">Email Us</h4>
                     <p className="text-primary-foreground/80">
-                      jamiaislamiaehya@gmail.com
+                      hammadhd02@gmail.com
                     </p>
                   </div>
                 </div>
