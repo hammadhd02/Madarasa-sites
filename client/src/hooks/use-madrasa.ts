@@ -47,6 +47,17 @@ export function useTeachers() {
   });
 }
 
+export function useDailyInspirations() {
+  return useQuery({
+    queryKey: [api.inspirations.list.path],
+    queryFn: async () => {
+      const res = await fetch(api.inspirations.list.path);
+      if (!res.ok) throw new Error("Failed to fetch inspirations");
+      return api.inspirations.list.responses[200].parse(await res.json());
+    },
+  });
+}
+
 // === MUTATION HOOKS ===
 
 export function useContactMutation() {

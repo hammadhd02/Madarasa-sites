@@ -1,16 +1,18 @@
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useAnnouncements } from "@/hooks/use-madrasa";
+import { useAnnouncements, useDailyInspirations } from "@/hooks/use-madrasa";
 import { Link } from "wouter";
 import { ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck, Book, Bell } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
   const { data: announcements, isLoading } = useAnnouncements();
+  const { data: inspirations } = useDailyInspirations();
 
   return (
     <Layout>
@@ -73,6 +75,39 @@ export default function Home() {
                 <span className="text-sm font-semibold text-primary">{shortcut.label}</span>
               </div>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Daily Inspirations (Dua & Hadith) */}
+      <section className="mb-16">
+        <SectionHeader 
+          title="Dua & Hadith" 
+          subtitle="Daily spiritual nourishment from sacred sources."
+          centered
+        />
+        <div className="grid md:grid-cols-2 gap-8">
+          {inspirations?.map((item) => (
+            <Card key={item.id} className="border-border/50 shadow-sm hover:shadow-md transition-shadow duration-300 bg-secondary/10">
+              <CardHeader className="pb-2">
+                <div className="flex items-center justify-between">
+                  <Badge variant="outline" className="capitalize bg-primary/5 text-primary border-primary/20">
+                    {item.type}
+                  </Badge>
+                  <span className="text-xs text-muted-foreground font-medium">{item.source}</span>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xl font-serif text-primary mb-4 leading-relaxed">
+                  "{item.content}"
+                </p>
+                {item.translation && (
+                  <p className="text-muted-foreground italic border-t border-border/50 pt-4">
+                    {item.translation}
+                  </p>
+                )}
+              </CardContent>
+            </Card>
           ))}
         </div>
       </section>

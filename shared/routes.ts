@@ -75,6 +75,15 @@ export const api = {
       },
     },
   },
+  inspirations: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/inspirations',
+      responses: {
+        200: z.array(z.custom<typeof dailyInspirations.$inferSelect>()),
+      },
+    },
+  },
 };
 
 // === HELPERS ===

@@ -43,6 +43,14 @@ export const contactMessages = pgTable("contact_messages", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+export const dailyInspirations = pgTable("daily_inspirations", {
+  id: serial("id").primaryKey(),
+  type: text("type").notNull(), // "dua" or "hadith"
+  content: text("content").notNull(),
+  source: text("source"),
+  translation: text("translation"),
+});
+
 // === INSERT SCHEMAS ===
 
 export const insertAnnouncementSchema = createInsertSchema(announcements).omit({ id: true, date: true });
@@ -50,6 +58,7 @@ export const insertEventSchema = createInsertSchema(events).omit({ id: true });
 export const insertCourseSchema = createInsertSchema(courses).omit({ id: true });
 export const insertTeacherSchema = createInsertSchema(teachers).omit({ id: true });
 export const insertContactMessageSchema = createInsertSchema(contactMessages).omit({ id: true, createdAt: true });
+export const insertDailyInspirationSchema = createInsertSchema(dailyInspirations).omit({ id: true });
 
 // === TYPES ===
 
@@ -67,3 +76,6 @@ export type InsertTeacher = z.infer<typeof insertTeacherSchema>;
 
 export type ContactMessage = typeof contactMessages.$inferSelect;
 export type InsertContactMessage = z.infer<typeof insertContactMessageSchema>;
+
+export type DailyInspiration = typeof dailyInspirations.$inferSelect;
+export type InsertDailyInspiration = z.infer<typeof insertDailyInspirationSchema>;

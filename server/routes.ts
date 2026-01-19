@@ -50,6 +50,12 @@ export async function registerRoutes(
     }
   });
 
+  // Daily Inspirations
+  app.get(api.inspirations.list.path, async (req, res) => {
+    const data = await storage.getDailyInspirations();
+    res.json(data);
+  });
+
   await seedDatabase();
 
   return httpServer;
@@ -149,6 +155,34 @@ async function seedDatabase() {
       role: "Hadith Scholar",
       bio: "Researcher and lecturer in the science of Hadith.",
       imageUrl: "https://placehold.co/400x400?text=UK"
+    });
+  }
+
+  const existingInspirations = await storage.getDailyInspirations();
+  if (existingInspirations.length === 0) {
+    await storage.createDailyInspiration({
+      type: "hadith",
+      content: "The best among you are those who learn the Quran and teach it.",
+      source: "Sahih Bukhari",
+      translation: "Tum mein se behtareen woh hai jo Quran seekhe aur sikhaye."
+    });
+    await storage.createDailyInspiration({
+      type: "hadith",
+      content: "Seeking knowledge is an obligation upon every Muslim.",
+      source: "Sunan Ibn Majah",
+      translation: "Ilm haasil karna har Musalman par farz hai."
+    });
+    await storage.createDailyInspiration({
+      type: "dua",
+      content: "Rabbi Zidni Ilma",
+      source: "Quran 20:114",
+      translation: "O my Lord, increase me in knowledge."
+    });
+    await storage.createDailyInspiration({
+      type: "dua",
+      content: "Allahumma inni as'aluka 'ilman nafi'an",
+      source: "Sunan Ibn Majah",
+      translation: "O Allah, I ask You for knowledge that is of benefit."
     });
   }
 }

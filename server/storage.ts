@@ -1,33 +1,27 @@
 import { 
-  announcements, events, courses, teachers, contactMessages,
+  announcements, events, courses, teachers, contactMessages, dailyInspirations,
   type Announcement, type InsertAnnouncement,
   type Event, type InsertEvent,
   type Course, type InsertCourse,
   type Teacher, type InsertTeacher,
-  type ContactMessage, type InsertContactMessage
+  type ContactMessage, type InsertContactMessage,
+  type DailyInspiration, type InsertDailyInspiration
 } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  // Announcements
   getAnnouncements(): Promise<Announcement[]>;
   createAnnouncement(announcement: InsertAnnouncement): Promise<Announcement>;
-
-  // Events
   getEvents(): Promise<Event[]>;
   createEvent(event: InsertEvent): Promise<Event>;
-
-  // Courses
   getCourses(): Promise<Course[]>;
   createCourse(course: InsertCourse): Promise<Course>;
-
-  // Teachers
   getTeachers(): Promise<Teacher[]>;
   createTeacher(teacher: InsertTeacher): Promise<Teacher>;
-
-  // Contact
   createContactMessage(message: InsertContactMessage): Promise<ContactMessage>;
+  getDailyInspirations(): Promise<DailyInspiration[]>;
+  createDailyInspiration(inspiration: InsertDailyInspiration): Promise<DailyInspiration>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -69,6 +63,15 @@ export class DatabaseStorage implements IStorage {
 
   async createContactMessage(message: InsertContactMessage): Promise<ContactMessage> {
     const [newItem] = await db.insert(contactMessages).values(message).returning();
+    return newItem;
+  }
+
+  async getDailyInspirations(): Promise<DailyInspiration[]> {
+    return await db.select().from(dailyInspirations);
+  }
+
+  async createDailyInspiration(inspiration: InsertDailyInspiration): Promise<DailyInspiration> {
+    const [newItem] = await db.insert(dailyInspirations).values(inspiration).returning();
     return newItem;
   }
 }
