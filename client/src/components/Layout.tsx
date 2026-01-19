@@ -134,8 +134,8 @@ export function Layout({ children }: LayoutProps) {
           <div>
             <h4 className="font-serif text-lg font-bold mb-4 text-accent">Contact</h4>
             <ul className="space-y-2 text-primary-foreground/80">
-              <li>Jamia Islamia Road</li>
-              <li>Knowledge City</li>
+              <li>Hasan Nagar, Shivrampally Jagir</li>
+              <li>Hyderabad, Telangana, 500052</li>
               <li>info@jamia-islamia-ehya.edu</li>
               <li>(555) 123-4567</li>
             </ul>
