@@ -37,6 +37,9 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
+            <div className="inline-flex items-center gap-2 bg-accent/20 backdrop-blur-sm px-4 py-2 rounded-full text-accent-foreground mb-6 border border-accent/30">
+              <span className="text-sm font-bold uppercase tracking-wider">Contact Us: 9849132838</span>
+            </div>
             <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">
               Jamia Islamia Ehya-ul-Uloom niswa
             </h1>
@@ -87,36 +90,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Daily Inspirations (Dua & Hadith) */}
+      {/* Featured Section: Founder & Student Success */}
       <section className="mb-16">
-        <SectionHeader 
-          title="Dua & Hadith" 
-          subtitle="Daily spiritual nourishment from sacred sources."
-          centered
-        />
-        <div className="grid md:grid-cols-2 gap-8">
-          {inspirations?.map((item) => (
-            <Card key={item.id} className="border-border/50 shadow-sm hover:shadow-md transition-shadow duration-300 bg-secondary/10">
-              <CardHeader className="pb-2">
-                <div className="flex items-center justify-between">
-                  <Badge variant="outline" className="capitalize bg-primary/5 text-primary border-primary/20">
-                    {item.type}
-                  </Badge>
-                  <span className="text-xs text-muted-foreground font-medium">{item.source}</span>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xl font-serif text-primary mb-4 leading-relaxed">
-                  "{item.content}"
-                </p>
-                {item.translation && (
-                  <p className="text-muted-foreground italic border-t border-border/50 pt-4">
-                    {item.translation}
-                  </p>
-                )}
-              </CardContent>
-            </Card>
-          ))}
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="space-y-6"
+          >
+            <h2 className="text-3xl font-serif font-bold text-primary">Our Legacy & Founder</h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jamia</span>, our Madrasa has been a beacon of light since 1991. 
+              Under his visionary leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>, spreading the message of Islam across the globe.
+            </p>
+            <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+              <h4 className="font-bold text-primary mb-2">Current Strength</h4>
+              <p className="text-muted-foreground">Currently, we have approximately <span className="font-bold text-primary">150 students</span> pursuing their education in a nurturing environment.</p>
+            </div>
+            <p className="text-muted-foreground">
+              We are dedicated to helping poor students by providing them with free education and essential resources, ensuring that sacred knowledge is accessible to everyone regardless of their financial background.
+            </p>
+          </motion.div>
+          <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-video md:aspect-auto md:h-full">
+            <img src={banner2} alt="Students studying" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-primary/10" />
+          </div>
         </div>
       </section>
 

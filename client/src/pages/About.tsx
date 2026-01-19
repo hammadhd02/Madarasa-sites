@@ -58,10 +58,13 @@ export default function About() {
               <div className="p-8 md:p-12 flex flex-col justify-center">
                 <h3 className="text-2xl font-serif font-bold text-primary mb-4">Our History</h3>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Founded in 1991, Jamia Islamia Ehya-ul-Uloom niswa began as a small weekend school in a local community center. Through the dedication of our teachers and the support of our community, we have grown into a full-time institution serving hundreds of students.
+                  Founded in 1991 by <span className="font-bold">Mufti Imamuddin Jamia</span>, Jamia Islamia Ehya-ul-Uloom niswa began as a visionary effort to empower girls through sacred knowledge. Over the decades, we have evolved into a distinguished institution where many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>.
+                </p>
+                <p className="text-muted-foreground leading-relaxed mb-6">
+                  Currently, our Madrasa is home to approximately <span className="font-bold">150 students</span>. We are deeply committed to social service, providing free education and support to poor students, ensuring that financial barriers never stand in the way of spiritual and academic growth.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Over the years, we have expanded our curriculum to include Quranic memorization, Arabic language, Fiqh, and contemporary Islamic studies, always maintaining our core values of sincerity (Ikhlas) and excellence (Ihsan).
+                  Our curriculum has expanded significantly over the years, yet we remain steadfast in our core mission of nurturing character (Akhlaq) and excellence (Ihsan) under the guidance of our founder.
                 </p>
               </div>
             </div>
