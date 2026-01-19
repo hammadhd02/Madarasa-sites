@@ -90,6 +90,61 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Miracles of Islam Section */}
+      <section className="mb-16">
+        <SectionHeader 
+          title="Miracles of Islam" 
+          subtitle="Divine signs that strengthen our faith and connection with Allah."
+          centered
+        />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {[
+            { 
+              title: "The Splitting of the Moon", 
+              desc: "A profound miracle performed by Prophet Muhammad (SAW) when the moon was split by divine will.", 
+              icon: "🌙" 
+            },
+            { 
+              title: "The Ark of Nooh (AS)", 
+              desc: "The saving of the believers and pairs of animals through the divine command given to Nooh (AS).", 
+              icon: "🚢" 
+            },
+            { 
+              title: "Water from the Fingers", 
+              desc: "Pure water gushing from the fingers of the Prophet (SAW) to quench the thirst of thousands.", 
+              icon: "💧" 
+            },
+            { 
+              title: "Fire turned Cool", 
+              desc: "Allah commanded the fire to be cool and safe for Prophet Ibrahim (AS) when he was cast into it.", 
+              icon: "🔥" 
+            },
+            { 
+              title: "The Quran", 
+              desc: "The ultimate and living miracle of Islam, preserved perfectly in its original form for over 1400 years.", 
+              icon: "📖" 
+            },
+            { 
+              title: "Miraculous Provision", 
+              desc: "The divine table spread sent down for the disciples of Isa (AS) and the provision of Maryam (AS).", 
+              icon: "🍱" 
+            }
+          ].map((miracle, idx) => (
+            <Card key={idx} className="hover-elevate bg-card border-border/50 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl overflow-hidden">
+              <CardHeader className="text-center pt-8">
+                <div className="text-4xl mb-4">{miracle.icon}</div>
+                <CardTitle className="font-serif text-xl text-primary">{miracle.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-center pb-8">
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {miracle.desc}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
       {/* Featured Section: Founder & Student Success */}
       <section className="mb-16">
         <div className="grid md:grid-cols-2 gap-8 items-center">
