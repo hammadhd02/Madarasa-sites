@@ -36,10 +36,12 @@ export default function About() {
               whileHover={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              <h3 className="text-2xl font-serif font-bold text-primary mb-4">Our Vision</h3>
-              <p className="text-foreground/80 leading-relaxed">
-                A community illuminated by knowledge and character, where every student becomes a beacon of light for their families and society at large.
-              </p>
+              <h3 className="text-2xl font-serif font-bold text-primary mb-4">Contact Information</h3>
+              <div className="space-y-3 text-foreground/80">
+                <p><span className="font-semibold">Address:</span> Hasan Nagar, Shivrampally Jagir, Hyderabad, Telangana, 500052</p>
+                <p><span className="font-semibold">Phone:</span> 9849132838</p>
+                <p><span className="font-semibold">Email:</span> jamiaislamiaehya@gmail.com</p>
+              </div>
             </motion.div>
           </div>
 

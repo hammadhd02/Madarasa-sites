@@ -83,8 +83,8 @@ export default function Contact() {
                   <div>
                     <h4 className="font-bold text-lg">Visit Us</h4>
                     <p className="text-primary-foreground/80">
-                      123 Wisdom Street<br />
-                      Knowledge City, KC 54321
+                      Hasan Nagar, Shivrampally Jagir<br />
+                      Hyderabad, Telangana, 500052
                     </p>
                   </div>
                 </div>
@@ -96,7 +96,7 @@ export default function Contact() {
                   <div>
                     <h4 className="font-bold text-lg">Email Us</h4>
                     <p className="text-primary-foreground/80">
-                      info@alhidayah-madrasa.com
+                      jamiaislamiaehya@gmail.com
                     </p>
                   </div>
                 </div>
@@ -108,7 +108,7 @@ export default function Contact() {
                   <div>
                     <h4 className="font-bold text-lg">Call Us</h4>
                     <p className="text-primary-foreground/80">
-                      (555) 123-4567
+                      9849132838
                     </p>
                   </div>
                 </div>

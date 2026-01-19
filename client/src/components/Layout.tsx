@@ -136,7 +136,7 @@ export function Layout({ children }: LayoutProps) {
             <ul className="space-y-2 text-primary-foreground/80">
               <li>Hasan Nagar, Shivrampally Jagir</li>
               <li>Hyderabad, Telangana, 500052</li>
-              <li>info@jamia-islamia-ehya.edu</li>
+              <li>jamiaislamiaehya@gmail.com</li>
               <li>9849132838</li>
             </ul>
           </div>
