@@ -11,6 +11,7 @@ interface LayoutProps {
 const navItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/about", label: "About Us", icon: BookOpen },
+  { href: "/knowledge", label: "Knowledge Hub", icon: Sparkles },
   { href: "/courses", label: "Courses", icon: GraduationCap },
   { href: "/events", label: "Events", icon: Calendar },
   { href: "/teachers", label: "Teachers", icon: Users },
