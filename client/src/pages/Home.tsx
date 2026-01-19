@@ -1,0 +1,110 @@
+import { Layout } from "@/components/Layout";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useAnnouncements } from "@/hooks/use-madrasa";
+import { Link } from "wouter";
+import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { SectionHeader } from "@/components/SectionHeader";
+import { format } from "date-fns";
+import { motion } from "framer-motion";
+
+export default function Home() {
+  const { data: announcements, isLoading } = useAnnouncements();
+
+  return (
+    <Layout>
+      {/* Hero Section */}
+      <section className="relative py-12 md:py-24 overflow-hidden rounded-3xl bg-primary text-primary-foreground mb-16 shadow-2xl">
+        {/* Abstract Pattern Overlay */}
+        <div className="absolute inset-0 opacity-10" 
+             style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }}>
+        </div>
+        
+        <div className="container relative z-10 px-6 mx-auto flex flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">
+              Seek Knowledge from <br/>
+              <span className="text-accent">Cradle to Grave</span>
+            </h1>
+            <p className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed">
+              Welcome to Al-Hidayah Madrasa. A sanctuary for learning, spiritual growth, and community building. Join us on a journey of discovery.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/courses">
+                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 text-lg px-8 py-6 rounded-xl shadow-lg hover:shadow-xl transition-all">
+                  Explore Courses
+                </Button>
+              </Link>
+              <Link href="/contact">
+                <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10 text-lg px-8 py-6 rounded-xl">
+                  Contact Us
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Announcements Section */}
+      <section className="mb-16">
+        <SectionHeader 
+          title="Latest Announcements" 
+          subtitle="Stay updated with the latest news and updates from our administration."
+          centered
+        />
+
+        {isLoading ? (
+          <div className="grid md:grid-cols-2 gap-6">
+            {[1, 2].map((i) => (
+              <div key={i} className="h-48 bg-muted rounded-2xl animate-pulse" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {announcements?.length === 0 ? (
+              <div className="col-span-full text-center py-12 bg-secondary/30 rounded-2xl border border-dashed border-secondary-foreground/20">
+                <p className="text-muted-foreground">No announcements at the moment.</p>
+              </div>
+            ) : (
+              announcements?.map((announcement) => (
+                <Card key={announcement.id} className="border-border/50 shadow-sm hover:shadow-md transition-shadow duration-300">
+                  <CardHeader>
+                    <div className="flex items-center gap-2 text-sm text-accent font-medium mb-2">
+                      <Calendar className="h-4 w-4" />
+                      {announcement.date ? format(new Date(announcement.date), 'MMMM d, yyyy') : 'Recent'}
+                    </div>
+                    <CardTitle className="font-serif text-xl text-primary">{announcement.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground line-clamp-3 leading-relaxed">
+                      {announcement.content}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* Features/Values Section */}
+      <section className="grid md:grid-cols-3 gap-8 mb-16">
+        {[
+          { title: "Qualified Teachers", desc: "Learn from experienced educators with deep knowledge of Islamic sciences.", icon: "👨‍🏫" },
+          { title: "Holistic Curriculum", desc: "A balanced approach combining traditional wisdom with modern relevance.", icon: "📚" },
+          { title: "Community Focus", desc: "Building strong bonds through brotherhood, sisterhood, and service.", icon: "🤝" }
+        ].map((feature, idx) => (
+          <div key={idx} className="bg-card p-8 rounded-2xl border border-border/50 shadow-sm text-center hover:-translate-y-1 transition-transform duration-300">
+            <div className="text-4xl mb-4">{feature.icon}</div>
+            <h3 className="font-serif text-xl font-bold text-primary mb-3">{feature.title}</h3>
+            <p className="text-muted-foreground">{feature.desc}</p>
+          </div>
+        ))}
+      </section>
+    </Layout>
+  );
+}
