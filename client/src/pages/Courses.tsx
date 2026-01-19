@@ -14,7 +14,7 @@ export default function Courses() {
     <Layout>
       <SectionHeader 
         title="Our Courses" 
-        subtitle="Comprehensive Islamic education for all age groups."
+        subtitle="Comprehensive Islamic education."
       />
 
       {isLoading ? (
@@ -29,11 +29,6 @@ export default function Courses() {
             <Card key={course.id} className="flex flex-col h-full border-border/50 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 rounded-2xl overflow-hidden group">
               <div className="h-2 bg-primary group-hover:bg-accent transition-colors duration-500" />
               <CardHeader>
-                <div className="flex justify-between items-start mb-2">
-                  <Badge variant="secondary" className="bg-secondary text-primary hover:bg-secondary/80">
-                    {course.ageGroup}
-                  </Badge>
-                </div>
                 <CardTitle className="font-serif text-2xl text-primary">{course.title}</CardTitle>
               </CardHeader>
               <CardContent className="flex-1">
@@ -44,10 +39,6 @@ export default function Courses() {
                   <div className="flex items-center gap-3 text-sm text-foreground/80">
                     <Clock className="h-4 w-4 text-accent" />
                     <span>{course.schedule}</span>
-                  </div>
-                  <div className="flex items-center gap-3 text-sm text-foreground/80">
-                    <Users className="h-4 w-4 text-accent" />
-                    <span>Age: {course.ageGroup}</span>
                   </div>
                 </div>
               </CardContent>

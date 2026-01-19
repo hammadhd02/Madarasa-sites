@@ -67,44 +67,37 @@ async function seedDatabase() {
     await storage.createCourse({
       title: "Hifz",
       description: "Comprehensive Quran memorization program.",
-      ageGroup: "8-18 years",
-      schedule: "Mon-Fri, 4 PM - 7 PM"
+      schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "Hadith Studies",
       description: "Deep dive into the Prophetic traditions and their applications.",
-      ageGroup: "15+ years",
-      schedule: "Sat-Sun, 10 AM - 1 PM"
+      schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "Hindi Language",
       description: "Learning to read, write, and speak Hindi fluently.",
-      ageGroup: "All Ages",
-      schedule: "Mon-Wed, 3 PM - 4 PM"
+      schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "English Literacy",
       description: "Basic to advanced English language skills.",
-      ageGroup: "School Kids",
-      schedule: "Tue-Thu, 3 PM - 4 PM"
+      schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "Arabic Language",
       description: "Mastering Arabic grammar and conversation.",
-      ageGroup: "All Ages",
-      schedule: "Daily, 5 PM - 6 PM"
+      schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "Mathematics",
       description: "Foundational and advanced mathematical concepts.",
-      ageGroup: "6-15 years",
-      schedule: "Mon-Fri, 2 PM - 3 PM"
+      schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "Tazweed",
       description: "Perfecting Quranic pronunciation and phonology.",
-      ageGroup: "Beginners",
-      schedule: "Sat-Sun, 2 PM - 4 PM"
+      schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
   }
 
@@ -151,10 +144,10 @@ async function seedDatabase() {
       imageUrl: "https://placehold.co/400x400?text=MA"
     });
     await storage.createTeacher({
-      name: "Ustadh Khalid",
+      name: "Afreen",
       role: "Hadith Scholar",
       bio: "Researcher and lecturer in the science of Hadith.",
-      imageUrl: "https://placehold.co/400x400?text=UK"
+      imageUrl: "https://placehold.co/400x400?text=AF"
     });
   }
 
