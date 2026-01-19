@@ -1,6 +1,6 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, BookOpen, GraduationCap, Calendar, Users, Mail, Home } from "lucide-react";
+import { Menu, X, BookOpen, GraduationCap, Calendar, Users, Mail, Home, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
