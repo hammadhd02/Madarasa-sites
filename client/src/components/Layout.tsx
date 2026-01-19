@@ -33,7 +33,7 @@ export function Layout({ children }: LayoutProps) {
               <BookOpen className="h-6 w-6" />
             </div>
             <span className="font-serif text-xl font-bold text-primary tracking-tight">
-              Al-Hidayah Madrasa
+              Jamia Islamia Ehya-ul-Uloom niswa
             </span>
           </Link>
 
@@ -112,10 +112,10 @@ export function Layout({ children }: LayoutProps) {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <BookOpen className="h-6 w-6 text-accent" />
-              <h3 className="font-serif text-xl font-bold">Al-Hidayah</h3>
+              <h3 className="font-serif text-xl font-bold">Jamia Islamia</h3>
             </div>
             <p className="text-primary-foreground/80 leading-relaxed">
-              Nurturing hearts and minds with sacred knowledge and spiritual growth. 
+              Jamia Islamia Ehya-ul-Uloom niswa: Nurturing hearts and minds with sacred knowledge and spiritual growth. 
               Join our community of learners.
             </p>
           </div>
@@ -134,15 +134,15 @@ export function Layout({ children }: LayoutProps) {
           <div>
             <h4 className="font-serif text-lg font-bold mb-4 text-accent">Contact</h4>
             <ul className="space-y-2 text-primary-foreground/80">
-              <li>123 Wisdom Street</li>
-              <li>Knowledge City, KC 54321</li>
-              <li>info@alhidayah-madrasa.com</li>
+              <li>Jamia Islamia Road</li>
+              <li>Knowledge City</li>
+              <li>info@jamia-islamia-ehya.edu</li>
               <li>(555) 123-4567</li>
             </ul>
           </div>
         </div>
         <div className="container mx-auto px-4 mt-8 pt-8 border-t border-primary-foreground/20 text-center text-sm text-primary-foreground/60">
-          © {new Date().getFullYear()} Al-Hidayah Madrasa. All rights reserved.
+          © {new Date().getFullYear()} Jamia Islamia Ehya-ul-Uloom niswa. All rights reserved.
         </div>
       </footer>
     </div>

@@ -27,11 +27,10 @@ export default function Home() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">
-              Seek Knowledge from <br/>
-              <span className="text-accent">Cradle to Grave</span>
+              Jamia Islamia Ehya-ul-Uloom niswa
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed">
-              Welcome to Al-Hidayah Madrasa. A sanctuary for learning, spiritual growth, and community building. Join us on a journey of discovery.
+              Welcome to Jamia Islamia Ehya-ul-Uloom niswa. A sanctuary for learning, spiritual growth, and community building. Join us on a journey of discovery.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/courses">
