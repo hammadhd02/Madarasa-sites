@@ -135,7 +135,7 @@ async function seedDatabase() {
     await storage.createTeacher({
       name: "Mufti Imamuddin",
       role: "Jamia-Hifz & Tazweed Instructor",
-      bio: "Expert in Quranic memorization and the science of Tajweed.",
+      bio: "Expert in Quranic memorization and the science of Tajweed. Contact: 9849132838",
       imageUrl: "https://placehold.co/400x400?text=MI"
     });
     await storage.createTeacher({

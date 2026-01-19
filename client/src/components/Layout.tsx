@@ -137,7 +137,7 @@ export function Layout({ children }: LayoutProps) {
               <li>Hasan Nagar, Shivrampally Jagir</li>
               <li>Hyderabad, Telangana, 500052</li>
               <li>info@jamia-islamia-ehya.edu</li>
-              <li>(555) 123-4567</li>
+              <li>9849132838</li>
             </ul>
           </div>
         </div>

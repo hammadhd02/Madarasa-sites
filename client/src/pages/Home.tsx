@@ -9,6 +9,9 @@ import { format } from "date-fns";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import banner1 from "@assets/IMG_20260119_132317_1768813893139.jpg";
+import banner2 from "@assets/IMG_20260119_132256_1768813893177.jpg";
+import banner3 from "@assets/IMG_20260119_132242_1768813893243.jpg";
 
 export default function Home() {
   const { data: announcements, isLoading } = useAnnouncements();
@@ -18,12 +21,17 @@ export default function Home() {
     <Layout>
       {/* Hero Section */}
       <section className="relative py-12 md:py-24 overflow-hidden rounded-3xl bg-primary text-primary-foreground mb-16 shadow-2xl">
-        {/* Abstract Pattern Overlay */}
-        <div className="absolute inset-0 opacity-10" 
-             style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }}>
+        {/* Background Images Overlay */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-primary/80 z-10" />
+          <div className="grid grid-cols-3 h-full opacity-40">
+            <img src={banner1} alt="Madrasa Banner 1" className="w-full h-full object-cover" />
+            <img src={banner2} alt="Madrasa Banner 2" className="w-full h-full object-cover" />
+            <img src={banner3} alt="Madrasa Banner 3" className="w-full h-full object-cover" />
+          </div>
         </div>
         
-        <div className="container relative z-10 px-6 mx-auto flex flex-col items-center text-center">
+        <div className="container relative z-20 px-6 mx-auto flex flex-col items-center text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

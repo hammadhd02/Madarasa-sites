@@ -58,7 +58,7 @@ export default function About() {
               <div className="p-8 md:p-12 flex flex-col justify-center">
                 <h3 className="text-2xl font-serif font-bold text-primary mb-4">Our History</h3>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Founded in 2010, Jamia Islamia Ehya-ul-Uloom niswa began as a small weekend school in a local community center. Through the dedication of our teachers and the support of our community, we have grown into a full-time institution serving hundreds of students.
+                  Founded in 1991, Jamia Islamia Ehya-ul-Uloom niswa began as a small weekend school in a local community center. Through the dedication of our teachers and the support of our community, we have grown into a full-time institution serving hundreds of students.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
                   Over the years, we have expanded our curriculum to include Quranic memorization, Arabic language, Fiqh, and contemporary Islamic studies, always maintaining our core values of sincerity (Ikhlas) and excellence (Ihsan).
