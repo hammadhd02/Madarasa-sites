@@ -74,7 +74,7 @@ export default function Home() {
             { label: "Teachers", icon: Users, href: "/teachers", color: "bg-blue-500" },
             { label: "Classes", icon: GraduationCap, href: "/courses", color: "bg-green-500" },
             { label: "Attendance", icon: ClipboardCheck, href: "/contact", color: "bg-orange-500" },
-            { label: "Dua & Hadith", icon: Book, href: "/about", color: "bg-purple-500" },
+            { label: "About Us", icon: Book, href: "/about", color: "bg-purple-500" },
             { label: "Announcements", icon: Bell, href: "/", color: "bg-red-500" },
             { label: "Prayer Times", icon: Clock, href: "/", color: "bg-teal-500" },
           ].map((shortcut, idx) => (
@@ -87,6 +87,61 @@ export default function Home() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* Daily Inspiration Section */}
+      <section className="mb-16">
+        <SectionHeader 
+          title="Daily Inspiration" 
+          subtitle="Ahadith and Supplications to illuminate your day with knowledge and faith."
+          centered
+        />
+        <div className="grid md:grid-cols-2 gap-8">
+          <Card className="hover-elevate bg-card border-border/50 shadow-sm rounded-2xl overflow-hidden">
+            <CardHeader className="bg-primary/5 pb-4">
+              <div className="flex items-center gap-3">
+                <Book className="h-6 w-6 text-primary" />
+                <CardTitle className="font-serif text-xl text-primary">Hadith on Knowledge</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-6">
+              <div className="space-y-4">
+                <blockquote className="border-l-4 border-primary pl-4 italic text-lg text-foreground">
+                  "The best among you are those who learn the Quran and teach it."
+                </blockquote>
+                <p className="text-muted-foreground text-sm font-medium">— Sahih Bukhari</p>
+                <blockquote className="border-l-4 border-primary pl-4 italic text-lg text-foreground">
+                  "Seeking knowledge is an obligation upon every Muslim."
+                </blockquote>
+                <p className="text-muted-foreground text-sm font-medium">— Sunan Ibn Majah</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card className="hover-elevate bg-card border-border/50 shadow-sm rounded-2xl overflow-hidden">
+            <CardHeader className="bg-primary/5 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-primary/10 rounded-lg">
+                  <span className="text-xl">🤲</span>
+                </div>
+                <CardTitle className="font-serif text-xl text-primary">Basic Dua</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-6">
+              <div className="space-y-6">
+                <div>
+                  <h4 className="font-bold text-primary mb-2">Dua for Knowledge</h4>
+                  <p className="text-xl font-serif text-right mb-2" dir="rtl">رَّبِّ زِدْنِي عِلْمًا</p>
+                  <p className="italic text-muted-foreground text-sm">"Rabbi zidni 'ilma" — O my Lord, increase me in knowledge.</p>
+                </div>
+                <div>
+                  <h4 className="font-bold text-primary mb-2">Before Starting Any Work</h4>
+                  <p className="text-xl font-serif text-right mb-2" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+                  <p className="italic text-muted-foreground text-sm">"Bismillahir Rahmanir Rahim" — In the name of Allah, the Entirely Merciful, the Especially Merciful.</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
