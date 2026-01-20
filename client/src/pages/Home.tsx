@@ -71,12 +71,12 @@ export default function Home() {
         />
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {[
-            { label: "Teachers", icon: Users, href: "/teachers", color: "bg-blue-500" },
+            { label: "Prayer Times", icon: Clock, href: "/prayer-times", color: "bg-teal-500" },
+            { label: "Dua & Ahadith", icon: Book, href: "/knowledge", color: "bg-purple-500" },
             { label: "Classes", icon: GraduationCap, href: "/courses", color: "bg-green-500" },
             { label: "Attendance", icon: ClipboardCheck, href: "/contact", color: "bg-orange-500" },
-            { label: "Dua & Ahadith", icon: Book, href: "/knowledge", color: "bg-purple-500" },
             { label: "Announcements", icon: Bell, href: "/", color: "bg-red-500" },
-            { label: "Prayer Times", icon: Clock, href: "/prayer-times", color: "bg-teal-500" },
+            { label: "Teachers", icon: Users, href: "/teachers", color: "bg-blue-500" },
           ].map((shortcut, idx) => (
             <Link key={idx} href={shortcut.href}>
               <div className="group flex flex-col items-center p-6 bg-card rounded-2xl border border-border/50 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer">
