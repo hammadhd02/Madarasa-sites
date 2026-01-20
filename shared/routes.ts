@@ -9,7 +9,8 @@ import {
   events,
   courses,
   teachers,
-  contactMessages
+  contactMessages,
+  dailyInspirations
 } from './schema';
 
 // === SHARED ERROR SCHEMAS ===

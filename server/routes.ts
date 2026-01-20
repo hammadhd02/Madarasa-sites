@@ -67,36 +67,43 @@ async function seedDatabase() {
     await storage.createCourse({
       title: "Hifz",
       description: "Comprehensive Quran memorization program.",
+      ageGroup: "9-18 years",
       schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "Hadith Studies",
       description: "Deep dive into the Prophetic traditions and their applications.",
+      ageGroup: "12+ years",
       schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "Hindi Language",
       description: "Learning to read, write, and speak Hindi fluently.",
+      ageGroup: "6+ years",
       schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "English Literacy",
       description: "Basic to advanced English language skills.",
+      ageGroup: "6+ years",
       schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "Arabic Language",
       description: "Mastering Arabic grammar and conversation.",
+      ageGroup: "8+ years",
       schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "Mathematics",
       description: "Foundational and advanced mathematical concepts.",
+      ageGroup: "6+ years",
       schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
     await storage.createCourse({
       title: "Tazweed",
       description: "Perfecting Quranic pronunciation and phonology.",
+      ageGroup: "6+ years",
       schedule: "Sat-Thu, 9 AM - 4 PM (Friday Holiday)"
     });
   }

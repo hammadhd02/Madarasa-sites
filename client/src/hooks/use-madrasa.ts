@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, type InsertContactMessage } from "@shared/routes";
+import { api } from "@shared/routes";
+import type { InsertContactMessage } from "@shared/schema";
 
 // === GET HOOKS ===
 

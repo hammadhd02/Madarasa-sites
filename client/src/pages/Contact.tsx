@@ -11,10 +11,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
-import { insertContactMessageSchema } from "@shared/routes"; // Note: actually from schema, via routes manifest type logic if exported, else manual
-
-// We need to redefine the schema for the form since the shared one might not be directly importable as Zod object in client if strict constraints exist.
-// However, per instructions, we should import from @shared/routes if possible or @shared/schema.
 import { insertContactMessageSchema as formSchema } from "@shared/schema";
 
 type ContactFormValues = z.infer<typeof formSchema>;
