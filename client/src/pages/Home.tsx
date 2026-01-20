@@ -9,8 +9,8 @@ import { format } from "date-fns";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import banner1 from "@assets/IMG_20260119_132317_1768813893139.jpg";
-import banner2 from "@assets/IMG_20260119_132256_1768813893177.jpg";
+import banner1 from "@assets/WhatsApp_Image_2026-01-19_at_1.24.05_PM_1768891259021.jpeg";
+import banner2 from "@assets/WhatsApp_Image_2026-01-19_at_1.24.06_PM_1768891259022.jpeg";
 import banner3 from "@assets/IMG_20260119_132242_1768813893243.jpg";
 
 export default function Home() {
