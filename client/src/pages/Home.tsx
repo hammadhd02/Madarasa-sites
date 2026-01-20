@@ -74,7 +74,7 @@ export default function Home() {
             { label: "Teachers", icon: Users, href: "/teachers", color: "bg-blue-500" },
             { label: "Classes", icon: GraduationCap, href: "/courses", color: "bg-green-500" },
             { label: "Attendance", icon: ClipboardCheck, href: "/contact", color: "bg-orange-500" },
-            { label: "About Us", icon: Book, href: "/about", color: "bg-purple-500" },
+            { label: "Dua & Ahadith", icon: Book, href: "/knowledge", color: "bg-purple-500" },
             { label: "Announcements", icon: Bell, href: "/", color: "bg-red-500" },
             { label: "Prayer Times", icon: Clock, href: "/", color: "bg-teal-500" },
           ].map((shortcut, idx) => (
@@ -195,6 +195,31 @@ export default function Home() {
                   {miracle.desc}
                 </p>
               </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Prayer Times Section */}
+      <section className="mb-16">
+        <SectionHeader 
+          title="Daily Prayer Times" 
+          subtitle="Stay mindful of your daily prayers with accurate timings and Rakat information."
+          centered
+        />
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          {[
+            { name: "Fajr", time: "5:30 AM", rakat: "4 Rakat (2 Sunnah, 2 Fard)", icon: "🌅" },
+            { name: "Dhuhr", time: "12:45 PM", rakat: "12 Rakat (4 Sunnah, 4 Fard, 2 Sunnah, 2 Nafl)", icon: "☀️" },
+            { name: "Asr", time: "4:30 PM", rakat: "8 Rakat (4 Sunnah, 4 Fard)", icon: "🌤️" },
+            { name: "Maghrib", time: "6:15 PM", rakat: "7 Rakat (3 Fard, 2 Sunnah, 2 Nafl)", icon: "🌇" },
+            { name: "Isha", time: "8:00 PM", rakat: "17 Rakat (4 Sunnah, 4 Fard, 2 Sunnah, 2 Nafl, 3 Witr, 2 Nafl)", icon: "🌙" },
+          ].map((prayer, idx) => (
+            <Card key={idx} className="hover-elevate bg-card border-border/50 shadow-sm text-center p-6 rounded-2xl">
+              <div className="text-3xl mb-3">{prayer.icon}</div>
+              <h4 className="font-serif text-lg font-bold text-primary mb-1">{prayer.name}</h4>
+              <p className="text-accent font-bold mb-2">{prayer.time}</p>
+              <p className="text-xs text-muted-foreground leading-tight">{prayer.rakat}</p>
             </Card>
           ))}
         </div>
