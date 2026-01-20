@@ -47,6 +47,24 @@ export default function KnowledgeHub() {
           meaning: "My Lord, have mercy upon them as they brought me up [when I was] small."
         }
       ]
+    },
+    {
+      title: "Miracles of Islam",
+      icon: <Sparkles className="h-6 w-6 text-accent" />,
+      content: [
+        {
+          text: "The Splitting of the Moon: A profound miracle performed by Prophet Muhammad (SAW) when the moon was split by divine will.",
+          source: "Prophetic Miracle"
+        },
+        {
+          text: "The Ark of Nooh (AS): The saving of the believers and pairs of animals through the divine command given to Nooh (AS).",
+          source: "Divine Sign"
+        },
+        {
+          text: "The Quran: The ultimate and living miracle of Islam, preserved perfectly for over 1400 years.",
+          source: "Living Miracle"
+        }
+      ]
     }
   ];
 
