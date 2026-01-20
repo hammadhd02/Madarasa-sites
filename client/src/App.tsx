@@ -10,6 +10,8 @@ import Courses from "@/pages/Courses";
 import Events from "@/pages/Events";
 import Teachers from "@/pages/Teachers";
 import Contact from "@/pages/Contact";
+import KnowledgeHub from "@/pages/KnowledgeHub";
+import PrayerTimes from "@/pages/PrayerTimes";
 
 function Router() {
   return (
@@ -20,6 +22,8 @@ function Router() {
       <Route path="/events" component={Events} />
       <Route path="/teachers" component={Teachers} />
       <Route path="/contact" component={Contact} />
+      <Route path="/knowledge" component={KnowledgeHub} />
+      <Route path="/prayer-times" component={PrayerTimes} />
       <Route component={NotFound} />
     </Switch>
   );
