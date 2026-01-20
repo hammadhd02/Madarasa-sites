@@ -21,6 +21,14 @@ export default function KnowledgeHub() {
         {
           text: "Whoever follows a path in pursuit of knowledge, Allah will make easy for him a path to Paradise.",
           source: "Sahih Muslim"
+        },
+        {
+          text: "The ink of the scholar is more holy than the blood of the martyr.",
+          source: "Traditional Narration"
+        },
+        {
+          text: "Knowledge is that which benefits, not that which is merely memorized.",
+          source: "Imam Shafi'i (RA)"
         }
       ]
     },
@@ -45,6 +53,18 @@ export default function KnowledgeHub() {
           arabic: "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
           transliteration: "Rabbi irhamhuma kama rabbayani sagheera",
           meaning: "My Lord, have mercy upon them as they brought me up [when I was] small."
+        },
+        {
+          title: "Dua for Protection",
+          arabic: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+          transliteration: "Bismillahilladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa Huwas-Sami'ul-'Alim",
+          meaning: "In the Name of Allah with Whose Name nothing can cause harm in the earth nor in the heavens, and He is the All-Hearing, the All-Knowing."
+        },
+        {
+          title: "Dua for Ease",
+          arabic: "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا",
+          transliteration: "Allahumma la sahla illa ma ja'altahu sahla, wa anta taj'alul-hazna idha shi'ta sahla",
+          meaning: "O Allah, there is no ease except in what You have made easy, and You make the difficulty, if You wish, easy."
         }
       ]
     },
