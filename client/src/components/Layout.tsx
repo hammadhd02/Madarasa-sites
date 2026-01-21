@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Menu, X, BookOpen, GraduationCap, Calendar, Users, Mail, Home, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import logoImg from "@/assets/logo.png";
 
 interface LayoutProps {
   children: ReactNode;
@@ -29,9 +30,9 @@ export function Layout({ children }: LayoutProps) {
       {/* Navbar - Desktop & Mobile Header */}
       <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border shadow-sm">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="bg-primary text-primary-foreground p-2 rounded-lg group-hover:bg-primary/90 transition-colors">
-              <BookOpen className="h-6 w-6" />
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="bg-primary p-1 rounded-xl group-hover:bg-primary/90 transition-all shadow-sm">
+              <img src={logoImg} alt="Madrasa Logo" className="h-10 w-10 object-contain brightness-0 invert" />
             </div>
             <span className="font-serif text-xl font-bold text-primary tracking-tight">
               Jamia Islamia Ehya-ul-Uloom niswa
@@ -112,8 +113,10 @@ export function Layout({ children }: LayoutProps) {
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <BookOpen className="h-6 w-6 text-accent" />
-              <h3 className="font-serif text-xl font-bold">Jamia Islamia</h3>
+              <div className="bg-white p-1 rounded-lg">
+                <img src={logoImg} alt="Madrasa Logo" className="h-6 w-6 object-contain" />
+              </div>
+              <h3 className="font-serif text-xl font-bold text-white">Jamia Islamia</h3>
             </div>
             <p className="text-primary-foreground/80 leading-relaxed">
               Jamia Islamia Ehya-ul-Uloom niswa: Nurturing hearts and minds with sacred knowledge and spiritual growth. 
