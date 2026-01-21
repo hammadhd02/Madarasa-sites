@@ -31,8 +31,8 @@ export function Layout({ children }: LayoutProps) {
       <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border shadow-sm">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="bg-primary p-1 rounded-xl group-hover:bg-primary/90 transition-all shadow-sm">
-              <img src={logoImg} alt="Madrasa Logo" className="h-10 w-10 object-contain brightness-0 invert" />
+            <div className="bg-white p-1 rounded-xl shadow-sm border border-primary/10">
+              <img src={logoImg} alt="Madrasa Logo" className="h-10 w-10 object-contain" />
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-xl font-bold text-primary tracking-tight">
