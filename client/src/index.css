@@ -83,3 +83,7 @@
   background-position: 0 0, 10px 10px;
   opacity: 0.03;
 }
+
+.font-urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+}
