@@ -52,6 +52,14 @@ export default function Home() {
             <p className="text-xl md:text-2xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed font-urdu" dir="rtl">
               جامعہ اسلامیہ احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ علم، روحانی ترقی اور سماجی تعمیر کا ایک مرکز۔ ہمارے ساتھ اس تعلیمی سفر میں شامل ہوں۔
             </p>
+            <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 mb-8 max-w-2xl mx-auto">
+              <p className="text-lg md:text-xl text-primary-foreground leading-relaxed">
+                Whether you want to enroll your child or just say Salaam, we are here to answer any questions you may have.
+              </p>
+              <p className="text-xl md:text-2xl font-urdu text-accent mt-4" dir="rtl">
+                چاہے آپ اپنے بچے کا داخلہ کروانا چاہیں یا صرف سلام کہنا چاہیں، آپ کے ہر سوال کا جواب دینے کے لیے ہم یہاں موجود ہیں۔
+              </p>
+            </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/courses">
                 <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 text-lg px-8 py-6 rounded-xl shadow-lg hover:shadow-xl transition-all">
