@@ -34,9 +34,14 @@ export function Layout({ children }: LayoutProps) {
             <div className="bg-primary p-1 rounded-xl group-hover:bg-primary/90 transition-all shadow-sm">
               <img src={logoImg} alt="Madrasa Logo" className="h-10 w-10 object-contain brightness-0 invert" />
             </div>
-            <span className="font-serif text-xl font-bold text-primary tracking-tight">
-              Jamia Islamia Ehya-ul-Uloom niswa
-            </span>
+            <div className="flex flex-col">
+              <span className="font-serif text-xl font-bold text-primary tracking-tight">
+                Jamia Islamia Ehya-ul-Uloom niswa
+              </span>
+              <span className="font-urdu text-sm text-primary/80 leading-none mt-0.5" dir="rtl">
+                جامعہ اسلامیہ احیاء العلوم نسواں
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Nav */}
@@ -113,10 +118,15 @@ export function Layout({ children }: LayoutProps) {
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="bg-white p-1 rounded-lg">
+              <div className="bg-white p-1 rounded-lg shrink-0">
                 <img src={logoImg} alt="Madrasa Logo" className="h-6 w-6 object-contain" />
               </div>
-              <h3 className="font-serif text-xl font-bold text-white">Jamia Islamia</h3>
+              <div className="flex flex-col">
+                <h3 className="font-serif text-xl font-bold text-white leading-tight">Jamia Islamia</h3>
+                <span className="font-urdu text-sm text-white/80 leading-none mt-1" dir="rtl">
+                  جامعہ اسلامیہ
+                </span>
+              </div>
             </div>
             <p className="text-primary-foreground/80 leading-relaxed">
               Jamia Islamia Ehya-ul-Uloom niswa: Nurturing hearts and minds with sacred knowledge and spiritual growth. 
