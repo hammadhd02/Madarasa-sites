@@ -42,9 +42,15 @@ export default function Home() {
             </div>
             <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">
               Jamia Islamia Ehya-ul-Uloom niswa
+              <span className="block mt-4 text-3xl md:text-5xl font-urdu" dir="rtl">
+                جامعہ اسلامیہ احیاء العلوم نسواں
+              </span>
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed">
               Welcome to Jamia Islamia Ehya-ul-Uloom niswa. A sanctuary for learning, spiritual growth, and community building. Join us on a journey of discovery.
+            </p>
+            <p className="text-xl md:text-2xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed font-urdu" dir="rtl">
+              جامعہ اسلامیہ احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ علم، روحانی ترقی اور سماجی تعمیر کا ایک مرکز۔ ہمارے ساتھ اس تعلیمی سفر میں شامل ہوں۔
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/courses">
@@ -103,6 +109,11 @@ export default function Home() {
               Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jamia</span>, our Madrasa has been a beacon of light since 1991. 
               Under his visionary leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>, spreading the message of Islam across the globe.
             </p>
+            <div className="mt-4 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
+              <p className="text-xl leading-loose text-primary">
+                مفتی امام الدین جامعہ کی جانب سے قائم کردہ یہ مدرسہ 1991 سے علم کی روشنی پھیلا رہا ہے۔ ان کی بصیرت انگیز قیادت میں بہت سی طالبات نے حفظ اور عالمہ کی تعلیم مکمل کی ہے اور دنیا بھر میں اسلام کا پیغام پہنچا رہی ہیں۔
+              </p>
+            </div>
             <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
               <h4 className="font-bold text-primary mb-2">Current Strength</h4>
               <p className="text-muted-foreground">Currently, we have approximately <span className="font-bold text-primary">150 students</span> pursuing their education in a nurturing environment.</p>
