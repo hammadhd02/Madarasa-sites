@@ -85,6 +85,36 @@ export default function KnowledgeHub() {
           source: "Living Miracle"
         }
       ]
+    },
+    {
+      title: "Khulafa-e-Rashideen",
+      icon: <Users className="h-6 w-6 text-primary" />,
+      content: [
+        {
+          title: "Abu Bakr as-Siddiq (RA)",
+          arabic: "أبو بكر الصديق",
+          meaning: "The first Caliph, known for his truthfulness and being the closest companion of the Prophet Muhammad (SAW).",
+          urdu: "پہلے خلیفہ، اپنی سچائی اور نبی کریم صلی اللہ علیہ وسلم کے قریب ترین ساتھی کے طور پر جانے جاتے ہیں۔"
+        },
+        {
+          title: "Umar ibn al-Khattab (RA)",
+          arabic: "عمر بن الخطاب",
+          meaning: "The second Caliph, famous for his justice, strength, and the vast expansion of the Islamic state.",
+          urdu: "دوسرے خلیفہ، اپنے انصاف، طاقت اور اسلامی ریاست کی وسیع توسیع کے لیے مشہور ہیں۔"
+        },
+        {
+          title: "Uthman ibn Affan (RA)",
+          arabic: "عثمان بن عفان",
+          meaning: "The third Caliph, known for his modesty, generosity, and the compilation of the Quran into a single volume.",
+          urdu: "تیسرے خلیفہ، اپنی حیا، سخاوت اور قرآن مجید کو ایک جلد میں جمع کرنے کے لیے جانے جاتے ہیں۔"
+        },
+        {
+          title: "Ali ibn Abi Talib (RA)",
+          arabic: "علي بن أبي طالب",
+          meaning: "The fourth Caliph, celebrated for his wisdom, bravery, and deep understanding of Islamic jurisprudence.",
+          urdu: "چوتھے خلیفہ، اپنی حکمت، بہادری اور اسلامی فقہ کی گہری سمجھ کے لیے مشہور ہیں۔"
+        }
+      ]
     }
   ];
 
@@ -123,8 +153,15 @@ export default function KnowledgeHub() {
                           <p className="text-3xl font-serif text-right leading-loose text-foreground" dir="rtl">
                             {item.arabic}
                           </p>
-                          <p className="text-sm italic text-muted-foreground">{item.transliteration}</p>
+                          {item.transliteration && (
+                            <p className="text-sm italic text-muted-foreground">{item.transliteration}</p>
+                          )}
                           <p className="text-foreground">{item.meaning}</p>
+                          {item.urdu && (
+                            <p className="text-xl font-urdu text-primary/80 mt-2 leading-relaxed" dir="rtl">
+                              {item.urdu}
+                            </p>
+                          )}
                         </div>
                       ) : (
                         <div className="space-y-2">
