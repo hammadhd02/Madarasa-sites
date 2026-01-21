@@ -104,7 +104,17 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             className="space-y-6"
           >
-            <h2 className="text-3xl font-serif font-bold text-primary">Our Legacy & Founder</h2>
+            <h2 className="text-3xl font-serif font-bold text-primary">Our Mission</h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              To provide high-quality Islamic education that empowers individuals to lead lives of purpose, integrity, and service. We strive to make sacred knowledge accessible and relevant to the modern world.
+            </p>
+            <div className="mt-2 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
+              <p className="text-xl leading-loose text-primary">
+                اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا جو افراد کو مقصد، دیانت اور خدمت کی زندگی گزارنے کے لیے بااختیار بنائے۔ ہم مقدس علم کو جدید دنیا کے لیے قابل رسائی اور متعلقہ بنانے کی کوشش کرتے ہیں۔
+              </p>
+            </div>
+
+            <h2 className="text-3xl font-serif font-bold text-primary pt-4">Our Legacy & Founder</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jamia</span>, our Madrasa has been a beacon of light since 1991. 
               Under his visionary leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>, spreading the message of Islam across the globe.
