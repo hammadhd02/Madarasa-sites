@@ -1,7 +1,7 @@
 import { Layout } from "@/components/Layout";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Book, MessageSquare, Sparkles } from "lucide-react";
+import { Book, MessageSquare, Sparkles, Users } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function KnowledgeHub() {
