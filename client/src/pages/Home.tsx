@@ -12,6 +12,8 @@ import { Badge } from "@/components/ui/badge";
 import banner1 from "@assets/WhatsApp_Image_2026-01-19_at_1.24.05_PM_1768891259021.jpeg";
 import banner2 from "@assets/WhatsApp_Image_2026-01-19_at_1.24.06_PM_1768891259022.jpeg";
 import banner3 from "@assets/IMG_20260119_132242_1768813893243.jpg";
+import libraryImg from "@assets/IMG_20260119_132256_1769270844047.jpg";
+import activityImg from "@assets/IMG_20260119_132317_1769270844090.jpg";
 
 export default function Home() {
   const { data: announcements, isLoading } = useAnnouncements();
@@ -41,13 +43,13 @@ export default function Home() {
               <span className="text-sm font-bold uppercase tracking-wider">Contact Us: 9849132838</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">
-              Jamia Islamia Ehya-ul-Uloom niswa
+              Ehya Ul Uloom Niswa
               <span className="block mt-4 text-3xl md:text-5xl font-urdu" dir="rtl">
                 جامعہ اسلامیہ احیاء العلوم نسواں
               </span>
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed">
-              Welcome to Jamia Islamia Ehya-ul-Uloom niswa. A sanctuary for learning, spiritual growth, and community building. Join us on a journey of discovery.
+              Welcome to Ehya Ul Uloom Niswa. A sanctuary for learning, spiritual growth, and community building. Join us on a journey of discovery.
             </p>
             <p className="text-xl md:text-2xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed font-urdu" dir="rtl">
               جامعہ اسلامیہ احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ علم، روحانی ترقی اور سماجی تعمیر کا ایک مرکز۔ ہمارے ساتھ اس تعلیمی سفر میں شامل ہوں۔
@@ -125,7 +127,7 @@ export default function Home() {
 
             <h2 className="text-3xl font-serif font-bold text-primary pt-4">Our Legacy & Founder</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jamia</span>, our Madrasa has been a beacon of light since 1991. 
+              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jami'i</span>, our Madrasa has been a beacon of light since 1991. 
               Under his visionary leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>, spreading the message of Islam across the globe.
             </p>
             <div className="mt-4 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
@@ -150,6 +152,26 @@ export default function Home() {
 
       {/* Announcements Section */}
       <section className="mb-16">
+        <SectionHeader 
+          title="Campus Life" 
+          subtitle="Glimpses into our vibrant learning environment and facilities."
+          centered
+        />
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+          <div className="group relative rounded-3xl overflow-hidden shadow-xl aspect-video border border-border">
+            <img src={libraryImg} alt="Madrasa Library" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-6">
+              <p className="text-white font-serif text-xl font-bold">Comprehensive Library</p>
+            </div>
+          </div>
+          <div className="group relative rounded-3xl overflow-hidden shadow-xl aspect-video border border-border">
+            <img src={activityImg} alt="Student Activities" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-6">
+              <p className="text-white font-serif text-xl font-bold">Islamic Environment</p>
+            </div>
+          </div>
+        </div>
+
         <SectionHeader 
           title="Latest Announcements" 
           subtitle="Stay updated with the latest news and updates from our administration."

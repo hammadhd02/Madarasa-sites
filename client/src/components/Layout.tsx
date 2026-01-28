@@ -36,7 +36,7 @@ export function Layout({ children }: LayoutProps) {
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-xl font-bold text-primary tracking-tight">
-                Jamia Islamia Ehya-ul-Uloom niswa
+                Ehya Ul Uloom Niswa
               </span>
               <span className="font-urdu text-sm text-primary/80 leading-none mt-0.5" dir="rtl">
                 جامعہ اسلامیہ احیاء العلوم نسواں
