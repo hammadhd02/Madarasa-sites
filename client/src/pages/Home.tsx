@@ -132,7 +132,7 @@ export default function Home() {
             </p>
             <div className="mt-4 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
               <p className="text-xl leading-loose text-primary">
-                مفتی امام الدین جامعہ کی جانب سے قائم کردہ یہ مدرسہ 1991 سے علم کی روشنی پھیلا رہا ہے۔ ان کی بصیرت انگیز قیادت میں بہت سی طالبات نے حفظ اور عالمہ کی تعلیم مکمل کی ہے اور دنیا بھر میں اسلام کا پیغام پہنچا رہی ہیں۔
+                مفتی امام الدین جمیعی کی جانب سے قائم کردہ یہ مدرسہ 1991 سے علم کی روشنی پھیلا رہا ہے۔ ان کی بصیرت انگیز قیادت میں بہت سی طالبات نے حفظ اور عالمہ کی تعلیم مکمل کی ہے اور دنیا بھر میں اسلام کا پیغام پہنچا رہی ہیں۔
               </p>
             </div>
             <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
