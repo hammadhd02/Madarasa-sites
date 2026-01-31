@@ -69,6 +69,36 @@ export default function KnowledgeHub() {
       ]
     },
     {
+      title: "Ramzan & Quran",
+      icon: <Sparkles className="h-6 w-6 text-accent" />,
+      content: [
+        {
+          title: "The Excellence of Ramzan",
+          arabic: "شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ هُدًى لِلنَّاسِ وَبَيِّنَاتٍ مِنَ الْهُدَىٰ وَالْفُرْقَانِ",
+          meaning: "The month of Ramzan [is that] in which was revealed the Quran, a guidance for the people and clear proofs of guidance and criterion.",
+          source: "Surah Al-Baqarah 2:185"
+        },
+        {
+          title: "Virtue of Fasting",
+          arabic: "كُلُّ عَمَلِ ابْنِ آدَمَ لَهُ إِلَّا الصِّيَامَ فَإِنَّهُ لِي وَأَنَا أَجْزِي بِهِ",
+          meaning: "Every deed of the son of Adam is for him except fasting; it is for Me and I shall reward for it.",
+          source: "Hadith Qudsi"
+        },
+        {
+          title: "Quran: Guidance for All",
+          arabic: "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ",
+          meaning: "Indeed, it is We who sent down the Quran and indeed, We will be its guardian.",
+          source: "Surah Al-Hijr 15:9"
+        },
+        {
+          title: "The Night of Power (Laylat al-Qadr)",
+          arabic: "لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ",
+          meaning: "The Night of Decree is better than a thousand months.",
+          source: "Surah Al-Qadr 97:3"
+        }
+      ]
+    },
+    {
       title: "Miracles of Islam",
       icon: <Sparkles className="h-6 w-6 text-accent" />,
       content: [

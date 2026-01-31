@@ -58,9 +58,6 @@ export default function Home() {
               <p className="text-lg md:text-xl text-primary-foreground leading-relaxed">
                 Whether you want to enroll your child or just say Salaam, we are here to answer any questions you may have.
               </p>
-              <p className="text-xl md:text-2xl font-urdu text-accent mt-4" dir="rtl">
-                چاہے آپ اپنے بچے کا داخلہ کروانا چاہیں یا صرف سلام کہنا چاہیں، آپ کے ہر سوال کا جواب دینے کے لیے ہم یہاں موجود ہیں۔
-              </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/courses">
@@ -127,12 +124,18 @@ export default function Home() {
 
             <h2 className="text-3xl font-serif font-bold text-primary pt-4">Our Legacy & Founder</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jami'i</span>, our Madrasa has been a beacon of light since 1991. 
+              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jami'i</span>, our Madrasa has been a beacon of light since 1995. 
               Under his visionary leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>, spreading the message of Islam across the globe.
             </p>
             <div className="mt-4 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
               <p className="text-xl leading-loose text-primary">
-                مفتی امام الدین جمیعی کی جانب سے قائم کردہ یہ مدرسہ 1991 سے علم کی روشنی پھیلا رہا ہے۔ ان کی بصیرت انگیز قیادت میں بہت سی طالبات نے حفظ اور عالمہ کی تعلیم مکمل کی ہے اور دنیا بھر میں اسلام کا پیغام پہنچا رہی ہیں۔
+                مفتی امام الدین جمیعی کی جانب سے قائم کردہ یہ مدرسہ 1995 سے علم کی روشنی پھیلا رہا ہے۔ ان کی بصیرت انگیز قیادت میں بہت سی طالبات نے حفظ اور عالمہ کی تعلیم مکمل کی ہے اور دنیا بھر میں اسلام کا پیغام پہنچا رہی ہیں۔
+              </p>
+            </div>
+            <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+              <h4 className="font-bold text-primary mb-3">Founder's Humble Journey</h4>
+              <p className="text-muted-foreground leading-relaxed italic">
+                Coming from a humble village background with limited financial means, Mufti Imamuddin Jami'i traveled across multiple states in pursuit of sacred knowledge. His life is a testament to humility, hard work, and an unwavering dedication to Islamic education.
               </p>
             </div>
             <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">

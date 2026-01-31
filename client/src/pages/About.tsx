@@ -60,7 +60,10 @@ export default function About() {
               <div className="p-8 md:p-12 flex flex-col justify-center">
                 <h3 className="text-2xl font-serif font-bold text-primary mb-4">Our History</h3>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Founded in 1991 by <span className="font-bold">Mufti Imamuddin Jami'i</span>, Ehya Ul Uloom Niswa began as a visionary effort to empower girls through sacred knowledge. Over the decades, we have evolved into a distinguished institution where many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>.
+                  Founded in 1995 by <span className="font-bold">Mufti Imamuddin Jami'i</span>, Ehya Ul Uloom Niswa began as a visionary effort to empower girls through sacred knowledge. Over the decades, we have evolved into a distinguished institution where many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>.
+                </p>
+                <p className="text-muted-foreground leading-relaxed mb-6">
+                  Mufti Imamuddin Jami'i's journey is one of immense sacrifice and dedication. Coming from a humble village background with very weak financial conditions, he traveled across many states in his youth, seeking out the most knowledgeable teachers to master the Islamic sciences. His life reflects a deep sense of humility and a tireless work ethic, which continues to inspire the mission of this Madrasa.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-6">
                   Currently, our Madrasa is home to approximately <span className="font-bold">150 students</span>. We are deeply committed to social service, providing free education and support to poor students, ensuring that financial barriers never stand in the way of spiritual and academic growth.
