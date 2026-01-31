@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAnnouncements, useDailyInspirations } from "@/hooks/use-madrasa";
 import { Link } from "wouter";
-import { ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck, Book, Bell } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck, Book, Bell, Sparkles } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
@@ -153,7 +153,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Announcements Section */}
+      {/* Why Choose Us Section */}
+      <section className="mb-16">
+        <SectionHeader 
+          title="Why Choose Ehya Ul Uloom Niswa?" 
+          subtitle="Discover the unique features that make our Madrasa a preferred choice for Islamic education."
+          centered
+        />
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            { 
+              title: "Expert Female Faculty", 
+              desc: "Our institution is primarily led by qualified female scholars (Alimas), providing a comfortable and dedicated learning environment for girls.",
+              icon: <Users className="h-8 w-8 text-primary" />
+            },
+            { 
+              title: "Holistic Character Building", 
+              desc: "We focus not just on academic excellence, but also on nurturing Tarbiyah (moral upbringing) and Akhlaq (character) in every student.",
+              icon: <Sparkles className="h-8 w-8 text-primary" />
+            },
+            { 
+              title: "Accessible Education for All", 
+              desc: "True to our mission of social service, we provide free education and resources to poor students, ensuring knowledge reaches every doorstep.",
+              icon: <GraduationCap className="h-8 w-8 text-primary" />
+            }
+          ].map((reason, idx) => (
+            <div key={idx} className="bg-card p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-all text-center">
+              <div className="inline-flex p-4 bg-primary/5 rounded-2xl mb-6">
+                {reason.icon}
+              </div>
+              <h3 className="font-serif text-xl font-bold text-primary mb-4">{reason.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{reason.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Campus Life Section */}
       <section className="mb-16">
         <SectionHeader 
           title="Campus Life" 
