@@ -122,20 +122,15 @@ export default function Home() {
               </p>
             </div>
 
-            <h2 className="text-3xl font-serif font-bold text-primary pt-4">Our Legacy & Founder</h2>
+            <h2 className="text-3xl font-serif font-bold text-primary pt-4">Our Legacy & Founder's Journey</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jami'i</span>, our Madrasa has been a beacon of light since 1995. 
-              Under his visionary leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>, spreading the message of Islam across the globe.
+              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jami'i</span> in 1995, our Madrasa has been a beacon of light for decades. 
+              Coming from a humble village background with limited financial means, Mufti Jami'i traveled across multiple states in pursuit of sacred knowledge. 
+              Under his visionary and hardworking leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>, spreading the message of Islam across the globe.
             </p>
             <div className="mt-4 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
               <p className="text-xl leading-loose text-primary">
-                مفتی امام الدین جمیعی کی جانب سے قائم کردہ یہ مدرسہ 1995 سے علم کی روشنی پھیلا رہا ہے۔ ان کی بصیرت انگیز قیادت میں بہت سی طالبات نے حفظ اور عالمہ کی تعلیم مکمل کی ہے اور دنیا بھر میں اسلام کا پیغام پہنچا رہی ہیں۔
-              </p>
-            </div>
-            <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
-              <h4 className="font-bold text-primary mb-3">Founder's Humble Journey</h4>
-              <p className="text-muted-foreground leading-relaxed italic">
-                Coming from a humble village background with limited financial means, Mufti Imamuddin Jami'i traveled across multiple states in pursuit of sacred knowledge. His life is a testament to humility, hard work, and an unwavering dedication to Islamic education.
+                مفتی امام الدین جمیعی کی جانب سے 1995 میں قائم کردہ یہ مدرسہ دہائیوں سے علم کی روشنی پھیلا رہا ہے۔ ایک معمولی دیہی پس منظر سے تعلق رکھنے والے مفتی صاحب نے محدود مالی وسائل کے باوجود علم دین کے حصول کے لیے کئی ریاستوں کا سفر کیا۔ ان کی انتھک محنت اور بصیرت انگیز قیادت میں بہت سی طالبات نے حفظ اور عالمہ کی تعلیم مکمل کی ہے۔
               </p>
             </div>
             <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
