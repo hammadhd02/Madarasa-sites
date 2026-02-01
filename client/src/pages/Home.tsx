@@ -40,7 +40,7 @@ export default function Home() {
             transition={{ duration: 0.6 }}
           >
             <div className="inline-flex items-center gap-2 bg-accent/20 backdrop-blur-sm px-4 py-2 rounded-full text-accent-foreground mb-6 border border-accent/30">
-              <span className="text-sm font-bold uppercase tracking-wider">Contact Us: 9849132838</span>
+              <span className="text-sm font-bold uppercase tracking-wider">Established: 1995 | Contact Us: 9849132838</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">
               Ehya Ul Uloom Niswa
@@ -52,7 +52,7 @@ export default function Home() {
               Welcome to Ehya Ul Uloom Niswa. A sanctuary for learning, spiritual growth, and community building. Join us on a journey of discovery.
             </p>
             <p className="text-xl md:text-2xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed font-urdu" dir="rtl">
-              جامعہ اسلامیہ احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ علم، روحانی ترقی اور سماجی تعمیر کا ایک مرکز۔ ہمارے ساتھ اس تعلیمی سفر میں شامل ہوں۔
+              احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ علم، روحانی ترقی اور سماجی تعمیر کا ایک مرکز۔ ہمارے ساتھ اس تعلیمی سفر میں شامل ہوں۔
             </p>
             <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 mb-8 max-w-2xl mx-auto">
               <p className="text-lg md:text-xl text-primary-foreground leading-relaxed">
@@ -104,6 +104,52 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Why Choose Us Section */}
+      <section className="mb-16">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-serif font-bold text-primary mb-2">Why Choose Ehya Ul Uloom Niswa?</h2>
+          <p className="text-muted-foreground text-lg mb-4">Discover the unique features that make our Madrasa a preferred choice for Islamic education.</p>
+          <div className="font-urdu text-2xl text-primary" dir="rtl">
+            ہماری جامعہ کا انتخاب کیوں کریں؟
+          </div>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            { 
+              title: "Expert Female Faculty", 
+              urdu: "ماہر معلمات",
+              desc: "Our institution is primarily led by qualified female scholars (Alimas), providing a comfortable and dedicated learning environment for girls.",
+              urduDesc: "ہمارا ادارہ بنیادی طور پر مستند عالمات کے زیرِ نگرانی ہے، جو طالبات کے لیے ایک پرسکون اور مخصوص تعلیمی ماحول فراہم کرتا ہے۔",
+              icon: <Users className="h-8 w-8 text-primary" />
+            },
+            { 
+              title: "Holistic Character Building", 
+              urdu: "جامع تربیت",
+              desc: "We focus not just on academic excellence, but also on nurturing Tarbiyah (moral upbringing) and Akhlaq (character) in every student.",
+              urduDesc: "ہم صرف تعلیمی برتری پر ہی نہیں، بلکہ ہر طالبہ کی اخلاقی تربیت اور کردار سازی پر بھی توجہ دیتے ہیں۔",
+              icon: <Sparkles className="h-8 w-8 text-primary" />
+            },
+            { 
+              title: "Accessible Education for All", 
+              urdu: "سب کے لیے تعلیم",
+              desc: "True to our mission of social service, we provide free education and resources to poor students, ensuring knowledge reaches every doorstep.",
+              urduDesc: "سماجی خدمت کے مشن کے تحت، ہم غریب طالبات کو مفت تعلیم اور وسائل فراہم کرتے ہیں تاکہ علم ہر دہلیز تک پہنچ سکے۔",
+              icon: <GraduationCap className="h-8 w-8 text-primary" />
+            }
+          ].map((reason, idx) => (
+            <div key={idx} className="bg-card p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-all text-center">
+              <div className="inline-flex p-4 bg-primary/5 rounded-2xl mb-6">
+                {reason.icon}
+              </div>
+              <h3 className="font-serif text-xl font-bold text-primary mb-2">{reason.title}</h3>
+              <div className="font-urdu text-xl text-primary mb-4" dir="rtl">{reason.urdu}</div>
+              <p className="text-muted-foreground leading-relaxed mb-4">{reason.desc}</p>
+              <p className="font-urdu text-muted-foreground text-lg leading-loose" dir="rtl">{reason.urduDesc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Featured Section: Founder & Student Success */}
       <section className="mb-16">
         <div className="grid md:grid-cols-2 gap-8 items-center">
@@ -124,8 +170,8 @@ export default function Home() {
 
             <h2 className="text-3xl font-serif font-bold text-primary pt-4">Our Legacy & Founder's Journey</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jami'i</span> in 1995, our Madrasa has been a beacon of light for decades. 
-              Coming from a humble village background with limited financial means, Mufti Jami'i traveled across multiple states in pursuit of sacred knowledge. 
+              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jaami'i</span> in 1995, our Madrasa has been a beacon of light for decades. 
+              Coming from a humble village background with limited financial means, Mufti Jaami'i traveled across multiple states in pursuit of sacred knowledge. 
               Under his visionary and hardworking leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>, spreading the message of Islam across the globe.
             </p>
             <div className="mt-4 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
@@ -149,40 +195,7 @@ export default function Home() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="mb-16">
-        <SectionHeader 
-          title="Why Choose Ehya Ul Uloom Niswa?" 
-          subtitle="Discover the unique features that make our Madrasa a preferred choice for Islamic education."
-          centered
-        />
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            { 
-              title: "Expert Female Faculty", 
-              desc: "Our institution is primarily led by qualified female scholars (Alimas), providing a comfortable and dedicated learning environment for girls.",
-              icon: <Users className="h-8 w-8 text-primary" />
-            },
-            { 
-              title: "Holistic Character Building", 
-              desc: "We focus not just on academic excellence, but also on nurturing Tarbiyah (moral upbringing) and Akhlaq (character) in every student.",
-              icon: <Sparkles className="h-8 w-8 text-primary" />
-            },
-            { 
-              title: "Accessible Education for All", 
-              desc: "True to our mission of social service, we provide free education and resources to poor students, ensuring knowledge reaches every doorstep.",
-              icon: <GraduationCap className="h-8 w-8 text-primary" />
-            }
-          ].map((reason, idx) => (
-            <div key={idx} className="bg-card p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-all text-center">
-              <div className="inline-flex p-4 bg-primary/5 rounded-2xl mb-6">
-                {reason.icon}
-              </div>
-              <h3 className="font-serif text-xl font-bold text-primary mb-4">{reason.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{reason.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* (Section moved above) */}
 
       {/* Campus Life Section */}
       <section className="mb-16">
