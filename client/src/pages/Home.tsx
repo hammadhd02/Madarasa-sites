@@ -52,7 +52,7 @@ export default function Home() {
               Welcome to Ehya Ul Uloom Niswa. A sanctuary for learning, spiritual growth, and community building. Join us on a journey of discovery.
             </p>
             <p className="text-xl md:text-2xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed font-urdu" dir="rtl">
-              احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ علم، روحانی ترقی اور سماجی تعمیر کا ایک مرکز۔ ہمارے ساتھ اس تعلیمی سفر میں شامل ہوں۔
+              احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ روحانی ترقی اور سماجی تعمیر کا ایک مرکز۔ ہمارے ساتھ اس تعلیمی سفر میں شامل ہوں۔
             </p>
             <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 mb-8 max-w-2xl mx-auto">
               <p className="text-lg md:text-xl text-primary-foreground leading-relaxed">
@@ -108,9 +108,8 @@ export default function Home() {
       <section className="mb-16">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-serif font-bold text-primary mb-2">Why Choose Ehya Ul Uloom Niswa?</h2>
-          <p className="text-muted-foreground text-lg mb-4">Discover the unique features that make our Madrasa a preferred choice for Islamic education.</p>
           <div className="font-urdu text-2xl text-primary" dir="rtl">
-            ہماری جامعہ کا انتخاب کیوں کریں؟
+            ہم احیاء العلوم نسواں کا انتخاب کیوں کریں؟
           </div>
         </div>
         <div className="grid md:grid-cols-3 gap-8">
@@ -150,7 +149,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Section: Founder & Student Success */}
+      {/* Mission & Founder's Journey Section */}
       <section className="mb-16">
         <div className="grid md:grid-cols-2 gap-8 items-center">
           <motion.div
@@ -158,34 +157,22 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             className="space-y-6"
           >
-            <h2 className="text-3xl font-serif font-bold text-primary">Our Mission</h2>
+            <h2 className="text-3xl font-serif font-bold text-primary">Our Mission & Founder's Journey</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              To provide high-quality Islamic education that empowers individuals to lead lives of purpose, integrity, and service. We strive to make sacred knowledge accessible and relevant to the modern world.
+              Our mission is to provide high-quality Islamic education that empowers individuals to lead lives of purpose, integrity, and service. 
+              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jaami'i</span> in 1995, Ehya Ul Uloom Niswa grew from his own journey of sacrifice. 
+              Coming from a humble village with limited means, Mufti Jaami'i traveled across multiple states in pursuit of sacred knowledge. 
+              Under his hardworking leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>.
             </p>
             <div className="mt-2 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
               <p className="text-xl leading-loose text-primary">
-                اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا جو افراد کو مقصد، دیانت اور خدمت کی زندگی گزارنے کے لیے بااختیار بنائے۔ ہم مقدس علم کو جدید دنیا کے لیے قابل رسائی اور متعلقہ بنانے کی کوشش کرتے ہیں۔
-              </p>
-            </div>
-
-            <h2 className="text-3xl font-serif font-bold text-primary pt-4">Our Legacy & Founder's Journey</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jaami'i</span> in 1995, our Madrasa has been a beacon of light for decades. 
-              Coming from a humble village background with limited financial means, Mufti Jaami'i traveled across multiple states in pursuit of sacred knowledge. 
-              Under his visionary and hardworking leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>, spreading the message of Islam across the globe.
-            </p>
-            <div className="mt-4 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
-              <p className="text-xl leading-loose text-primary">
-                مفتی امام الدین جمیعی کی جانب سے 1995 میں قائم کردہ یہ مدرسہ دہائیوں سے علم کی روشنی پھیلا رہا ہے۔ ایک معمولی دیہی پس منظر سے تعلق رکھنے والے مفتی صاحب نے محدود مالی وسائل کے باوجود علم دین کے حصول کے لیے کئی ریاستوں کا سفر کیا۔ ان کی انتھک محنت اور بصیرت انگیز قیادت میں بہت سی طالبات نے حفظ اور عالمہ کی تعلیم مکمل کی ہے۔
+                ہمارا مشن اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا ہے جو طالبات کو مقصد اور خدمت کی زندگی گزارنے کے لیے بااختیار بنائے۔ مفتی امام الدین جمیعی کی جانب سے 1995 میں قائم کردہ یہ مدرسہ ان کے اپنے ایثار اور قربانی کے سفر کا نتیجہ ہے۔ ایک معمولی دیہی پس منظر سے تعلق رکھنے والے مفتی صاحب نے علم دین کے حصول کے لیے انتھک محنت کی اور کئی ریاستوں کا سفر کیا۔
               </p>
             </div>
             <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
-              <h4 className="font-bold text-primary mb-2">Current Strength</h4>
-              <p className="text-muted-foreground">Currently, we have approximately <span className="font-bold text-primary">150 students</span> pursuing their education in a nurturing environment.</p>
+              <h4 className="font-bold text-primary mb-2">Current Strength & Impact</h4>
+              <p className="text-muted-foreground">Currently, we have approximately <span className="font-bold text-primary">150 students</span>. We are dedicated to providing free education and essential resources to poor students, ensuring knowledge is accessible to all.</p>
             </div>
-            <p className="text-muted-foreground">
-              We are dedicated to helping poor students by providing them with free education and essential resources, ensuring that sacred knowledge is accessible to everyone regardless of their financial background.
-            </p>
           </motion.div>
           <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-video md:aspect-auto md:h-full">
             <img src={banner2} alt="Students studying" className="w-full h-full object-cover" />
