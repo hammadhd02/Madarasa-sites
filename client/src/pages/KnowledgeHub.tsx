@@ -188,7 +188,7 @@ export default function KnowledgeHub() {
                           )}
                           <p className="text-foreground">{item.meaning}</p>
                           {item.urdu && (
-                            <p className="text-xl font-urdu text-primary/80 mt-2 leading-relaxed" dir="rtl">
+                            <p className="text-xl font-urdu text-accent mt-2 leading-relaxed" dir="rtl">
                               {item.urdu}
                             </p>
                           )}

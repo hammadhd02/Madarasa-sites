@@ -44,14 +44,14 @@ export default function Home() {
             </div>
             <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">
               Ehya Ul Uloom Niswa
-              <span className="block mt-4 text-3xl md:text-5xl font-urdu" dir="rtl">
+              <span className="block mt-4 text-3xl md:text-5xl font-urdu text-accent" dir="rtl">
                 جامعہ اسلامیہ احیاء العلوم نسواں
               </span>
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed">
               Welcome to Ehya Ul Uloom Niswa. A sanctuary for learning, spiritual growth, and community building. Join us on a journey of discovery.
             </p>
-            <p className="text-xl md:text-2xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed font-urdu" dir="rtl">
+            <p className="text-xl md:text-2xl text-accent max-w-2xl mx-auto mb-8 leading-relaxed font-urdu" dir="rtl">
               احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ روحانی ترقی اور سماجی تعمیر کا ایک مرکز۔ ہمارے ساتھ اس تعلیمی سفر میں شامل ہوں۔
             </p>
             <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 mb-8 max-w-2xl mx-auto">
@@ -165,7 +165,7 @@ export default function Home() {
               Under his hardworking leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>.
             </p>
             <div className="mt-2 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
-              <p className="text-xl leading-loose text-primary">
+              <p className="text-xl leading-loose text-accent">
                 ہمارا مشن اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا ہے جو طالبات کو مقصد اور خدمت کی زندگی گزارنے کے لیے بااختیار بنائے۔ مفتی امام الدین جمیعی کی جانب سے 1995 میں قائم کردہ یہ مدرسہ ان کے اپنے ایثار اور قربانی کے سفر کا نتیجہ ہے۔ ایک معمولی دیہی پس منظر سے تعلق رکھنے والے مفتی صاحب نے علم دین کے حصول کے لیے انتھک محنت کی اور کئی ریاستوں کا سفر کیا۔
               </p>
             </div>
