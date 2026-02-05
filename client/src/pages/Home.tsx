@@ -157,26 +157,69 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             className="space-y-6"
           >
-            <h2 className="text-3xl font-serif font-bold text-primary">Our Mission & Founder's Journey</h2>
+            <h2 className="text-3xl font-serif font-bold text-primary">Our Mission</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Our mission is to provide high-quality Islamic education that empowers individuals to lead lives of purpose, integrity, and service. 
-              Founded by <span className="font-semibold text-primary">Mufti Imamuddin Jaami'i</span> in 1995, Ehya Ul Uloom Niswa grew from his own journey of sacrifice. 
-              Coming from a humble village with limited means, Mufti Jaami'i traveled across multiple states in pursuit of sacred knowledge. 
-              Under his hardworking leadership, many students have successfully become <span className="font-semibold">Hafiza</span> and <span className="font-semibold">Alima</span>.
+              We are dedicated to providing free education and essential resources to poor students, ensuring knowledge is accessible to all.
             </p>
             <div className="mt-2 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
               <p className="text-xl leading-loose text-accent">
-                ہمارا مشن اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا ہے جو طالبات کو مقصد اور خدمت کی زندگی گزارنے کے لیے بااختیار بنائے۔ مفتی امام الدین جمیعی کی جانب سے 1995 میں قائم کردہ یہ مدرسہ ان کے اپنے ایثار اور قربانی کے سفر کا نتیجہ ہے۔ ایک معمولی دیہی پس منظر سے تعلق رکھنے والے مفتی صاحب نے علم دین کے حصول کے لیے انتھک محنت کی اور کئی ریاستوں کا سفر کیا۔
+                ہمارا مشن اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا ہے جو طالبات کو مقصد اور خدمت کی زندگی گزارنے کے لیے بااختیار بنائے۔ ہم غریب طالبات کو مفت تعلیم اور ضروری وسائل فراہم کرنے کے لیے وقف ہیں، تاکہ علم سب کے لیے قابل رسائی ہو۔
               </p>
             </div>
             <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
               <h4 className="font-bold text-primary mb-2">Current Strength & Impact</h4>
-              <p className="text-muted-foreground">Currently, we have approximately <span className="font-bold text-primary">150 students</span>. We are dedicated to providing free education and essential resources to poor students, ensuring knowledge is accessible to all.</p>
+              <p className="text-muted-foreground">Currently, we have approximately <span className="font-bold text-primary">150 students</span> pursuing their education in a nurturing environment.</p>
             </div>
           </motion.div>
           <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-video md:aspect-auto md:h-full">
             <img src={banner2} alt="Students studying" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-primary/10" />
+          </div>
+        </div>
+      </section>
+
+      {/* Dedicated Founder Tribute Section */}
+      <section className="mb-16 relative py-16 px-8 md:px-12 rounded-[2rem] overflow-hidden">
+        {/* Visual background element */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-primary/90 z-0" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-accent/10 rounded-full -mr-32 -mt-32 blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full -ml-32 -mb-32 blur-3xl" />
+        
+        <div className="relative z-10 grid md:grid-cols-12 gap-12 items-center">
+          <div className="md:col-span-5 space-y-6">
+            <div className="inline-block p-3 bg-accent/20 rounded-2xl backdrop-blur-sm border border-accent/30">
+              <Sparkles className="h-8 w-8 text-accent" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight">
+              A Legacy of Simplicity & Dedication
+            </h2>
+            <p className="text-xl text-primary-foreground/90 font-serif italic">
+              "My only goal is to serve the Ummah and preserve the light of knowledge for future generations."
+            </p>
+            <div className="pt-4">
+              <div className="text-white font-bold text-xl">Mufti Imamuddin Jaami'i</div>
+              <div className="text-accent font-medium">Founder & Visionary</div>
+            </div>
+          </div>
+          
+          <div className="md:col-span-7 space-y-8 bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 shadow-2xl">
+            <div className="space-y-4">
+              <p className="text-lg text-primary-foreground/90 leading-relaxed">
+                Founded by <span className="font-bold text-accent">Mufti Imamuddin Jaami'i</span> in 1995, Ehya Ul Uloom Niswa is the fruit of a lifetime of hard work. 
+                Despite his humble village origins and weak financial start, he traveled across multiple states, sacrificing personal comfort to master Islamic sciences. 
+                His life is defined by profound simplicity and an unwavering commitment to the future of the Muslim Ummah.
+              </p>
+              <div className="h-px bg-white/10 w-full my-6" />
+              <div className="font-urdu space-y-4" dir="rtl">
+                <p className="text-2xl leading-loose text-accent font-bold">
+                  خدمتِ امت اور سادگی کا نمونہ
+                </p>
+                <p className="text-xl leading-relaxed text-primary-foreground/90">
+                  مفتی امام الدین جمیعی کی زندگی سادگی، تقویٰ اور انتھک محنت کی ایک روشن مثال ہے۔ 1995 میں اس ادارے کی بنیاد رکھ کر انہوں نے امتِ مسلمہ کے مستقبل کو سنوارنے کا بیڑا اٹھایا۔ ایک معمولی گاؤں سے تعلق رکھنے والے مفتی صاحب نے محدود وسائل کے باوجود کئی ریاستوں کا تعلیمی سفر کیا اور اپنی پوری زندگی علم دین کی ترویج اور امت کی خدمت کے لیے وقف کر دی۔
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
