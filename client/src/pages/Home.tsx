@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAnnouncements, useDailyInspirations } from "@/hooks/use-madrasa";
 import { Link } from "wouter";
-import { ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck, Book, Bell, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck, Book, Bell, Sparkles, BookOpen, ShieldCheck, Target } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
@@ -49,10 +49,10 @@ export default function Home() {
               </span>
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed">
-              Welcome to Ehya Ul Uloom Niswa. A sanctuary for learning, spiritual growth, and community building. Join us on a journey of discovery.
+              Welcome to Ehya Ul Uloom Niswa. Preserving the light of Iman, nurturing sacred knowledge, and shaping the future of the Ummah through Taqwa and Education.
             </p>
             <p className="text-xl md:text-2xl text-accent max-w-2xl mx-auto mb-8 leading-relaxed font-urdu" dir="rtl">
-              احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ روحانی ترقی اور سماجی تعمیر کا ایک مرکز۔ ہمارے ساتھ اس تعلیمی سفر میں شامل ہوں۔
+              احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ ایمان کی روشنی کی حفاظت، علم دین کی آبیاری، اور تقویٰ و تعلیم کے ذریعے امتِ مسلمہ کے مستقبل کی تعمیر۔
             </p>
             <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 mb-8 max-w-2xl mx-auto">
               <p className="text-lg md:text-xl text-primary-foreground leading-relaxed">
@@ -149,32 +149,66 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Mission & Founder's Journey Section */}
+      {/* Mission Section */}
       <section className="mb-16">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="space-y-6"
+            className="space-y-8"
           >
-            <h2 className="text-3xl font-serif font-bold text-primary">Our Mission</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Our mission is to provide high-quality Islamic education that empowers individuals to lead lives of purpose, integrity, and service. 
-              We are dedicated to providing free education and essential resources to poor students, ensuring knowledge is accessible to all.
-            </p>
-            <div className="mt-2 p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
+            <div>
+              <h2 className="text-3xl font-serif font-bold text-primary mb-4">Our Mission</h2>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Empowering the next generation of Muslim women with authentic Islamic knowledge and character.
+              </p>
+            </div>
+
+            <div className="grid gap-6">
+              <div className="flex gap-4 p-4 rounded-2xl bg-primary/5 border border-primary/10 hover-elevate transition-all">
+                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <BookOpen className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-primary">Sacred Knowledge</h3>
+                  <p className="text-sm text-muted-foreground">Comprehensive curriculum in Quran, Hadith, and Fiqh.</p>
+                </div>
+              </div>
+
+              <div className="flex gap-4 p-4 rounded-2xl bg-accent/5 border border-accent/10 hover-elevate transition-all">
+                <div className="h-12 w-12 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="h-6 w-6 text-accent" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-primary">Character Building</h3>
+                  <p className="text-sm text-muted-foreground">Nurturing Taqwa, modesty, and Islamic values (Akhlaq).</p>
+                </div>
+              </div>
+
+              <div className="flex gap-4 p-4 rounded-2xl bg-primary/5 border border-primary/10 hover-elevate transition-all">
+                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <Users className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-primary">Ummah Service</h3>
+                  <p className="text-sm text-muted-foreground">Preparing dedicated teachers and leaders for the community.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
               <p className="text-xl leading-loose text-accent">
                 ہمارا مشن اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا ہے جو طالبات کو مقصد اور خدمت کی زندگی گزارنے کے لیے بااختیار بنائے۔ ہم غریب طالبات کو مفت تعلیم اور ضروری وسائل فراہم کرنے کے لیے وقف ہیں، تاکہ علم سب کے لیے قابل رسائی ہو۔
               </p>
             </div>
-            <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
-              <h4 className="font-bold text-primary mb-2">Current Strength & Impact</h4>
-              <p className="text-muted-foreground">Currently, we have approximately <span className="font-bold text-primary">150 students</span> pursuing their education in a nurturing environment.</p>
-            </div>
           </motion.div>
-          <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-video md:aspect-auto md:h-full">
-            <img src={banner2} alt="Students studying" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-primary/10" />
+          <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] md:aspect-auto md:h-[600px] group">
+            <img src={banner2} alt="Students studying" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
+            <div className="absolute bottom-8 left-8 right-8 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+              <div className="text-white font-serif text-2xl mb-2 italic">"Knowledge is a light that Allah throws into the heart."</div>
+              <div className="text-accent font-medium">— Imam Malik (RA)</div>
+            </div>
           </div>
         </div>
       </section>
