@@ -263,22 +263,29 @@ export default function Home() {
 
       {/* Campus Life Section */}
       <section className="mb-16">
-        <SectionHeader 
-          title="Campus Life" 
-          subtitle="Glimpses into our vibrant learning environment and facilities."
-          centered
-        />
+        <div className="flex flex-col md:flex-row justify-between items-end gap-4 mb-8">
+          <SectionHeader 
+            title="Campus Life" 
+            subtitle="Glimpses into our vibrant learning environment and facilities."
+          />
+          <div className="font-urdu text-right" dir="rtl">
+            <h2 className="text-3xl font-bold text-accent mb-2">کیمپس کی زندگی</h2>
+            <p className="text-muted-foreground">روزمرہ کی سرگرمیوں اور ہماری سہولیات کی جھلکیاں</p>
+          </div>
+        </div>
         <div className="grid md:grid-cols-2 gap-8 mb-16">
           <div className="group relative rounded-3xl overflow-hidden shadow-xl aspect-video border border-border">
             <img src={libraryImg} alt="Madrasa Library" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-6">
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex flex-col justify-end p-6">
               <p className="text-white font-serif text-xl font-bold">Comprehensive Library</p>
+              <p className="text-accent font-urdu text-lg" dir="rtl">ادارے کی لائبریری</p>
             </div>
           </div>
           <div className="group relative rounded-3xl overflow-hidden shadow-xl aspect-video border border-border">
             <img src={activityImg} alt="Student Activities" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-6">
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex flex-col justify-end p-6">
               <p className="text-white font-serif text-xl font-bold">Islamic Environment</p>
+              <p className="text-accent font-urdu text-lg" dir="rtl">اسلامی ماحول</p>
             </div>
           </div>
         </div>
