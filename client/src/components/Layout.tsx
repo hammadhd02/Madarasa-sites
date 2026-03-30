@@ -1,6 +1,6 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, BookOpen, GraduationCap, Calendar, Users, Mail, Home, Sparkles } from "lucide-react";
+import { Menu, X, BookOpen, GraduationCap, Calendar, Users, Mail, Home, Sparkles, BadgeDollarSign } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import logoImg from "@/assets/logo.png";
@@ -16,6 +16,7 @@ const navItems = [
   { href: "/courses", label: "Courses", icon: GraduationCap },
   { href: "/events", label: "Events", icon: Calendar },
   { href: "/teachers", label: "Teachers", icon: Users },
+  { href: "/fees", label: "Fee Structure", icon: BadgeDollarSign },
   { href: "/contact", label: "Contact", icon: Mail },
 ];
 
