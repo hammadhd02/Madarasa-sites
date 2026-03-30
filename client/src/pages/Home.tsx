@@ -3,8 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAnnouncements, useDailyInspirations } from "@/hooks/use-madrasa";
 import { Link } from "wouter";
-import { ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck, Book, Bell, Sparkles, BookOpen, ShieldCheck, Target, IndianRupee, Phone, Mail } from "lucide-react";
-import { SectionHeader } from "@/components/SectionHeader";
+import {
+  ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck,
+  Book, Bell, Sparkles, BookOpen, ShieldCheck, IndianRupee, Phone,
+  Star, Award, Heart, Flame, Globe, ChevronRight,
+} from "lucide-react";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -15,320 +18,397 @@ import banner3 from "@assets/IMG_20260119_132242_1768813893243.jpg";
 import libraryImg from "@assets/IMG_20260119_132256_1769270844047.jpg";
 import activityImg from "@assets/IMG_20260119_132317_1769270844090.jpg";
 
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 30 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay },
+});
+
+const fadeLeft = (delay = 0) => ({
+  initial: { opacity: 0, x: -30 },
+  animate: { opacity: 1, x: 0 },
+  transition: { duration: 0.6, delay },
+});
+
 export default function Home() {
   const { data: announcements, isLoading } = useAnnouncements();
   const { data: inspirations } = useDailyInspirations();
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative py-12 md:py-24 overflow-hidden rounded-3xl bg-primary text-primary-foreground mb-16 shadow-2xl">
-        {/* Background Images Overlay */}
+
+      {/* ═══════════════════════════════════════════
+          HERO — Full-bleed cinematic
+      ═══════════════════════════════════════════ */}
+      <section className="relative min-h-[85vh] flex items-center rounded-3xl overflow-hidden mb-20 shadow-2xl">
+        {/* Layered background */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-primary/80 z-10" />
-          <div className="grid grid-cols-3 h-full opacity-40">
-            <img src={banner1} alt="Madrasa Banner 1" className="w-full h-full object-cover" />
-            <img src={banner2} alt="Madrasa Banner 2" className="w-full h-full object-cover" />
-            <img src={banner3} alt="Madrasa Banner 3" className="w-full h-full object-cover" />
-          </div>
+          <img src={banner1} alt="Hero" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
         </div>
-        
-        <div className="container relative z-20 px-6 mx-auto flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="inline-flex items-center gap-2 bg-accent/20 backdrop-blur-sm px-4 py-2 rounded-full text-accent-foreground mb-6 border border-accent/30">
-              <span className="text-sm font-bold uppercase tracking-wider">Established: 1995 | Contact Us: 9849132838</span>
-            </div>
-            <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">
-              Ehya Ul Uloom Niswa
-              <span className="block mt-4 text-3xl md:text-5xl font-urdu text-accent" dir="rtl">
-                جامعہ اسلامیہ احیاء العلوم نسواں
-              </span>
-            </h1>
-            <p className="text-lg md:text-xl text-primary-foreground/90 max-w-2xl mx-auto mb-8 leading-relaxed">
-              Welcome to Ehya Ul Uloom Niswa. Preserving the light of Iman, nurturing sacred knowledge, and shaping the future of the Ummah through Taqwa and Education.
-            </p>
-            <p className="text-xl md:text-2xl text-accent max-w-2xl mx-auto mb-8 leading-relaxed font-urdu" dir="rtl">
-              احیاء العلوم نسواں میں آپ کا خیر مقدم ہے۔ ایمان کی روشنی کی حفاظت، علم دین کی آبیاری، اور تقویٰ و تعلیم کے ذریعے امتِ مسلمہ کے مستقبل کی تعمیر۔
-            </p>
-            <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 mb-8 max-w-2xl mx-auto">
-              <p className="text-lg md:text-xl text-primary-foreground leading-relaxed">
-                Whether you want to enroll your child or just say Salaam, we are here to answer any questions you may have.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+
+        {/* Floating orbs */}
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-accent/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-64 h-64 bg-accent/10 rounded-full blur-2xl pointer-events-none" />
+
+        {/* Decorative Arabic calligraphy-style pattern top-right */}
+        <div className="absolute top-6 right-6 text-white/5 text-[10rem] font-urdu select-none pointer-events-none leading-none" dir="rtl">
+          ﷽
+        </div>
+
+        <div className="relative z-10 w-full px-8 md:px-16 py-20">
+          <div className="max-w-3xl">
+            <motion.div {...fadeUp(0)}>
+              <div className="inline-flex items-center gap-2 bg-accent/25 backdrop-blur-sm px-5 py-2.5 rounded-full border border-accent/40 mb-8">
+                <Star className="h-3.5 w-3.5 text-accent fill-accent" />
+                <span className="text-sm font-bold text-accent uppercase tracking-widest">Est. 1995 · Hyderabad</span>
+              </div>
+            </motion.div>
+
+            <motion.h1 {...fadeUp(0.1)} className="text-5xl md:text-7xl font-serif font-bold text-white leading-[1.1] mb-4">
+              Ehya Ul<br />
+              <span className="text-accent">Uloom Niswa</span>
+            </motion.h1>
+
+            <motion.p {...fadeUp(0.2)} className="font-urdu text-3xl md:text-4xl text-white/90 leading-relaxed mb-6" dir="rtl">
+              جامعہ اسلامیہ احیاء العلوم نسواں
+            </motion.p>
+
+            <motion.p {...fadeUp(0.3)} className="text-lg md:text-xl text-white/80 max-w-xl leading-relaxed mb-10">
+              Preserving the light of Iman, nurturing sacred knowledge, and shaping the future of the Ummah — one girl at a time.
+            </motion.p>
+
+            <motion.div {...fadeUp(0.4)} className="flex flex-wrap gap-4">
               <Link href="/courses">
-                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 text-lg px-8 py-6 rounded-xl shadow-lg hover:shadow-xl transition-all">
-                  Explore Courses
+                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-bold text-base px-8 py-6 rounded-2xl shadow-lg shadow-accent/30 hover:shadow-xl hover:shadow-accent/40 transition-all hover:-translate-y-0.5">
+                  Explore Courses <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10 text-lg px-8 py-6 rounded-xl">
+                <Button size="lg" variant="outline" className="border-white/40 bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 text-base px-8 py-6 rounded-2xl font-bold transition-all hover:-translate-y-0.5">
                   Contact Us
                 </Button>
               </Link>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Right side image stack — desktop only */}
+        <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden lg:flex flex-col gap-2 p-4 pointer-events-none">
+          <div className="flex-1 rounded-2xl overflow-hidden opacity-50">
+            <img src={banner2} alt="" className="w-full h-full object-cover" />
+          </div>
+          <div className="flex-1 rounded-2xl overflow-hidden opacity-30">
+            <img src={banner3} alt="" className="w-full h-full object-cover" />
+          </div>
         </div>
       </section>
 
-      {/* Quick Access Shortcuts */}
-      <section className="mb-16">
-        <SectionHeader 
-          title="Quick Access" 
-          subtitle="Direct links to essential Madrasa services and daily practices."
-          centered
-        />
+      {/* ═══════════════════════════════════════════
+          STATS STRIP
+      ═══════════════════════════════════════════ */}
+      <section className="mb-20">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { number: "30+", label: "Years of Excellence", urdu: "برس کا تجربہ", icon: Award, gradient: "from-emerald-500 to-teal-600" },
+            { number: "150+", label: "Students Enrolled", urdu: "طالبات زیرِ تعلیم", icon: Users, gradient: "from-violet-500 to-purple-600" },
+            { number: "4+", label: "Islamic Programmes", urdu: "اسلامی پروگرام", icon: BookOpen, gradient: "from-amber-500 to-orange-600" },
+            { number: "100%", label: "Qualified Faculty", urdu: "مستند اساتذہ", icon: Star, gradient: "from-rose-500 to-pink-600" },
+          ].map((stat, i) => (
+            <motion.div
+              key={i}
+              {...fadeUp(i * 0.1)}
+              className="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-default"
+            >
+              <div className={cn("absolute inset-0 bg-gradient-to-br opacity-90", stat.gradient)} />
+              <div className="relative z-10 p-6 text-white text-center">
+                <stat.icon className="h-7 w-7 mx-auto mb-3 opacity-80" />
+                <div className="text-3xl md:text-4xl font-serif font-bold mb-1">{stat.number}</div>
+                <div className="text-sm font-semibold opacity-90">{stat.label}</div>
+                <div className="font-urdu text-xs opacity-75 mt-1" dir="rtl">{stat.urdu}</div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════
+          QUICK ACCESS — Redesigned vibrant grid
+      ═══════════════════════════════════════════ */}
+      <section className="mb-20">
+        <div className="text-center mb-10">
+          <motion.h2 {...fadeUp()} className="text-3xl md:text-4xl font-serif font-bold text-primary">Quick Access</motion.h2>
+          <motion.p {...fadeUp(0.1)} className="font-urdu text-xl text-accent mt-2" dir="rtl">فوری رسائی</motion.p>
+          <motion.div {...fadeUp(0.15)} className="h-1 w-16 bg-accent rounded-full mx-auto mt-4" />
+        </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {[
-            { label: "Prayer Times", urdu: "نماز کے اوقات", icon: Clock, href: "/prayer-times", color: "bg-teal-500" },
-            { label: "Dua & Ahadith", urdu: "دعا اور احادیث", icon: Book, href: "/knowledge", color: "bg-purple-500" },
-            { label: "Classes", urdu: "کلاسز", icon: GraduationCap, href: "/courses", color: "bg-green-500" },
-            { label: "Attendance", urdu: "حاضری", icon: ClipboardCheck, href: "/contact", color: "bg-orange-500" },
-            { label: "Announcements", urdu: "اعلانات", icon: Bell, href: "/", color: "bg-red-500" },
-            { label: "Teachers", urdu: "اساتذہ", icon: Users, href: "/teachers", color: "bg-blue-500" },
+            { label: "Prayer Times", urdu: "نماز کے اوقات", icon: Clock, href: "/prayer-times", gradient: "from-teal-400 to-cyan-600", bg: "bg-teal-50" },
+            { label: "Dua & Hadith", urdu: "دعا و احادیث", icon: Book, href: "/knowledge", gradient: "from-violet-400 to-purple-600", bg: "bg-violet-50" },
+            { label: "Courses", urdu: "کلاسز", icon: GraduationCap, href: "/courses", gradient: "from-emerald-400 to-green-600", bg: "bg-emerald-50" },
+            { label: "Events", urdu: "تقریبات", icon: Calendar, href: "/events", gradient: "from-amber-400 to-orange-500", bg: "bg-amber-50" },
+            { label: "Announcements", urdu: "اعلانات", icon: Bell, href: "/", gradient: "from-rose-400 to-red-500", bg: "bg-rose-50" },
+            { label: "Teachers", urdu: "اساتذہ", icon: Users, href: "/teachers", gradient: "from-blue-400 to-indigo-600", bg: "bg-blue-50" },
           ].map((shortcut, idx) => (
-            <Link key={idx} href={shortcut.href}>
-              <div className="group flex flex-col items-center p-6 bg-card rounded-2xl border border-border/50 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer text-center">
-                <div className={cn("p-3 rounded-xl mb-3 text-white transition-transform group-hover:scale-110", shortcut.color)}>
-                  <shortcut.icon className="h-6 w-6" />
+            <motion.div key={idx} {...fadeUp(idx * 0.07)}>
+              <Link href={shortcut.href}>
+                <div className={cn("group flex flex-col items-center p-5 rounded-2xl border border-border/30 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 cursor-pointer text-center", shortcut.bg)}>
+                  <div className={cn("p-3.5 rounded-2xl mb-3 text-white bg-gradient-to-br shadow-md group-hover:scale-110 transition-transform duration-300", shortcut.gradient)}>
+                    <shortcut.icon className="h-6 w-6" />
+                  </div>
+                  <span className="text-sm font-bold text-foreground">{shortcut.label}</span>
+                  <span className="text-xs font-urdu text-muted-foreground mt-1" dir="rtl">{shortcut.urdu}</span>
                 </div>
-                <span className="text-sm font-semibold text-primary">{shortcut.label}</span>
-                <span className="text-xs font-urdu text-primary/70 mt-1" dir="rtl">{shortcut.urdu}</span>
-              </div>
-            </Link>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="mb-16">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-serif font-bold text-primary mb-2">Why Choose Ehya Ul Uloom Niswa?</h2>
-          <div className="font-urdu text-2xl text-primary" dir="rtl">
+      {/* ═══════════════════════════════════════════
+          WHY CHOOSE US — Bold gradient cards
+      ═══════════════════════════════════════════ */}
+      <section className="mb-20">
+        <div className="text-center mb-12">
+          <motion.div {...fadeUp()}>
+            <Badge className="bg-accent/15 text-accent border-accent/30 mb-4 text-sm px-4 py-1.5">Our Strengths</Badge>
+          </motion.div>
+          <motion.h2 {...fadeUp(0.1)} className="text-3xl md:text-4xl font-serif font-bold text-primary mb-2">
+            Why Choose Ehya Ul Uloom Niswa?
+          </motion.h2>
+          <motion.p {...fadeUp(0.15)} className="font-urdu text-2xl text-accent" dir="rtl">
             ہم احیاء العلوم نسواں کا انتخاب کیوں کریں؟
-          </div>
+          </motion.p>
+          <motion.div {...fadeUp(0.2)} className="h-1 w-16 bg-accent rounded-full mx-auto mt-4" />
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
+
+        <div className="grid md:grid-cols-3 gap-6">
           {[
-            { 
-              title: "Expert Female Faculty", 
+            {
+              title: "Expert Female Faculty",
               urdu: "ماہر معلمات",
-              desc: "Our institution is primarily led by qualified female scholars (Alimas), providing a comfortable and dedicated learning environment for girls.",
-              urduDesc: "ہمارا ادارہ بنیادی طور پر مستند عالمات کے زیرِ نگرانی ہے، جو طالبات کے لیے ایک پرسکون اور مخصوص تعلیمی ماحول فراہم کرتا ہے۔",
-              icon: <Users className="h-8 w-8 text-primary" />
+              desc: "Qualified female Alimas lead our institution, creating a dedicated and comfortable environment for every girl.",
+              urduDesc: "مستند عالمات ہمارے ادارے کی رہنمائی کرتی ہیں، طالبات کے لیے پرسکون ماحول فراہم کرتی ہیں۔",
+              icon: Users,
+              gradient: "from-emerald-500 to-teal-600",
+              glow: "shadow-emerald-200",
+              iconBg: "bg-emerald-100",
+              iconColor: "text-emerald-600",
             },
-            { 
-              title: "Holistic Character Building", 
+            {
+              title: "Holistic Character Building",
               urdu: "جامع تربیت",
-              desc: "We focus not just on academic excellence, but also on nurturing Tarbiyah (moral upbringing) and Akhlaq (character) in every student.",
-              urduDesc: "ہم صرف تعلیمی برتری پر ہی نہیں، بلکہ ہر طالبہ کی اخلاقی تربیت اور کردار سازی پر بھی توجہ دیتے ہیں۔",
-              icon: <Sparkles className="h-8 w-8 text-primary" />
+              desc: "Beyond academics — we nurture Tarbiyah, Taqwa, and Akhlaq so every student becomes a role model.",
+              urduDesc: "تعلیم کے ساتھ ساتھ تربیت، تقویٰ اور اخلاق پر خصوصی توجہ دی جاتی ہے۔",
+              icon: Sparkles,
+              gradient: "from-violet-500 to-purple-600",
+              glow: "shadow-violet-200",
+              iconBg: "bg-violet-100",
+              iconColor: "text-violet-600",
             },
-            { 
-              title: "Support for Deserving Students", 
+            {
+              title: "Support for Deserving Students",
               urdu: "مستحق طالبات کی مدد",
-              desc: "We believe no deserving student should be denied Islamic education. Fee concessions are available for genuinely poor students — contact us to learn more.",
-              urduDesc: "ہم یقین رکھتے ہیں کہ کوئی بھی مستحق طالبہ تعلیم سے محروم نہ ہو۔ غریب طالبات کے لیے فیس میں رعایت دستیاب ہے — مزید معلومات کے لیے ہم سے رابطہ کریں۔",
-              icon: <GraduationCap className="h-8 w-8 text-primary" />
-            }
+              desc: "Fee concessions are available for genuinely poor students. We believe no deserving girl should be denied Islamic education.",
+              urduDesc: "غریب طالبات کے لیے فیس میں رعایت دستیاب ہے۔ کوئی بھی مستحق طالبہ تعلیم سے محروم نہ رہے۔",
+              icon: Heart,
+              gradient: "from-rose-500 to-pink-600",
+              glow: "shadow-rose-200",
+              iconBg: "bg-rose-100",
+              iconColor: "text-rose-600",
+            },
           ].map((reason, idx) => (
-            <div key={idx} className="bg-card p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-all text-center">
-              <div className="inline-flex p-4 bg-primary/5 rounded-2xl mb-6">
-                {reason.icon}
+            <motion.div key={idx} {...fadeUp(idx * 0.12)}>
+              <div className={cn("group relative bg-white rounded-3xl border border-border/30 p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-400 overflow-hidden h-full", "shadow-lg", reason.glow)}>
+                {/* top color bar */}
+                <div className={cn("absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r rounded-t-3xl", reason.gradient)} />
+                {/* bg glow on hover */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-500 bg-gradient-to-br from-primary to-accent rounded-3xl" />
+
+                <div className={cn("inline-flex p-4 rounded-2xl mb-5", reason.iconBg)}>
+                  <reason.icon className={cn("h-8 w-8", reason.iconColor)} />
+                </div>
+                <h3 className="font-serif text-xl font-bold text-primary mb-1">{reason.title}</h3>
+                <p className="font-urdu text-accent text-lg mb-4 leading-relaxed" dir="rtl">{reason.urdu}</p>
+                <p className="text-muted-foreground leading-relaxed text-sm mb-3">{reason.desc}</p>
+                <p className="font-urdu text-muted-foreground text-sm leading-loose" dir="rtl">{reason.urduDesc}</p>
               </div>
-              <h3 className="font-serif text-xl font-bold text-primary mb-2">{reason.title}</h3>
-              <div className="font-urdu text-xl text-primary mb-4" dir="rtl">{reason.urdu}</div>
-              <p className="text-muted-foreground leading-relaxed mb-4">{reason.desc}</p>
-              <p className="font-urdu text-muted-foreground text-lg leading-loose" dir="rtl">{reason.urduDesc}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* Mission Section */}
-      <section className="mb-16">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="space-y-8"
-          >
-            <div>
-              <h2 className="text-3xl font-serif font-bold text-primary mb-4">Our Mission</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Empowering the next generation of Muslim women with authentic Islamic knowledge and character.
-              </p>
-            </div>
-
-            <div className="grid gap-6">
-              <div className="flex gap-4 p-4 rounded-2xl bg-primary/5 border border-primary/10 hover-elevate transition-all">
-                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <BookOpen className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-primary">Sacred Knowledge</h3>
-                  <p className="text-sm text-muted-foreground">Comprehensive curriculum in Quran, Hadith, and Fiqh.</p>
-                </div>
+      {/* ═══════════════════════════════════════════
+          MISSION — Bento-style split layout
+      ═══════════════════════════════════════════ */}
+      <section className="mb-20">
+        <div className="grid lg:grid-cols-5 gap-6">
+          {/* Image */}
+          <motion.div {...fadeLeft()} className="lg:col-span-2 relative rounded-3xl overflow-hidden shadow-2xl min-h-[400px]">
+            <img src={banner2} alt="Students studying" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <div className="bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/20">
+                <p className="text-white font-serif text-lg italic mb-2">"Knowledge is a light that Allah throws into the heart."</p>
+                <p className="text-accent text-sm font-semibold">— Imam Malik (RA)</p>
               </div>
-
-              <div className="flex gap-4 p-4 rounded-2xl bg-accent/5 border border-accent/10 hover-elevate transition-all">
-                <div className="h-12 w-12 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-                  <ShieldCheck className="h-6 w-6 text-accent" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-primary">Character Building</h3>
-                  <p className="text-sm text-muted-foreground">Nurturing Taqwa, modesty, and Islamic values (Akhlaq).</p>
-                </div>
-              </div>
-
-              <div className="flex gap-4 p-4 rounded-2xl bg-primary/5 border border-primary/10 hover-elevate transition-all">
-                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <Users className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-primary">Ummah Service</h3>
-                  <p className="text-sm text-muted-foreground">Preparing dedicated teachers and leaders for the community.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
-              <p className="text-xl leading-loose text-accent">
-                ہمارا مشن اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا ہے جو طالبات کو مقصد اور خدمت کی زندگی گزارنے کے لیے بااختیار بنائے۔ ہم مستحق طالبات کو فیس میں رعایت فراہم کرنے کے لیے وقف ہیں تاکہ کوئی بھی غریب طالبہ علم سے محروم نہ رہے۔
-              </p>
             </div>
           </motion.div>
-          <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] md:aspect-auto md:h-[600px] group">
-            <img src={banner2} alt="Students studying" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
-            <div className="absolute bottom-8 left-8 right-8 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
-              <div className="text-white font-serif text-2xl mb-2 italic">"Knowledge is a light that Allah throws into the heart."</div>
-              <div className="text-accent font-medium">— Imam Malik (RA)</div>
+
+          {/* Right side bento blocks */}
+          <div className="lg:col-span-3 grid grid-cols-1 gap-4">
+            <motion.div {...fadeUp(0.1)}>
+              <div className="bg-primary text-primary-foreground rounded-3xl p-8">
+                <h2 className="font-serif text-2xl md:text-3xl font-bold mb-3">Our Mission</h2>
+                <p className="text-primary-foreground/80 leading-relaxed mb-4">
+                  Empowering the next generation of Muslim women with authentic Islamic knowledge, character, and purpose.
+                </p>
+                <p className="font-urdu text-accent text-xl leading-loose" dir="rtl">
+                  ہمارا مشن: اگلی نسل کی مسلم خواتین کو اسلامی علم، کردار اور مقصد سے آراستہ کرنا۔
+                </p>
+              </div>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                { icon: BookOpen, title: "Sacred Knowledge", desc: "Quran, Hadith & Fiqh", ur: "قرآن، حدیث و فقہ", color: "bg-emerald-500", bg: "bg-emerald-50 border-emerald-100" },
+                { icon: ShieldCheck, title: "Character Building", desc: "Taqwa & Akhlaq", ur: "تقویٰ اور اخلاق", color: "bg-amber-500", bg: "bg-amber-50 border-amber-100" },
+                { icon: Globe, title: "Ummah Service", desc: "Leaders & Scholars", ur: "علماء اور قائدین", color: "bg-violet-500", bg: "bg-violet-50 border-violet-100" },
+              ].map((item, i) => (
+                <motion.div key={i} {...fadeUp(0.2 + i * 0.1)}>
+                  <div className={cn("rounded-2xl border p-5 text-center hover:-translate-y-1 hover:shadow-md transition-all duration-300", item.bg)}>
+                    <div className={cn("inline-flex p-3 rounded-xl text-white mb-3", item.color)}>
+                      <item.icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="font-bold text-foreground text-sm mb-1">{item.title}</h3>
+                    <p className="text-xs text-muted-foreground">{item.desc}</p>
+                    <p className="font-urdu text-xs text-accent mt-1" dir="rtl">{item.ur}</p>
+                  </div>
+                </motion.div>
+              ))}
             </div>
+
+            <motion.div {...fadeUp(0.4)}>
+              <div className="bg-accent/10 border border-accent/20 rounded-3xl p-6 font-urdu" dir="rtl">
+                <Flame className="h-5 w-5 text-accent mb-2 ml-auto" />
+                <p className="text-lg text-foreground leading-loose">
+                  ہمارا مشن اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا ہے۔ ہم مستحق طالبات کو فیس میں رعایت دیتے ہیں تاکہ کوئی بھی محروم نہ رہے۔
+                </p>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Dedicated Founder Tribute Section */}
-      <section className="mb-16 relative py-16 px-8 md:px-12 rounded-[2rem] overflow-hidden">
-        {/* Visual background element */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-primary/90 z-0" />
-        <div className="absolute top-0 right-0 w-64 h-64 bg-accent/10 rounded-full -mr-32 -mt-32 blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full -ml-32 -mb-32 blur-3xl" />
-        
-        <div className="relative z-10 grid md:grid-cols-12 gap-12 items-center">
-          <div className="md:col-span-5 space-y-6">
-            <div className="inline-block p-3 bg-accent/20 rounded-2xl backdrop-blur-sm border border-accent/30">
-              <Sparkles className="h-8 w-8 text-accent" />
-            </div>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight">
-              A Legacy of Simplicity & Dedication
-            </h2>
-            <p className="text-xl text-primary-foreground/90 font-serif italic">
-              "My only goal is to serve the Ummah and preserve the light of knowledge for future generations."
-            </p>
-            <div className="pt-4">
-              <div className="text-white font-bold text-xl">Mufti Imamuddin Jaami'i</div>
-              <div className="text-accent font-medium">Founder & Visionary</div>
-            </div>
-          </div>
-          
-          <div className="md:col-span-7 space-y-8 bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 shadow-2xl">
-            <div className="space-y-4">
-              <p className="text-lg text-primary-foreground/90 leading-relaxed">
-                Founded by <span className="font-bold text-accent">Mufti Imamuddin Jaami'i</span> in 1995, Ehya Ul Uloom Niswa is the fruit of a lifetime of hard work. 
-                Despite his humble village origins and weak financial start, he traveled across multiple states, sacrificing personal comfort to master Islamic sciences. 
-                His life is defined by profound simplicity and an unwavering commitment to the future of the Muslim Ummah.
-              </p>
-              <div className="h-px bg-white/10 w-full my-6" />
-              <div className="font-urdu space-y-4" dir="rtl">
-                <p className="text-2xl leading-loose text-accent font-bold">
-                  خدمتِ امت اور سادگی کا نمونہ
-                </p>
-                <p className="text-xl leading-relaxed text-primary-foreground/90">
-                  مفتی امام الدین جمیعی کی زندگی سادگی، تقویٰ اور انتھک محنت کی ایک روشن مثال ہے۔ 1995 میں اس ادارے کی بنیاد رکھ کر انہوں نے امتِ مسلمہ کے مستقبل کو سنوارنے کا بیڑا اٹھایا۔ ایک معمولی گاؤں سے تعلق رکھنے والے مفتی صاحب نے محدود وسائل کے باوجود کئی ریاستوں کا تعلیمی سفر کیا اور اپنی پوری زندگی علم دین کی ترویج اور امت کی خدمت کے لیے وقف کر دی۔
-                </p>
-              </div>
-            </div>
-          </div>
+      {/* ═══════════════════════════════════════════
+          FOUNDER TRIBUTE — Cinematic dark
+      ═══════════════════════════════════════════ */}
+      <section className="mb-20 relative rounded-[2rem] overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={banner3} alt="" className="w-full h-full object-cover opacity-20" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/97 to-primary/90" />
         </div>
-      </section>
+        <div className="absolute top-0 right-0 w-80 h-80 bg-accent/10 rounded-full -mr-40 -mt-40 blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full -ml-40 -mb-40 blur-3xl" />
 
-      {/* Fee Structure CTA Section */}
-      <section className="mb-16">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-primary to-primary/90 text-primary-foreground shadow-2xl">
-          <div
-            className="absolute inset-0 opacity-10 pointer-events-none"
-            style={{
-              backgroundImage: `radial-gradient(circle at 10% 60%, hsl(45 60% 50%) 0%, transparent 50%),
-                radial-gradient(circle at 90% 30%, hsl(45 60% 50%) 0%, transparent 40%)`,
-            }}
-          />
-          <div className="relative z-10 grid md:grid-cols-2 gap-0">
-            {/* Left: Info */}
-            <div className="p-8 md:p-12">
-              <div className="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 rounded-full px-4 py-2 mb-6">
-                <IndianRupee className="h-4 w-4 text-accent" />
-                <span className="text-sm font-bold text-accent uppercase tracking-wider">Admissions Open</span>
+        <div className="relative z-10 p-10 md:p-16">
+          <div className="grid md:grid-cols-12 gap-12 items-center">
+            <div className="md:col-span-4 space-y-6">
+              <div className="inline-flex p-3 bg-accent/20 rounded-2xl border border-accent/30">
+                <Sparkles className="h-8 w-8 text-accent" />
               </div>
-              <h2 className="font-serif text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">
-                Fee Structure & Admissions
+              <h2 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight">
+                A Legacy of Simplicity & Dedication
               </h2>
-              <p className="font-urdu text-xl text-accent mb-4 leading-relaxed" dir="rtl">
+              <div className="w-12 h-1 bg-accent rounded-full" />
+              <blockquote className="text-lg text-white/80 font-serif italic border-l-2 border-accent pl-4">
+                "My only goal is to serve the Ummah and preserve the light of knowledge."
+              </blockquote>
+              <div>
+                <p className="text-white font-bold text-lg">Mufti Imamuddin Jaami'i</p>
+                <p className="text-accent font-medium">Founder & Visionary · 1995</p>
+              </div>
+            </div>
+
+            <div className="md:col-span-8">
+              <div className="bg-white/5 backdrop-blur-md rounded-3xl border border-white/10 p-8 md:p-10 shadow-2xl">
+                <p className="text-lg text-primary-foreground/90 leading-relaxed mb-6">
+                  Founded by <span className="font-bold text-accent">Mufti Imamuddin Jaami'i</span> in 1995,
+                  Ehya Ul Uloom Niswa is the fruit of a lifetime of dedication. Despite humble village origins
+                  and limited means, he traveled across multiple states, sacrificing personal comfort to master
+                  Islamic sciences. His life embodies profound simplicity and an unwavering commitment to the Muslim Ummah.
+                </p>
+                <div className="h-px bg-white/10 mb-6" />
+                <div className="font-urdu space-y-3" dir="rtl">
+                  <p className="text-2xl text-accent font-bold leading-loose">خدمتِ امت اور سادگی کا نمونہ</p>
+                  <p className="text-lg text-primary-foreground/85 leading-loose">
+                    مفتی امام الدین جمیعی کی زندگی سادگی، تقویٰ اور انتھک محنت کی روشن مثال ہے۔ 1995 میں اس ادارے کی بنیاد رکھ کر انہوں نے امتِ مسلمہ کی خدمت کا بیڑا اٹھایا — محدود وسائل کے باوجود کئی ریاستوں کا سفر کیا اور اپنی پوری زندگی علمِ دین کے لیے وقف کر دی۔
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════
+          FEE STRUCTURE CTA — Eye-catching split
+      ═══════════════════════════════════════════ */}
+      <section className="mb-20">
+        <motion.div {...fadeUp()} className="relative rounded-3xl overflow-hidden shadow-2xl">
+          {/* Background */}
+          <div className="absolute inset-0 bg-gradient-to-br from-amber-500 via-accent to-amber-600" />
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNCI+PHBhdGggZD0iTTM2IDM0di00aC0ydjRoLTR2Mmg0djRoMnYtNGg0di0yaC00em0wLTMwVjBoLTJ2NGgtNHYyaDR2NGgyVjZoNFY0aC00ek02IDM0di00SDR2NGgNdjJoNHY0aDJWNGg0di0ySDZ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-20" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-2xl" />
+
+          <div className="relative z-10 grid md:grid-cols-2">
+            <div className="p-10 md:p-14">
+              <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 mb-6">
+                <IndianRupee className="h-4 w-4 text-white" />
+                <span className="text-sm font-bold text-white uppercase tracking-widest">Admissions Open</span>
+              </div>
+              <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-3 leading-tight">
+                Fee Structure<br />& Admissions
+              </h2>
+              <p className="font-urdu text-2xl text-white/90 mb-5 leading-relaxed" dir="rtl">
                 فیس اور داخلے کی معلومات
               </p>
-              <p className="text-primary-foreground/85 leading-relaxed mb-4">
-                Our programmes are offered at an accessible fee. Contact us directly to get the current
-                fee schedule for each programme. Fee concessions are available for students from
-                genuinely poor families.
+              <p className="text-white/85 leading-relaxed mb-2">
+                Our programmes are offered at an accessible fee. Contact us for the current schedule.
+                Fee concessions available for genuinely poor families.
               </p>
-              <p className="font-urdu text-primary-foreground/80 text-base leading-relaxed" dir="rtl">
-                ہمارے پروگرام قابلِ رسائی فیس پر پیش کیے جاتے ہیں۔ موجودہ فیس کی تفصیل جاننے کے لیے ہم سے رابطہ کریں۔ واقعی غریب گھرانوں کی طالبات کے لیے فیس میں رعایت دستیاب ہے۔
+              <p className="font-urdu text-white/80 text-base leading-relaxed" dir="rtl">
+                واقعی غریب گھرانوں کے لیے فیس میں رعایت دستیاب ہے۔
               </p>
             </div>
 
-            {/* Right: Action Buttons + Key Points */}
-            <div className="bg-white/5 backdrop-blur-sm border-l border-white/10 p-8 md:p-12 flex flex-col justify-center gap-6">
-              <div className="space-y-3">
-                {[
-                  { icon: BookOpen, text: "Hifz, Nazra, Dars-e-Nizami & more", ur: "حفظ، ناظرہ، درسِ نظامی اور مزید" },
-                  { icon: Clock, text: "Classes: Monday–Saturday, 9 AM – 4 PM", ur: "پیر تا ہفتہ، صبح ۹ تا شام ۴ بجے" },
-                  { icon: ShieldCheck, text: "Fee concession for genuinely poor students", ur: "غریب طالبات کے لیے فیس میں رعایت" },
-                ].map((pt, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div className="bg-accent/20 rounded-lg p-1.5 shrink-0 mt-0.5">
-                      <pt.icon className="h-4 w-4 text-accent" />
-                    </div>
-                    <div>
-                      <p className="text-white text-sm font-medium">{pt.text}</p>
-                      <p className="font-urdu text-accent text-xs mt-0.5" dir="rtl">{pt.ur}</p>
-                    </div>
+            <div className="bg-white/10 backdrop-blur-sm border-l border-white/20 p-10 md:p-14 flex flex-col justify-center gap-5">
+              {[
+                { icon: BookOpen, text: "Hifz, Nazra, Dars-e-Nizami & more", ur: "حفظ، ناظرہ، درسِ نظامی اور مزید" },
+                { icon: Clock, text: "Mon–Sat · 9 AM – 4 PM", ur: "پیر تا ہفتہ · صبح ۹ تا شام ۴" },
+                { icon: ShieldCheck, text: "Fee concession for poor students", ur: "غریب طالبات کے لیے فیس میں رعایت" },
+              ].map((pt, i) => (
+                <div key={i} className="flex items-start gap-3">
+                  <div className="bg-white/20 rounded-lg p-2 shrink-0">
+                    <pt.icon className="h-4 w-4 text-white" />
                   </div>
-                ))}
-              </div>
+                  <div>
+                    <p className="text-white font-semibold text-sm">{pt.text}</p>
+                    <p className="font-urdu text-white/75 text-xs mt-0.5" dir="rtl">{pt.ur}</p>
+                  </div>
+                </div>
+              ))}
 
               <div className="flex flex-col gap-3 pt-2">
                 <Link href="/fees">
-                  <Button
-                    size="lg"
-                    className="bg-accent hover:bg-accent/90 text-white font-bold shadow-lg w-full"
-                    data-testid="button-home-fee-details"
-                  >
+                  <Button size="lg" className="bg-white text-amber-600 hover:bg-white/90 font-bold shadow-lg w-full hover:-translate-y-0.5 transition-all">
                     <IndianRupee className="h-4 w-4 mr-2" />
                     View Fee Details
                   </Button>
                 </Link>
                 <a href="tel:9849132838" className="w-full">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="border-white/40 text-white hover:bg-white/10 font-bold w-full"
-                    data-testid="button-home-fee-call"
-                  >
+                  <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/15 font-bold w-full hover:-translate-y-0.5 transition-all">
                     <Phone className="h-4 w-4 mr-2" />
                     Call: 9849132838
                   </Button>
@@ -336,92 +416,99 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </motion.div>
+      </section>
+
+      {/* ═══════════════════════════════════════════
+          CAMPUS LIFE — Full-bleed image gallery
+      ═══════════════════════════════════════════ */}
+      <section className="mb-20">
+        <div className="text-center mb-10">
+          <motion.h2 {...fadeUp()} className="text-3xl md:text-4xl font-serif font-bold text-primary">Campus Life</motion.h2>
+          <motion.p {...fadeUp(0.1)} className="font-urdu text-xl text-accent mt-2" dir="rtl">کیمپس کی زندگی</motion.p>
+          <motion.p {...fadeUp(0.15)} className="text-muted-foreground mt-2">Glimpses into our vibrant Islamic learning environment.</motion.p>
+          <motion.div {...fadeUp(0.2)} className="h-1 w-16 bg-accent rounded-full mx-auto mt-4" />
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6 mb-16">
+          {[
+            { src: libraryImg, title: "Comprehensive Library", urdu: "ادارے کی لائبریری", badge: "Library" },
+            { src: activityImg, title: "Islamic Environment", urdu: "اسلامی ماحول", badge: "Campus" },
+          ].map((img, i) => (
+            <motion.div key={i} {...fadeUp(i * 0.15)}>
+              <div className="group relative rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 aspect-video border border-border/30">
+                <img src={img.src} alt={img.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-accent text-white border-0 font-semibold">{img.badge}</Badge>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <p className="text-white font-serif text-xl font-bold">{img.title}</p>
+                  <p className="text-accent font-urdu text-base mt-1" dir="rtl">{img.urdu}</p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </section>
 
-      {/* Campus Life Section */}
+      {/* ═══════════════════════════════════════════
+          ANNOUNCEMENTS — Colourful card grid
+      ═══════════════════════════════════════════ */}
       <section className="mb-16">
-        <div className="flex flex-col md:flex-row justify-between items-end gap-4 mb-8">
-          <SectionHeader 
-            title="Campus Life" 
-            subtitle="Glimpses into our vibrant learning environment and facilities."
-          />
-          <div className="font-urdu text-right" dir="rtl">
-            <h2 className="text-3xl font-bold text-accent mb-2">کیمپس کی زندگی</h2>
-            <p className="text-muted-foreground">روزمرہ کی سرگرمیوں اور ہماری سہولیات کی جھلکیاں</p>
+        <div className="flex items-end justify-between mb-10">
+          <div>
+            <motion.h2 {...fadeUp()} className="text-3xl md:text-4xl font-serif font-bold text-primary">Latest Announcements</motion.h2>
+            <motion.p {...fadeUp(0.1)} className="font-urdu text-xl text-accent mt-1" dir="rtl">تازہ اعلانات</motion.p>
+            <motion.div {...fadeUp(0.15)} className="h-1 w-16 bg-accent rounded-full mt-4" />
           </div>
+          <Link href="/events">
+            <Button variant="ghost" className="text-primary font-semibold hover:text-accent gap-1">
+              View All <ChevronRight className="h-4 w-4" />
+            </Button>
+          </Link>
         </div>
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
-          <div className="group relative rounded-3xl overflow-hidden shadow-xl aspect-video border border-border">
-            <img src={libraryImg} alt="Madrasa Library" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex flex-col justify-end p-6">
-              <p className="text-white font-serif text-xl font-bold">Comprehensive Library</p>
-              <p className="text-accent font-urdu text-lg" dir="rtl">ادارے کی لائبریری</p>
-            </div>
-          </div>
-          <div className="group relative rounded-3xl overflow-hidden shadow-xl aspect-video border border-border">
-            <img src={activityImg} alt="Student Activities" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex flex-col justify-end p-6">
-              <p className="text-white font-serif text-xl font-bold">Islamic Environment</p>
-              <p className="text-accent font-urdu text-lg" dir="rtl">اسلامی ماحول</p>
-            </div>
-          </div>
-        </div>
-
-        <SectionHeader 
-          title="Latest Announcements" 
-          subtitle="Stay updated with the latest news and updates from our administration."
-          centered
-        />
 
         {isLoading ? (
-          <div className="grid md:grid-cols-2 gap-6">
-            {[1, 2].map((i) => (
+          <div className="grid md:grid-cols-3 gap-6">
+            {[1, 2, 3].map((i) => (
               <div key={i} className="h-48 bg-muted rounded-2xl animate-pulse" />
             ))}
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {announcements?.length === 0 ? (
-              <div className="col-span-full text-center py-12 bg-secondary/30 rounded-2xl border border-dashed border-secondary-foreground/20">
-                <p className="text-muted-foreground">No announcements at the moment.</p>
+              <div className="col-span-full text-center py-16 bg-secondary/30 rounded-3xl border border-dashed border-border">
+                <Bell className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
+                <p className="text-muted-foreground font-medium">No announcements at the moment.</p>
               </div>
             ) : (
-              announcements?.map((announcement) => (
-                <Card key={announcement.id} className="border-border/50 shadow-sm hover:shadow-md transition-shadow duration-300">
-                  <CardHeader>
-                    <div className="flex items-center gap-2 text-sm text-accent font-medium mb-2">
-                      <Calendar className="h-4 w-4" />
-                      {announcement.date ? format(new Date(announcement.date), 'MMMM d, yyyy') : 'Recent'}
-                    </div>
-                    <CardTitle className="font-serif text-xl text-primary">{announcement.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground line-clamp-3 leading-relaxed">
-                      {announcement.content}
-                    </p>
-                  </CardContent>
-                </Card>
+              announcements?.map((announcement, idx) => (
+                <motion.div key={announcement.id} {...fadeUp(idx * 0.1)}>
+                  <Card className="group border-border/40 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 rounded-2xl overflow-hidden h-full">
+                    <div className="h-1.5 bg-gradient-to-r from-primary to-accent" />
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center gap-2 text-sm text-accent font-semibold mb-2">
+                        <Calendar className="h-4 w-4" />
+                        {announcement.date ? format(new Date(announcement.date), 'MMMM d, yyyy') : 'Recent'}
+                      </div>
+                      <CardTitle className="font-serif text-lg text-primary leading-snug group-hover:text-accent transition-colors">
+                        {announcement.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-muted-foreground line-clamp-3 leading-relaxed text-sm">
+                        {announcement.content}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               ))
             )}
           </div>
         )}
       </section>
 
-      {/* Features/Values Section */}
-      <section className="grid md:grid-cols-3 gap-8 mb-16">
-        {[
-          { title: "Qualified Teachers", desc: "Learn from experienced educators with deep knowledge of Islamic sciences.", icon: "👨‍🏫" },
-          { title: "Holistic Curriculum", desc: "A balanced approach combining traditional wisdom with modern relevance.", icon: "📚" },
-          { title: "Community Focus", desc: "Building strong bonds through brotherhood, sisterhood, and service.", icon: "🤝" }
-        ].map((feature, idx) => (
-          <div key={idx} className="bg-card p-8 rounded-2xl border border-border/50 shadow-sm text-center hover:-translate-y-1 transition-transform duration-300">
-            <div className="text-4xl mb-4">{feature.icon}</div>
-            <h3 className="font-serif text-xl font-bold text-primary mb-3">{feature.title}</h3>
-            <p className="text-muted-foreground">{feature.desc}</p>
-          </div>
-        ))}
-      </section>
     </Layout>
   );
 }
