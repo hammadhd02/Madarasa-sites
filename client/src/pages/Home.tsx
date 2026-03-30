@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAnnouncements, useDailyInspirations } from "@/hooks/use-madrasa";
 import { Link } from "wouter";
-import { ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck, Book, Bell, Sparkles, BookOpen, ShieldCheck, Target } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck, Book, Bell, Sparkles, BookOpen, ShieldCheck, Target, IndianRupee, Phone, Mail } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
@@ -129,10 +129,10 @@ export default function Home() {
               icon: <Sparkles className="h-8 w-8 text-primary" />
             },
             { 
-              title: "Accessible Education for All", 
-              urdu: "سب کے لیے تعلیم",
-              desc: "True to our mission of social service, we provide free education and resources to poor students, ensuring knowledge reaches every doorstep.",
-              urduDesc: "سماجی خدمت کے مشن کے تحت، ہم غریب طالبات کو مفت تعلیم اور وسائل فراہم کرتے ہیں تاکہ علم ہر دہلیز تک پہنچ سکے۔",
+              title: "Support for Deserving Students", 
+              urdu: "مستحق طالبات کی مدد",
+              desc: "We believe no deserving student should be denied Islamic education. Fee concessions are available for genuinely poor students — contact us to learn more.",
+              urduDesc: "ہم یقین رکھتے ہیں کہ کوئی بھی مستحق طالبہ تعلیم سے محروم نہ ہو۔ غریب طالبات کے لیے فیس میں رعایت دستیاب ہے — مزید معلومات کے لیے ہم سے رابطہ کریں۔",
               icon: <GraduationCap className="h-8 w-8 text-primary" />
             }
           ].map((reason, idx) => (
@@ -198,7 +198,7 @@ export default function Home() {
 
             <div className="p-4 bg-primary/5 rounded-xl border border-primary/10 font-urdu" dir="rtl">
               <p className="text-xl leading-loose text-accent">
-                ہمارا مشن اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا ہے جو طالبات کو مقصد اور خدمت کی زندگی گزارنے کے لیے بااختیار بنائے۔ ہم غریب طالبات کو مفت تعلیم اور ضروری وسائل فراہم کرنے کے لیے وقف ہیں، تاکہ علم سب کے لیے قابل رسائی ہو۔
+                ہمارا مشن اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا ہے جو طالبات کو مقصد اور خدمت کی زندگی گزارنے کے لیے بااختیار بنائے۔ ہم مستحق طالبات کو فیس میں رعایت فراہم کرنے کے لیے وقف ہیں تاکہ کوئی بھی غریب طالبہ علم سے محروم نہ رہے۔
               </p>
             </div>
           </motion.div>
@@ -258,8 +258,86 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      {/* (Section moved above) */}
+      {/* Fee Structure CTA Section */}
+      <section className="mb-16">
+        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-primary to-primary/90 text-primary-foreground shadow-2xl">
+          <div
+            className="absolute inset-0 opacity-10 pointer-events-none"
+            style={{
+              backgroundImage: `radial-gradient(circle at 10% 60%, hsl(45 60% 50%) 0%, transparent 50%),
+                radial-gradient(circle at 90% 30%, hsl(45 60% 50%) 0%, transparent 40%)`,
+            }}
+          />
+          <div className="relative z-10 grid md:grid-cols-2 gap-0">
+            {/* Left: Info */}
+            <div className="p-8 md:p-12">
+              <div className="inline-flex items-center gap-2 bg-accent/20 border border-accent/30 rounded-full px-4 py-2 mb-6">
+                <IndianRupee className="h-4 w-4 text-accent" />
+                <span className="text-sm font-bold text-accent uppercase tracking-wider">Admissions Open</span>
+              </div>
+              <h2 className="font-serif text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">
+                Fee Structure & Admissions
+              </h2>
+              <p className="font-urdu text-xl text-accent mb-4 leading-relaxed" dir="rtl">
+                فیس اور داخلے کی معلومات
+              </p>
+              <p className="text-primary-foreground/85 leading-relaxed mb-4">
+                Our programmes are offered at an accessible fee. Contact us directly to get the current
+                fee schedule for each programme. Fee concessions are available for students from
+                genuinely poor families.
+              </p>
+              <p className="font-urdu text-primary-foreground/80 text-base leading-relaxed" dir="rtl">
+                ہمارے پروگرام قابلِ رسائی فیس پر پیش کیے جاتے ہیں۔ موجودہ فیس کی تفصیل جاننے کے لیے ہم سے رابطہ کریں۔ واقعی غریب گھرانوں کی طالبات کے لیے فیس میں رعایت دستیاب ہے۔
+              </p>
+            </div>
+
+            {/* Right: Action Buttons + Key Points */}
+            <div className="bg-white/5 backdrop-blur-sm border-l border-white/10 p-8 md:p-12 flex flex-col justify-center gap-6">
+              <div className="space-y-3">
+                {[
+                  { icon: BookOpen, text: "Hifz, Nazra, Dars-e-Nizami & more", ur: "حفظ، ناظرہ، درسِ نظامی اور مزید" },
+                  { icon: Clock, text: "Classes: Monday–Saturday, 9 AM – 4 PM", ur: "پیر تا ہفتہ، صبح ۹ تا شام ۴ بجے" },
+                  { icon: ShieldCheck, text: "Fee concession for genuinely poor students", ur: "غریب طالبات کے لیے فیس میں رعایت" },
+                ].map((pt, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <div className="bg-accent/20 rounded-lg p-1.5 shrink-0 mt-0.5">
+                      <pt.icon className="h-4 w-4 text-accent" />
+                    </div>
+                    <div>
+                      <p className="text-white text-sm font-medium">{pt.text}</p>
+                      <p className="font-urdu text-accent text-xs mt-0.5" dir="rtl">{pt.ur}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col gap-3 pt-2">
+                <Link href="/fees">
+                  <Button
+                    size="lg"
+                    className="bg-accent hover:bg-accent/90 text-white font-bold shadow-lg w-full"
+                    data-testid="button-home-fee-details"
+                  >
+                    <IndianRupee className="h-4 w-4 mr-2" />
+                    View Fee Details
+                  </Button>
+                </Link>
+                <a href="tel:9849132838" className="w-full">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-white/40 text-white hover:bg-white/10 font-bold w-full"
+                    data-testid="button-home-fee-call"
+                  >
+                    <Phone className="h-4 w-4 mr-2" />
+                    Call: 9849132838
+                  </Button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Campus Life Section */}
       <section className="mb-16">
