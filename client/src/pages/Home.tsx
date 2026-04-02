@@ -4,9 +4,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAnnouncements, useDailyInspirations } from "@/hooks/use-madrasa";
 import { Link } from "wouter";
 import {
-  ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck,
+  ArrowRight, Calendar, Clock, Users, GraduationCap,
   Book, Bell, Sparkles, BookOpen, ShieldCheck, IndianRupee, Phone,
-  Star, Award, Heart, Flame, Globe, ChevronRight,
+  Star, Award, Heart, Flame, Globe, ChevronRight, MapPin, CheckCircle2,
 } from "lucide-react";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
@@ -38,6 +38,47 @@ export default function Home() {
     <Layout>
 
       {/* ═══════════════════════════════════════════
+          ADMISSIONS OPEN BANNER
+      ═══════════════════════════════════════════ */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="relative rounded-2xl overflow-hidden mb-5 shadow-lg"
+        data-testid="banner-admissions-open"
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary" />
+        <div className="relative z-10 py-4 px-6 flex flex-col sm:flex-row items-center justify-center gap-3 text-center flex-wrap">
+          <span className="flex items-center gap-2 shrink-0">
+            <span className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-white" />
+            </span>
+            <span className="text-white font-bold text-base md:text-lg uppercase tracking-wide">
+              Admissions Are Open!
+            </span>
+          </span>
+          <span className="hidden sm:block text-white/50">·</span>
+          <span className="font-urdu text-white text-lg md:text-xl font-bold leading-relaxed" dir="rtl">
+            داخلے جاری ہیں — شائقین اولیائے طالبات عجلت فرمائیں
+          </span>
+          <span className="hidden sm:block text-white/50">·</span>
+          <div className="flex gap-2 shrink-0">
+            <Link href="/fees">
+              <Button size="sm" className="bg-white/20 hover:bg-white/30 text-white border border-white/30 font-bold rounded-full px-4">
+                <IndianRupee className="h-3.5 w-3.5 mr-1" /> Fee Structure
+              </Button>
+            </Link>
+            <a href="tel:9849132838">
+              <Button size="sm" className="bg-white text-primary hover:bg-white/90 font-bold rounded-full px-4 shadow-md">
+                <Phone className="h-3.5 w-3.5 mr-1" /> Call Now
+              </Button>
+            </a>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* ═══════════════════════════════════════════
           HERO — Full-bleed cinematic
       ═══════════════════════════════════════════ */}
       <section className="relative min-h-[85vh] flex items-center rounded-3xl overflow-hidden mb-20 shadow-2xl">
@@ -60,26 +101,40 @@ export default function Home() {
         <div className="relative z-10 w-full px-8 md:px-16 py-20">
           <div className="max-w-3xl">
             <motion.div {...fadeUp(0)}>
-              <div className="inline-flex items-center gap-2 bg-accent/25 backdrop-blur-sm px-5 py-2.5 rounded-full border border-accent/40 mb-8">
-                <Star className="h-3.5 w-3.5 text-accent fill-accent" />
-                <span className="text-sm font-bold text-accent uppercase tracking-widest">Est. 1995 · Hyderabad</span>
+              <div className="flex flex-wrap gap-2 mb-7">
+                <div className="inline-flex items-center gap-2 bg-accent/25 backdrop-blur-sm px-5 py-2 rounded-full border border-accent/40">
+                  <Star className="h-3.5 w-3.5 text-accent fill-accent" />
+                  <span className="text-sm font-bold text-accent uppercase tracking-widest">Est. 1995</span>
+                </div>
+                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20">
+                  <span className="text-sm text-white/90 font-semibold">Regd. No. 5598/96</span>
+                </div>
               </div>
             </motion.div>
 
-            <motion.h1 {...fadeUp(0.1)} className="text-5xl md:text-7xl font-serif font-bold text-white leading-[1.1] mb-4">
+            <motion.h1 {...fadeUp(0.1)} className="text-5xl md:text-7xl font-serif font-bold text-white leading-[1.1] mb-3">
               Ehya Ul<br />
               <span className="text-accent">Uloom Niswa</span>
             </motion.h1>
 
-            <motion.p {...fadeUp(0.2)} className="font-urdu text-3xl md:text-4xl text-white/90 leading-relaxed mb-6" dir="rtl">
-              جامعہ اسلامیہ احیاء العلوم نسواں
+            <motion.p {...fadeUp(0.2)} className="font-urdu text-3xl md:text-4xl text-white/90 leading-relaxed mb-5" dir="rtl">
+              جامعہ اسلامیہ احیاء العلوم (نسواں)
             </motion.p>
 
-            <motion.p {...fadeUp(0.3)} className="text-lg md:text-xl text-white/80 max-w-xl leading-relaxed mb-10">
-              Preserving the light of Iman, nurturing sacred knowledge, and shaping the future of the Ummah — one girl at a time.
-            </motion.p>
+            {/* Quranic Hadith from flyer */}
+            <motion.div {...fadeUp(0.25)} className="bg-white/10 backdrop-blur-sm border border-accent/30 rounded-2xl px-6 py-4 mb-5 max-w-xl">
+              <p className="font-urdu text-accent text-xl leading-loose font-bold" dir="rtl">
+                «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»
+              </p>
+              <p className="text-white/75 text-sm mt-1 italic">"The best of you are those who learn the Quran and teach it." — Sahih Bukhari</p>
+            </motion.div>
 
-            <motion.div {...fadeUp(0.4)} className="flex flex-wrap gap-4">
+            <motion.div {...fadeUp(0.28)} className="flex items-start gap-2 text-white/75 text-sm mb-6">
+              <MapPin className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+              <span>Hasan Nagar, Ranga Reddy Dist., Telangana (Hyderabad) — 500052</span>
+            </motion.div>
+
+            <motion.div {...fadeUp(0.32)} className="flex flex-wrap gap-4 mb-6">
               <Link href="/courses">
                 <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-bold text-base px-8 py-6 rounded-2xl shadow-lg shadow-accent/30 hover:shadow-xl hover:shadow-accent/40 transition-all hover:-translate-y-0.5">
                   Explore Courses <ArrowRight className="h-4 w-4 ml-2" />
@@ -90,6 +145,16 @@ export default function Home() {
                   Contact Us
                 </Button>
               </Link>
+            </motion.div>
+
+            {/* Phone numbers */}
+            <motion.div {...fadeUp(0.38)} className="flex flex-wrap gap-5">
+              <a href="tel:9849132838" className="inline-flex items-center gap-2 text-white/70 hover:text-accent transition-colors text-sm font-medium">
+                <Phone className="h-4 w-4" /> 9849132838
+              </a>
+              <a href="tel:9701013912" className="inline-flex items-center gap-2 text-white/70 hover:text-accent transition-colors text-sm font-medium">
+                <Phone className="h-4 w-4" /> 9701013912
+              </a>
             </motion.div>
           </div>
         </div>
@@ -113,8 +178,8 @@ export default function Home() {
           {[
             { number: "30+", label: "Years of Excellence", urdu: "برس کا تجربہ", icon: Award, gradient: "from-emerald-500 to-teal-600" },
             { number: "150+", label: "Students Enrolled", urdu: "طالبات زیرِ تعلیم", icon: Users, gradient: "from-violet-500 to-purple-600" },
-            { number: "4+", label: "Islamic Programmes", urdu: "اسلامی پروگرام", icon: BookOpen, gradient: "from-amber-500 to-orange-600" },
-            { number: "100%", label: "Qualified Faculty", urdu: "مستند اساتذہ", icon: Star, gradient: "from-rose-500 to-pink-600" },
+            { number: "15+", label: "Hafiz-ul-Quran", urdu: "حافظاتِ قرآن", icon: BookOpen, gradient: "from-amber-500 to-orange-600" },
+            { number: "9+", label: "Alima Graduates", urdu: "فارغ التحصیل عالمات", icon: Star, gradient: "from-rose-500 to-pink-600" },
           ].map((stat, i) => (
             <motion.div
               key={i}
@@ -164,6 +229,94 @@ export default function Home() {
             </motion.div>
           ))}
         </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════
+          DEPARTMENTS / COURSES OFFERED — from flyer
+      ═══════════════════════════════════════════ */}
+      <section className="mb-20">
+        <div className="text-center mb-10">
+          <motion.div {...fadeUp()}>
+            <Badge className="bg-primary/10 text-primary border-primary/20 mb-3 text-sm px-4 py-1.5">Our Programmes</Badge>
+          </motion.div>
+          <motion.h2 {...fadeUp(0.1)} className="text-3xl md:text-4xl font-serif font-bold text-primary mb-2">
+            Departments & Courses
+          </motion.h2>
+          <motion.p {...fadeUp(0.15)} className="font-urdu text-2xl text-accent" dir="rtl">شعبہ جات</motion.p>
+          <motion.div {...fadeUp(0.2)} className="h-1 w-16 bg-accent rounded-full mx-auto mt-4" />
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            {
+              num: "١",
+              title: "Hifz with Tajweed",
+              urdu: "شعبہ حفظ بالتجوید",
+              desc: "Memorisation of the Holy Quran with correct Tajweed rules under experienced female teachers.",
+              urduDesc: "تجوید کے اصولوں کے ساتھ قرآن مجید کا مکمل حفظ — تجربہ کار معلمات کی زیرِ نگرانی۔",
+              gradient: "from-emerald-500 to-teal-600",
+              glow: "shadow-emerald-100",
+              iconBg: "bg-emerald-50 border-emerald-100",
+            },
+            {
+              num: "٢",
+              title: "Nazra & Qaida",
+              urdu: "شعبہ ناظرہ و قاعدہ",
+              desc: "Foundational Quranic reading and Qaida for beginners of all ages — the first step towards Quran learning.",
+              urduDesc: "قاعدہ اور ناظرہ — ہر عمر کی ابتدائی طالبات کے لیے قرآن پڑھنے کی بنیادی تعلیم۔",
+              gradient: "from-violet-500 to-purple-600",
+              glow: "shadow-violet-100",
+              iconBg: "bg-violet-50 border-violet-100",
+            },
+            {
+              num: "٣",
+              title: "Alima Course (5 Years)",
+              urdu: "شعبہ عربی — عالمہ اول تا پنجم",
+              desc: "Comprehensive 5-year Islamic scholarship programme — Arabic, Quran, Hadith, Fiqh & Islamic Sciences. Admission after examination.",
+              urduDesc: "پانچ سالہ عالمہ کورس — عربی، قرآن، حدیث، فقہ۔\nنوٹ: داخلہ بعد از امتحان ہوگا۔",
+              gradient: "from-amber-500 to-orange-600",
+              glow: "shadow-amber-100",
+              iconBg: "bg-amber-50 border-amber-100",
+            },
+          ].map((dept, idx) => (
+            <motion.div key={idx} {...fadeUp(idx * 0.12)}>
+              <div className={cn(
+                "group relative bg-white rounded-3xl border p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 h-full shadow-md",
+                dept.glow, dept.iconBg
+              )}>
+                <div className={cn("absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r rounded-t-3xl", dept.gradient)} />
+                <div className="flex items-start gap-4 mb-5">
+                  <div className={cn("inline-flex items-center justify-center w-12 h-12 rounded-2xl text-white text-2xl font-bold font-urdu shrink-0 bg-gradient-to-br shadow-md", dept.gradient)}>
+                    {dept.num}
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-lg font-bold text-primary leading-tight">{dept.title}</h3>
+                    <p className="font-urdu text-accent text-base leading-loose mt-0.5" dir="rtl">{dept.urdu}</p>
+                  </div>
+                </div>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-3">{dept.desc}</p>
+                <p className="font-urdu text-muted-foreground text-sm leading-loose whitespace-pre-line" dir="rtl">{dept.urduDesc}</p>
+                <div className="mt-4 pt-4 border-t border-border/30">
+                  <Link href="/courses">
+                    <span className="text-xs font-semibold text-accent hover:underline cursor-pointer flex items-center gap-1">
+                      Learn more <ChevronRight className="h-3 w-3" />
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Note from flyer */}
+        <motion.div {...fadeUp(0.4)} className="mt-6 bg-accent/8 border border-accent/25 rounded-2xl px-7 py-5 flex gap-4 items-start">
+          <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-1" />
+          <div>
+            <p className="text-foreground font-semibold text-sm mb-1">Admissions Note</p>
+            <p className="text-muted-foreground text-sm">For the Alima Course (Year 1–5), admission is granted only after a qualifying examination.</p>
+            <p className="font-urdu text-accent text-base mt-1 leading-loose" dir="rtl">عالمہ اول تا پنجم میں داخلے بعد از امتحان ہی لیے جائیں گے۔</p>
+          </div>
+        </motion.div>
       </section>
 
       {/* ═══════════════════════════════════════════
