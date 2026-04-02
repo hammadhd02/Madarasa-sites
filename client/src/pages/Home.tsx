@@ -174,38 +174,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════
-          QUICK ACCESS — Redesigned vibrant grid
-      ═══════════════════════════════════════════ */}
-      <section className="mb-20">
-        <div className="text-center mb-10">
-          <motion.h2 {...fadeUp()} className="text-3xl md:text-4xl font-serif font-bold text-primary">Quick Access</motion.h2>
-          <motion.p {...fadeUp(0.1)} className="font-urdu text-xl text-accent mt-2" dir="rtl">فوری رسائی</motion.p>
-          <motion.div {...fadeUp(0.15)} className="h-1 w-16 bg-accent rounded-full mx-auto mt-4" />
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {[
-            { label: "Prayer Times", urdu: "نماز کے اوقات", icon: Clock, href: "/prayer-times", gradient: "from-teal-400 to-cyan-600", bg: "bg-teal-50" },
-            { label: "Dua & Hadith", urdu: "دعا و احادیث", icon: Book, href: "/knowledge", gradient: "from-violet-400 to-purple-600", bg: "bg-violet-50" },
-            { label: "Courses", urdu: "کلاسز", icon: GraduationCap, href: "/courses", gradient: "from-emerald-400 to-green-600", bg: "bg-emerald-50" },
-            { label: "Events", urdu: "تقریبات", icon: Calendar, href: "/events", gradient: "from-amber-400 to-orange-500", bg: "bg-amber-50" },
-            { label: "Announcements", urdu: "اعلانات", icon: Bell, href: "/", gradient: "from-rose-400 to-red-500", bg: "bg-rose-50" },
-            { label: "Teachers", urdu: "اساتذہ", icon: Users, href: "/teachers", gradient: "from-blue-400 to-indigo-600", bg: "bg-blue-50" },
-          ].map((shortcut, idx) => (
-            <motion.div key={idx} {...fadeUp(idx * 0.07)}>
-              <Link href={shortcut.href}>
-                <div className={cn("group flex flex-col items-center p-5 rounded-2xl border border-border/30 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 cursor-pointer text-center", shortcut.bg)}>
-                  <div className={cn("p-3.5 rounded-2xl mb-3 text-white bg-gradient-to-br shadow-md group-hover:scale-110 transition-transform duration-300", shortcut.gradient)}>
-                    <shortcut.icon className="h-6 w-6" />
-                  </div>
-                  <span className="text-sm font-bold text-foreground">{shortcut.label}</span>
-                  <span className="text-xs font-urdu text-muted-foreground mt-1" dir="rtl">{shortcut.urdu}</span>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </section>
 
       {/* ═══════════════════════════════════════════
           WHY CHOOSE US — Bold gradient cards
@@ -548,6 +516,153 @@ export default function Home() {
             )}
           </div>
         )}
+      </section>
+
+      {/* ══════════════════════════════════════════
+          TAARUF — جامعہ کا مختصر تعارف
+      ══════════════════════════════════════════ */}
+      <section className="mb-12">
+        <motion.div {...fadeUp()} className="relative rounded-3xl overflow-hidden shadow-xl">
+          {/* Header bar */}
+          <div className="bg-gradient-to-r from-primary to-primary/90 px-8 md:px-12 py-6 flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <h2 className="font-serif text-xl md:text-2xl font-bold text-white">Introduction to the Institution</h2>
+              <p className="font-urdu text-accent text-2xl md:text-3xl font-bold mt-1 leading-loose" dir="rtl">جامعہ کا مختصر تعارف</p>
+            </div>
+            <div className="font-urdu text-white/60 text-sm text-right leading-loose" dir="rtl">
+              <p>حسن نگر، ضلع رنگا ریڈی، تلنگانہ (حیدرآباد)</p>
+              <p className="text-accent text-xs">Regd. No. 5598/96</p>
+            </div>
+          </div>
+
+          {/* Body */}
+          <div className="bg-gradient-to-br from-primary/5 via-background to-accent/5 border border-border/30 rounded-b-3xl">
+
+            {/* Hadith banner */}
+            <div className="bg-accent/10 border-b border-accent/20 px-8 md:px-12 py-4 flex flex-col md:flex-row items-center justify-between gap-2">
+              <p className="font-urdu text-primary text-xl md:text-2xl font-bold leading-loose" dir="rtl">
+                «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»
+              </p>
+              <p className="text-muted-foreground text-sm italic text-center md:text-right">
+                "The best of you are those who learn the Quran and teach it." <br />
+                <span className="text-accent font-semibold">— Sahih Bukhari</span>
+              </p>
+            </div>
+
+            <div className="p-8 md:p-12">
+              <div className="grid lg:grid-cols-2 gap-10 items-start">
+
+                {/* Urdu taaruf text */}
+                <div className="font-urdu leading-[2.4] text-right" dir="rtl">
+                  <p className="text-foreground text-base md:text-lg mb-4">
+                    اسلام علم و معرفت کا مذہب ہے — ابتدا ہی سے اس نے حصول علم پر زور دیا۔ پہلی وحی جو نازل ہوئی وہ تعلیم و علم سے متعلق تھی۔ اسلام نے بلا تفریق مرد و عورت، امیر و غریب، شہری و دیہاتی — سب کے لیے علم حاصل کرنا ضروری قرار دیا ہے۔
+                  </p>
+                  <p className="text-foreground text-base md:text-lg mb-4">
+                    ہمارے معاشرے میں لڑکیوں کی تعلیم کو نظرانداز کیا جاتا رہا ہے — حالانکہ جب مائیں خود تعلیم و تربیت سے آراستہ ہوں گی تبھی آنے والی نسلیں دین اور اخلاق کی دولت پا سکیں گی۔
+                  </p>
+                  <p className="text-foreground text-base md:text-lg mb-4">
+                    اسی مقصد کے تحت <span className="text-accent font-bold">جامعہ اسلامیہ احیاء العلوم (نسواں)</span> کا قیام <span className="text-accent font-bold">1995ء</span> میں حسن نگر، رنگا ریڈی، حیدرآباد میں عمل میں آیا۔ بانی جامعہ <span className="text-accent font-bold">مفتی امام الدین جمیعی</span> نے اپنی ساری زندگی خدمتِ دین کے لیے وقف کر دی۔
+                  </p>
+                  <p className="text-foreground text-base md:text-lg">
+                    الحمدللہ، جامعہ میں متعدد مستند معلمات اسلامی علوم کی تعلیم و تربیت دے رہی ہیں۔ اب تک تقریباً <span className="text-accent font-bold">۱۵ طالبات</span> حفظِ قرآن مجید کی سعادت حاصل کر چکی ہیں اور <span className="text-accent font-bold">۹ طالبات</span> شعبہ عالمیہ سے فراغت پا چکی ہیں۔
+                  </p>
+                </div>
+
+                {/* Stats + Departments visual */}
+                <div className="space-y-5">
+                  {/* Achievement stats */}
+                  <div className="grid grid-cols-3 gap-3">
+                    {[
+                      { num: "۱۵۰+", label: "طالبات زیرِ تعلیم", en: "Students", gradient: "from-emerald-500 to-teal-600" },
+                      { num: "۱۵+", label: "حافظاتِ قرآن", en: "Hafiz", gradient: "from-violet-500 to-purple-600" },
+                      { num: "۹+", label: "فارغ عالمات", en: "Alima", gradient: "from-amber-500 to-orange-600" },
+                    ].map((s, i) => (
+                      <motion.div key={i} {...fadeUp(0.1 + i * 0.08)} className="relative rounded-2xl overflow-hidden text-center py-5 px-2 shadow-md">
+                        <div className={cn("absolute inset-0 bg-gradient-to-br", s.gradient)} />
+                        <div className="relative z-10 text-white">
+                          <div className="font-urdu text-2xl font-bold">{s.num}</div>
+                          <div className="font-urdu text-xs opacity-85 mt-0.5 leading-snug">{s.label}</div>
+                          <div className="text-[10px] opacity-60 mt-0.5 uppercase tracking-wide">{s.en}</div>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+
+                  {/* Departments */}
+                  <div className="bg-primary/5 rounded-2xl border border-primary/10 p-5">
+                    <p className="font-urdu text-primary font-bold text-lg mb-4 text-right" dir="rtl">شعبہ جات میں داخلہ مطلوب ہے:</p>
+                    <div className="space-y-3">
+                      {[
+                        { num: "١", title: "شعبہ حفظ بالتجوید", note: "Hifz with Tajweed", color: "bg-emerald-500" },
+                        { num: "٢", title: "شعبہ ناظرہ و قاعدہ", note: "Nazra & Qaida", color: "bg-violet-500" },
+                        { num: "٣", title: "شعبہ عربی — عالمہ اول تا پنجم (۵ سالہ کورس)", note: "Alima Course · Admission after exam", color: "bg-amber-500" },
+                      ].map((d, i) => (
+                        <div key={i} className="flex items-start gap-3 bg-white rounded-xl p-3 border border-border/20 shadow-sm">
+                          <span className={cn("inline-flex items-center justify-center w-8 h-8 rounded-lg text-white font-bold text-sm shrink-0 font-urdu", d.color)}>
+                            {d.num}
+                          </span>
+                          <div className="text-right flex-1" dir="rtl">
+                            <p className="font-urdu text-foreground font-semibold text-sm leading-snug">{d.title}</p>
+                            <p className="text-xs text-muted-foreground mt-0.5 text-left" dir="ltr">{d.note}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-3 bg-accent/10 rounded-xl p-3 border border-accent/20">
+                      <p className="font-urdu text-accent text-sm font-bold text-right leading-loose" dir="rtl">
+                        نوٹ: عالمہ اول تا پنجم میں داخلے بعد از امتحان ہی لیے جائیں گے۔
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Contact strip */}
+                  <div className="flex flex-wrap gap-3">
+                    <a href="tel:9849132838" className="flex-1 flex items-center justify-center gap-2 bg-primary text-white rounded-xl py-3 px-4 font-bold text-sm hover:bg-primary/90 transition-colors shadow-sm">
+                      <Phone className="h-4 w-4" /> 9849132838
+                    </a>
+                    <a href="tel:9701013912" className="flex-1 flex items-center justify-center gap-2 bg-accent text-white rounded-xl py-3 px-4 font-bold text-sm hover:bg-accent/90 transition-colors shadow-sm">
+                      <Phone className="h-4 w-4" /> 9701013912
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          QUICK ACCESS — Bottom
+      ══════════════════════════════════════════ */}
+      <section className="mb-10">
+        <div className="text-center mb-8">
+          <motion.h2 {...fadeUp()} className="text-2xl md:text-3xl font-serif font-bold text-primary">Quick Access</motion.h2>
+          <motion.p {...fadeUp(0.1)} className="font-urdu text-xl text-accent mt-1" dir="rtl">فوری رسائی</motion.p>
+          <motion.div {...fadeUp(0.15)} className="h-1 w-14 bg-accent rounded-full mx-auto mt-3" />
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          {[
+            { label: "Prayer Times", urdu: "نماز کے اوقات", icon: Clock, href: "/prayer-times", gradient: "from-teal-400 to-cyan-600", bg: "bg-teal-50" },
+            { label: "Dua & Hadith", urdu: "دعا و احادیث", icon: Book, href: "/knowledge", gradient: "from-violet-400 to-purple-600", bg: "bg-violet-50" },
+            { label: "Courses", urdu: "کلاسز", icon: GraduationCap, href: "/courses", gradient: "from-emerald-400 to-green-600", bg: "bg-emerald-50" },
+            { label: "Events", urdu: "تقریبات", icon: Calendar, href: "/events", gradient: "from-amber-400 to-orange-500", bg: "bg-amber-50" },
+            { label: "Fee Structure", urdu: "فیس کا نظام", icon: IndianRupee, href: "/fees", gradient: "from-rose-400 to-red-500", bg: "bg-rose-50" },
+            { label: "Teachers", urdu: "اساتذہ", icon: Users, href: "/teachers", gradient: "from-blue-400 to-indigo-600", bg: "bg-blue-50" },
+          ].map((shortcut, idx) => (
+            <motion.div key={idx} {...fadeUp(idx * 0.07)}>
+              <Link href={shortcut.href}>
+                <div className={cn("group flex flex-col items-center p-5 rounded-2xl border border-border/30 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 cursor-pointer text-center", shortcut.bg)}>
+                  <div className={cn("p-3.5 rounded-2xl mb-3 text-white bg-gradient-to-br shadow-md group-hover:scale-110 transition-transform duration-300", shortcut.gradient)}>
+                    <shortcut.icon className="h-6 w-6" />
+                  </div>
+                  <span className="text-sm font-bold text-foreground">{shortcut.label}</span>
+                  <span className="text-xs font-urdu text-muted-foreground mt-1" dir="rtl">{shortcut.urdu}</span>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
       </section>
 
       {/* ══════════════════════════════════════════
