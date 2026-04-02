@@ -6,7 +6,7 @@ import { Link } from "wouter";
 import {
   ArrowRight, Calendar, Clock, Users, GraduationCap, ClipboardCheck,
   Book, Bell, Sparkles, BookOpen, ShieldCheck, IndianRupee, Phone,
-  Star, Award, Heart, Flame, Globe, ChevronRight,
+  Star, Award, Heart, Flame, Globe, ChevronRight, CheckCircle2,
 } from "lucide-react";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
@@ -36,6 +36,47 @@ export default function Home() {
 
   return (
     <Layout>
+
+      {/* ══════════════════════════════════════════
+          TOP BANNER — Admissions Open
+      ══════════════════════════════════════════ */}
+      <motion.div
+        initial={{ opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+        className="relative rounded-2xl overflow-hidden mb-5 shadow-lg"
+        data-testid="banner-admissions-open"
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary" />
+        <div className="relative z-10 py-3.5 px-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
+          <span className="flex items-center gap-2 shrink-0">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
+            </span>
+            <span className="text-white font-bold text-sm md:text-base uppercase tracking-wider">
+              Admissions Open!
+            </span>
+          </span>
+          <span className="hidden sm:block text-white/40">|</span>
+          <span className="font-urdu text-white text-base md:text-lg font-bold leading-relaxed" dir="rtl">
+            داخلے جاری ہیں — شائقین اولیائے طالبات عجلت فرمائیں
+          </span>
+          <span className="hidden sm:block text-white/40">|</span>
+          <div className="flex gap-2 shrink-0">
+            <Link href="/fees">
+              <Button size="sm" className="bg-white/20 hover:bg-white/30 text-white border border-white/30 font-bold rounded-full px-4 h-8 text-xs">
+                <IndianRupee className="h-3 w-3 mr-1" /> Fee Structure
+              </Button>
+            </Link>
+            <a href="tel:9849132838">
+              <Button size="sm" className="bg-white text-primary hover:bg-white/90 font-bold rounded-full px-4 h-8 text-xs shadow">
+                <Phone className="h-3 w-3 mr-1" /> Call Now
+              </Button>
+            </a>
+          </div>
+        </div>
+      </motion.div>
 
       {/* ═══════════════════════════════════════════
           HERO — Full-bleed cinematic
@@ -507,6 +548,91 @@ export default function Home() {
             )}
           </div>
         )}
+      </section>
+
+      {/* ══════════════════════════════════════════
+          BOTTOM — Fee Structure & Admissions CTA
+      ══════════════════════════════════════════ */}
+      <section className="mb-6">
+        <motion.div {...fadeUp()} className="relative rounded-3xl overflow-hidden shadow-xl">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-accent/80" />
+          <div className="absolute top-0 right-0 w-72 h-72 bg-accent/15 rounded-full -mr-24 -mt-24 blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-56 h-56 bg-white/5 rounded-full -ml-20 -mb-20 blur-2xl pointer-events-none" />
+
+          <div className="relative z-10 grid md:grid-cols-2 gap-0">
+            {/* Left — Admissions */}
+            <div className="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10">
+              <div className="inline-flex items-center gap-2 bg-white/15 rounded-full px-4 py-1.5 mb-5">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent" />
+                </span>
+                <span className="text-white text-xs font-bold uppercase tracking-widest">Admissions Open</span>
+              </div>
+              <h3 className="font-serif text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">
+                Enrol Your Daughter Today
+              </h3>
+              <p className="font-urdu text-accent text-xl leading-loose mb-4" dir="rtl">
+                اپنی بیٹی کا داخلہ آج ہی کروائیں
+              </p>
+              <p className="text-white/75 text-sm leading-relaxed mb-5">
+                Admissions are now open for all departments — Hifz, Nazra & Qaida, and the 5-year Alima Course. Contact us to register.
+              </p>
+              <p className="font-urdu text-white/70 text-sm leading-loose mb-6" dir="rtl">
+                تمام شعبہ جات میں داخلے جاری ہیں۔ رابطہ کریں اور اپنی بیٹی کا مستقبل روشن کریں۔
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href="tel:9849132838">
+                  <Button className="bg-accent hover:bg-accent/90 text-white font-bold rounded-xl px-6 shadow-lg shadow-accent/30 hover:-translate-y-0.5 transition-all">
+                    <Phone className="h-4 w-4 mr-2" /> 9849132838
+                  </Button>
+                </a>
+                <a href="tel:9701013912">
+                  <Button variant="outline" className="border-white/30 bg-white/10 text-white hover:bg-white/20 font-bold rounded-xl px-6 hover:-translate-y-0.5 transition-all">
+                    <Phone className="h-4 w-4 mr-2" /> 9701013912
+                  </Button>
+                </a>
+              </div>
+            </div>
+
+            {/* Right — Fee Structure */}
+            <div className="p-8 md:p-12">
+              <div className="inline-flex items-center gap-2 bg-accent/20 rounded-full px-4 py-1.5 mb-5">
+                <IndianRupee className="h-3.5 w-3.5 text-accent" />
+                <span className="text-accent text-xs font-bold uppercase tracking-widest">Fee Structure</span>
+              </div>
+              <h3 className="font-serif text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">
+                Affordable Quality Education
+              </h3>
+              <p className="font-urdu text-accent text-xl leading-loose mb-4" dir="rtl">
+                معیاری تعلیم — مناسب فیس
+              </p>
+              <div className="space-y-3 mb-6">
+                {[
+                  { label: "Monthly fees apply for all students", urdu: "تمام طالبات کے لیے ماہانہ فیس" },
+                  { label: "Concessions for genuinely poor families", urdu: "غریب طالبات کے لیے رعایت دستیاب" },
+                  { label: "No girl denied education for inability to pay", urdu: "کوئی مستحق طالبہ محروم نہ رہے" },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <CheckCircle2 className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-white/85 text-sm">{item.label}</p>
+                      <p className="font-urdu text-white/60 text-xs leading-loose" dir="rtl">{item.urdu}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Link href="/fees">
+                <Button className="bg-accent hover:bg-accent/90 text-white font-bold rounded-xl px-6 shadow-lg shadow-accent/30 hover:-translate-y-0.5 transition-all w-full md:w-auto">
+                  View Full Fee Structure <ArrowRight className="h-4 w-4 ml-2" />
+                </Button>
+              </Link>
+              <p className="font-urdu text-white/50 text-xs mt-3 leading-loose" dir="rtl">
+                مکمل فیس کی تفصیل کے لیے ہم سے رابطہ کریں یا فیس پیج دیکھیں۔
+              </p>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
     </Layout>
