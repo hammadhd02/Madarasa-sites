@@ -1,666 +1,286 @@
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useAnnouncements, useDailyInspirations } from "@/hooks/use-madrasa";
 import { Link } from "wouter";
 import {
-  ArrowRight, Calendar, Clock, Users, GraduationCap,
-  Book, Bell, Sparkles, BookOpen, ShieldCheck, IndianRupee, Phone,
-  Star, Award, Heart, Flame, Globe, ChevronRight, MapPin, CheckCircle2,
+  ArrowRight, Phone, MapPin, Star, Award, Users,
+  BookOpen, IndianRupee, CheckCircle2, ChevronRight,
 } from "lucide-react";
-import { format } from "date-fns";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import banner1 from "@assets/WhatsApp_Image_2026-01-19_at_1.24.05_PM_1768891259021.jpeg";
 import banner2 from "@assets/WhatsApp_Image_2026-01-19_at_1.24.06_PM_1768891259022.jpeg";
 import banner3 from "@assets/IMG_20260119_132242_1768813893243.jpg";
-import libraryImg from "@assets/IMG_20260119_132256_1769270844047.jpg";
-import activityImg from "@assets/IMG_20260119_132317_1769270844090.jpg";
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 30 },
+  initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay },
-});
-
-const fadeLeft = (delay = 0) => ({
-  initial: { opacity: 0, x: -30 },
-  animate: { opacity: 1, x: 0 },
-  transition: { duration: 0.6, delay },
+  transition: { duration: 0.55, delay },
 });
 
 export default function Home() {
-  const { data: announcements, isLoading } = useAnnouncements();
-  const { data: inspirations } = useDailyInspirations();
-
   return (
     <Layout>
 
-      {/* ═══════════════════════════════════════════
-          ADMISSIONS OPEN BANNER
-      ═══════════════════════════════════════════ */}
+      {/* ── ADMISSIONS BANNER ── */}
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
+        initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="relative rounded-2xl overflow-hidden mb-5 shadow-lg"
+        transition={{ duration: 0.4 }}
+        className="relative rounded-xl overflow-hidden mb-4 shadow-md"
         data-testid="banner-admissions-open"
       >
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary" />
-        <div className="relative z-10 py-4 px-6 flex flex-col sm:flex-row items-center justify-center gap-3 text-center flex-wrap">
-          <span className="flex items-center gap-2 shrink-0">
-            <span className="relative flex h-3 w-3">
+        <div className="relative z-10 py-3 px-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
+          <span className="flex items-center gap-2">
+            <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-white" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
             </span>
-            <span className="text-white font-bold text-base md:text-lg uppercase tracking-wide">
-              Admissions Are Open!
-            </span>
+            <span className="text-white font-bold text-sm uppercase tracking-wider">Admissions Open!</span>
           </span>
-          <span className="hidden sm:block text-white/50">·</span>
-          <span className="font-urdu text-white text-lg md:text-xl font-bold leading-relaxed" dir="rtl">
+          <span className="text-white/40 hidden sm:inline">|</span>
+          <span className="font-urdu text-white text-base font-bold" dir="rtl">
             داخلے جاری ہیں — شائقین اولیائے طالبات عجلت فرمائیں
           </span>
-          <span className="hidden sm:block text-white/50">·</span>
-          <div className="flex gap-2 shrink-0">
+          <span className="text-white/40 hidden sm:inline">|</span>
+          <div className="flex gap-2">
             <Link href="/fees">
-              <Button size="sm" className="bg-white/20 hover:bg-white/30 text-white border border-white/30 font-bold rounded-full px-4">
-                <IndianRupee className="h-3.5 w-3.5 mr-1" /> Fee Structure
+              <Button size="sm" className="bg-white/20 hover:bg-white/30 text-white border border-white/30 font-bold rounded-full px-3 h-7 text-xs">
+                <IndianRupee className="h-3 w-3 mr-1" /> Fees
               </Button>
             </Link>
             <a href="tel:9849132838">
-              <Button size="sm" className="bg-white text-primary hover:bg-white/90 font-bold rounded-full px-4 shadow-md">
-                <Phone className="h-3.5 w-3.5 mr-1" /> Call Now
+              <Button size="sm" className="bg-white text-primary hover:bg-white/90 font-bold rounded-full px-3 h-7 text-xs shadow">
+                <Phone className="h-3 w-3 mr-1" /> Call
               </Button>
             </a>
           </div>
         </div>
       </motion.div>
 
-      {/* ═══════════════════════════════════════════
-          HERO — Full-bleed cinematic
-      ═══════════════════════════════════════════ */}
-      <section className="relative min-h-[85vh] flex items-center rounded-3xl overflow-hidden mb-20 shadow-2xl">
-        {/* Layered background */}
+      {/* ── HERO + STATS combined ── */}
+      <section className="relative rounded-3xl overflow-hidden shadow-2xl mb-6">
+        {/* Background */}
         <div className="absolute inset-0 z-0">
-          <img src={banner1} alt="Hero" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
+          <img src={banner1} alt="Madrasa" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/97 via-primary/88 to-primary/50" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent" />
         </div>
+        <div className="absolute top-4 right-5 text-white/5 text-[8rem] font-urdu select-none pointer-events-none leading-none" dir="rtl">﷽</div>
 
-        {/* Floating orbs */}
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-accent/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-64 h-64 bg-accent/10 rounded-full blur-2xl pointer-events-none" />
-
-        {/* Decorative Arabic calligraphy-style pattern top-right */}
-        <div className="absolute top-6 right-6 text-white/5 text-[10rem] font-urdu select-none pointer-events-none leading-none" dir="rtl">
-          ﷽
-        </div>
-
-        <div className="relative z-10 w-full px-8 md:px-16 py-20">
-          <div className="max-w-3xl">
-            <motion.div {...fadeUp(0)}>
-              <div className="flex flex-wrap gap-2 mb-7">
-                <div className="inline-flex items-center gap-2 bg-accent/25 backdrop-blur-sm px-5 py-2 rounded-full border border-accent/40">
-                  <Star className="h-3.5 w-3.5 text-accent fill-accent" />
-                  <span className="text-sm font-bold text-accent uppercase tracking-widest">Est. 1995</span>
-                </div>
-                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20">
-                  <span className="text-sm text-white/90 font-semibold">Regd. No. 5598/96</span>
-                </div>
-              </div>
+        <div className="relative z-10 grid lg:grid-cols-2 gap-0">
+          {/* Left: identity */}
+          <div className="px-8 md:px-12 pt-10 pb-6">
+            <motion.div {...fadeUp(0)} className="flex flex-wrap gap-2 mb-5">
+              <span className="inline-flex items-center gap-1.5 bg-accent/25 backdrop-blur-sm px-4 py-1.5 rounded-full border border-accent/40 text-xs font-bold text-accent uppercase tracking-widest">
+                <Star className="h-3 w-3 fill-accent" /> Est. 1995
+              </span>
+              <span className="inline-flex items-center bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/20 text-xs text-white/85 font-semibold">
+                Regd. No. 5598/96
+              </span>
             </motion.div>
 
-            <motion.h1 {...fadeUp(0.1)} className="text-5xl md:text-7xl font-serif font-bold text-white leading-[1.1] mb-3">
-              Ehya Ul<br />
-              <span className="text-accent">Uloom Niswa</span>
+            <motion.h1 {...fadeUp(0.1)} className="text-4xl md:text-6xl font-serif font-bold text-white leading-[1.1] mb-2">
+              Ehya Ul<br /><span className="text-accent">Uloom Niswa</span>
             </motion.h1>
 
-            <motion.p {...fadeUp(0.2)} className="font-urdu text-3xl md:text-4xl text-white/90 leading-relaxed mb-5" dir="rtl">
+            <motion.p {...fadeUp(0.18)} className="font-urdu text-2xl md:text-3xl text-white/90 leading-relaxed mb-4" dir="rtl">
               جامعہ اسلامیہ احیاء العلوم (نسواں)
             </motion.p>
 
-            {/* Quranic Hadith from flyer */}
-            <motion.div {...fadeUp(0.25)} className="bg-white/10 backdrop-blur-sm border border-accent/30 rounded-2xl px-6 py-4 mb-5 max-w-xl">
-              <p className="font-urdu text-accent text-xl leading-loose font-bold" dir="rtl">
+            {/* Hadith */}
+            <motion.div {...fadeUp(0.24)} className="bg-white/10 backdrop-blur-sm border border-accent/30 rounded-xl px-5 py-3 mb-4 max-w-lg">
+              <p className="font-urdu text-accent text-lg leading-loose font-bold" dir="rtl">
                 «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»
               </p>
-              <p className="text-white/75 text-sm mt-1 italic">"The best of you are those who learn the Quran and teach it." — Sahih Bukhari</p>
+              <p className="text-white/65 text-xs mt-0.5 italic">"The best of you are those who learn the Quran and teach it." — Sahih Bukhari</p>
             </motion.div>
 
-            <motion.div {...fadeUp(0.28)} className="flex items-start gap-2 text-white/75 text-sm mb-6">
-              <MapPin className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+            <motion.div {...fadeUp(0.28)} className="flex items-start gap-2 text-white/65 text-xs mb-5">
+              <MapPin className="h-3.5 w-3.5 text-accent shrink-0 mt-0.5" />
               <span>Hasan Nagar, Ranga Reddy Dist., Telangana (Hyderabad) — 500052</span>
             </motion.div>
 
-            <motion.div {...fadeUp(0.32)} className="flex flex-wrap gap-4 mb-6">
+            <motion.div {...fadeUp(0.32)} className="flex flex-wrap gap-3 mb-5">
               <Link href="/courses">
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-bold text-base px-8 py-6 rounded-2xl shadow-lg shadow-accent/30 hover:shadow-xl hover:shadow-accent/40 transition-all hover:-translate-y-0.5">
-                  Explore Courses <ArrowRight className="h-4 w-4 ml-2" />
+                <Button className="bg-accent hover:bg-accent/90 text-white font-bold px-6 py-5 rounded-xl shadow-lg shadow-accent/30 hover:-translate-y-0.5 transition-all">
+                  Our Courses <ArrowRight className="h-4 w-4 ml-1" />
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="border-white/40 bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 text-base px-8 py-6 rounded-2xl font-bold transition-all hover:-translate-y-0.5">
+                <Button variant="outline" className="border-white/35 bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 px-6 py-5 rounded-xl font-bold transition-all hover:-translate-y-0.5">
                   Contact Us
                 </Button>
               </Link>
             </motion.div>
 
-            {/* Phone numbers */}
-            <motion.div {...fadeUp(0.38)} className="flex flex-wrap gap-5">
-              <a href="tel:9849132838" className="inline-flex items-center gap-2 text-white/70 hover:text-accent transition-colors text-sm font-medium">
-                <Phone className="h-4 w-4" /> 9849132838
+            <motion.div {...fadeUp(0.36)} className="flex gap-5">
+              <a href="tel:9849132838" className="inline-flex items-center gap-1.5 text-white/60 hover:text-accent transition-colors text-xs font-medium">
+                <Phone className="h-3.5 w-3.5" /> 9849132838
               </a>
-              <a href="tel:9701013912" className="inline-flex items-center gap-2 text-white/70 hover:text-accent transition-colors text-sm font-medium">
-                <Phone className="h-4 w-4" /> 9701013912
+              <a href="tel:9701013912" className="inline-flex items-center gap-1.5 text-white/60 hover:text-accent transition-colors text-xs font-medium">
+                <Phone className="h-3.5 w-3.5" /> 9701013912
               </a>
             </motion.div>
           </div>
-        </div>
 
-        {/* Right side image stack — desktop only */}
-        <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden lg:flex flex-col gap-2 p-4 pointer-events-none">
-          <div className="flex-1 rounded-2xl overflow-hidden opacity-50">
-            <img src={banner2} alt="" className="w-full h-full object-cover" />
-          </div>
-          <div className="flex-1 rounded-2xl overflow-hidden opacity-30">
-            <img src={banner3} alt="" className="w-full h-full object-cover" />
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════
-          STATS STRIP
-      ═══════════════════════════════════════════ */}
-      <section className="mb-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { number: "30+", label: "Years of Excellence", urdu: "برس کا تجربہ", icon: Award, gradient: "from-emerald-500 to-teal-600" },
-            { number: "150+", label: "Students Enrolled", urdu: "طالبات زیرِ تعلیم", icon: Users, gradient: "from-violet-500 to-purple-600" },
-            { number: "15+", label: "Hafiz-ul-Quran", urdu: "حافظاتِ قرآن", icon: BookOpen, gradient: "from-amber-500 to-orange-600" },
-            { number: "9+", label: "Alima Graduates", urdu: "فارغ التحصیل عالمات", icon: Star, gradient: "from-rose-500 to-pink-600" },
-          ].map((stat, i) => (
-            <motion.div
-              key={i}
-              {...fadeUp(i * 0.1)}
-              className="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-default"
-            >
-              <div className={cn("absolute inset-0 bg-gradient-to-br opacity-90", stat.gradient)} />
-              <div className="relative z-10 p-6 text-white text-center">
-                <stat.icon className="h-7 w-7 mx-auto mb-3 opacity-80" />
-                <div className="text-3xl md:text-4xl font-serif font-bold mb-1">{stat.number}</div>
-                <div className="text-sm font-semibold opacity-90">{stat.label}</div>
-                <div className="font-urdu text-xs opacity-75 mt-1" dir="rtl">{stat.urdu}</div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════
-          QUICK ACCESS — Redesigned vibrant grid
-      ═══════════════════════════════════════════ */}
-      <section className="mb-20">
-        <div className="text-center mb-10">
-          <motion.h2 {...fadeUp()} className="text-3xl md:text-4xl font-serif font-bold text-primary">Quick Access</motion.h2>
-          <motion.p {...fadeUp(0.1)} className="font-urdu text-xl text-accent mt-2" dir="rtl">فوری رسائی</motion.p>
-          <motion.div {...fadeUp(0.15)} className="h-1 w-16 bg-accent rounded-full mx-auto mt-4" />
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {[
-            { label: "Prayer Times", urdu: "نماز کے اوقات", icon: Clock, href: "/prayer-times", gradient: "from-teal-400 to-cyan-600", bg: "bg-teal-50" },
-            { label: "Dua & Hadith", urdu: "دعا و احادیث", icon: Book, href: "/knowledge", gradient: "from-violet-400 to-purple-600", bg: "bg-violet-50" },
-            { label: "Courses", urdu: "کلاسز", icon: GraduationCap, href: "/courses", gradient: "from-emerald-400 to-green-600", bg: "bg-emerald-50" },
-            { label: "Events", urdu: "تقریبات", icon: Calendar, href: "/events", gradient: "from-amber-400 to-orange-500", bg: "bg-amber-50" },
-            { label: "Announcements", urdu: "اعلانات", icon: Bell, href: "/", gradient: "from-rose-400 to-red-500", bg: "bg-rose-50" },
-            { label: "Teachers", urdu: "اساتذہ", icon: Users, href: "/teachers", gradient: "from-blue-400 to-indigo-600", bg: "bg-blue-50" },
-          ].map((shortcut, idx) => (
-            <motion.div key={idx} {...fadeUp(idx * 0.07)}>
-              <Link href={shortcut.href}>
-                <div className={cn("group flex flex-col items-center p-5 rounded-2xl border border-border/30 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 cursor-pointer text-center", shortcut.bg)}>
-                  <div className={cn("p-3.5 rounded-2xl mb-3 text-white bg-gradient-to-br shadow-md group-hover:scale-110 transition-transform duration-300", shortcut.gradient)}>
-                    <shortcut.icon className="h-6 w-6" />
-                  </div>
-                  <span className="text-sm font-bold text-foreground">{shortcut.label}</span>
-                  <span className="text-xs font-urdu text-muted-foreground mt-1" dir="rtl">{shortcut.urdu}</span>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════
-          DEPARTMENTS / COURSES OFFERED — from flyer
-      ═══════════════════════════════════════════ */}
-      <section className="mb-20">
-        <div className="text-center mb-10">
-          <motion.div {...fadeUp()}>
-            <Badge className="bg-primary/10 text-primary border-primary/20 mb-3 text-sm px-4 py-1.5">Our Programmes</Badge>
-          </motion.div>
-          <motion.h2 {...fadeUp(0.1)} className="text-3xl md:text-4xl font-serif font-bold text-primary mb-2">
-            Departments & Courses
-          </motion.h2>
-          <motion.p {...fadeUp(0.15)} className="font-urdu text-2xl text-accent" dir="rtl">شعبہ جات</motion.p>
-          <motion.div {...fadeUp(0.2)} className="h-1 w-16 bg-accent rounded-full mx-auto mt-4" />
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            {
-              num: "١",
-              title: "Hifz with Tajweed",
-              urdu: "شعبہ حفظ بالتجوید",
-              desc: "Memorisation of the Holy Quran with correct Tajweed rules under experienced female teachers.",
-              urduDesc: "تجوید کے اصولوں کے ساتھ قرآن مجید کا مکمل حفظ — تجربہ کار معلمات کی زیرِ نگرانی۔",
-              gradient: "from-emerald-500 to-teal-600",
-              glow: "shadow-emerald-100",
-              iconBg: "bg-emerald-50 border-emerald-100",
-            },
-            {
-              num: "٢",
-              title: "Nazra & Qaida",
-              urdu: "شعبہ ناظرہ و قاعدہ",
-              desc: "Foundational Quranic reading and Qaida for beginners of all ages — the first step towards Quran learning.",
-              urduDesc: "قاعدہ اور ناظرہ — ہر عمر کی ابتدائی طالبات کے لیے قرآن پڑھنے کی بنیادی تعلیم۔",
-              gradient: "from-violet-500 to-purple-600",
-              glow: "shadow-violet-100",
-              iconBg: "bg-violet-50 border-violet-100",
-            },
-            {
-              num: "٣",
-              title: "Alima Course (5 Years)",
-              urdu: "شعبہ عربی — عالمہ اول تا پنجم",
-              desc: "Comprehensive 5-year Islamic scholarship programme — Arabic, Quran, Hadith, Fiqh & Islamic Sciences. Admission after examination.",
-              urduDesc: "پانچ سالہ عالمہ کورس — عربی، قرآن، حدیث، فقہ۔\nنوٹ: داخلہ بعد از امتحان ہوگا۔",
-              gradient: "from-amber-500 to-orange-600",
-              glow: "shadow-amber-100",
-              iconBg: "bg-amber-50 border-amber-100",
-            },
-          ].map((dept, idx) => (
-            <motion.div key={idx} {...fadeUp(idx * 0.12)}>
-              <div className={cn(
-                "group relative bg-white rounded-3xl border p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 h-full shadow-md",
-                dept.glow, dept.iconBg
-              )}>
-                <div className={cn("absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r rounded-t-3xl", dept.gradient)} />
-                <div className="flex items-start gap-4 mb-5">
-                  <div className={cn("inline-flex items-center justify-center w-12 h-12 rounded-2xl text-white text-2xl font-bold font-urdu shrink-0 bg-gradient-to-br shadow-md", dept.gradient)}>
-                    {dept.num}
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-lg font-bold text-primary leading-tight">{dept.title}</h3>
-                    <p className="font-urdu text-accent text-base leading-loose mt-0.5" dir="rtl">{dept.urdu}</p>
-                  </div>
-                </div>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-3">{dept.desc}</p>
-                <p className="font-urdu text-muted-foreground text-sm leading-loose whitespace-pre-line" dir="rtl">{dept.urduDesc}</p>
-                <div className="mt-4 pt-4 border-t border-border/30">
-                  <Link href="/courses">
-                    <span className="text-xs font-semibold text-accent hover:underline cursor-pointer flex items-center gap-1">
-                      Learn more <ChevronRight className="h-3 w-3" />
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Note from flyer */}
-        <motion.div {...fadeUp(0.4)} className="mt-6 bg-accent/8 border border-accent/25 rounded-2xl px-7 py-5 flex gap-4 items-start">
-          <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-1" />
-          <div>
-            <p className="text-foreground font-semibold text-sm mb-1">Admissions Note</p>
-            <p className="text-muted-foreground text-sm">For the Alima Course (Year 1–5), admission is granted only after a qualifying examination.</p>
-            <p className="font-urdu text-accent text-base mt-1 leading-loose" dir="rtl">عالمہ اول تا پنجم میں داخلے بعد از امتحان ہی لیے جائیں گے۔</p>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* ═══════════════════════════════════════════
-          WHY CHOOSE US — Bold gradient cards
-      ═══════════════════════════════════════════ */}
-      <section className="mb-20">
-        <div className="text-center mb-12">
-          <motion.div {...fadeUp()}>
-            <Badge className="bg-accent/15 text-accent border-accent/30 mb-4 text-sm px-4 py-1.5">Our Strengths</Badge>
-          </motion.div>
-          <motion.h2 {...fadeUp(0.1)} className="text-3xl md:text-4xl font-serif font-bold text-primary mb-2">
-            Why Choose Ehya Ul Uloom Niswa?
-          </motion.h2>
-          <motion.p {...fadeUp(0.15)} className="font-urdu text-2xl text-accent" dir="rtl">
-            ہم احیاء العلوم نسواں کا انتخاب کیوں کریں؟
-          </motion.p>
-          <motion.div {...fadeUp(0.2)} className="h-1 w-16 bg-accent rounded-full mx-auto mt-4" />
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            {
-              title: "Expert Female Faculty",
-              urdu: "ماہر معلمات",
-              desc: "Qualified female Alimas lead our institution, creating a dedicated and comfortable environment for every girl.",
-              urduDesc: "مستند عالمات ہمارے ادارے کی رہنمائی کرتی ہیں، طالبات کے لیے پرسکون ماحول فراہم کرتی ہیں۔",
-              icon: Users,
-              gradient: "from-emerald-500 to-teal-600",
-              glow: "shadow-emerald-200",
-              iconBg: "bg-emerald-100",
-              iconColor: "text-emerald-600",
-            },
-            {
-              title: "Holistic Character Building",
-              urdu: "جامع تربیت",
-              desc: "Beyond academics — we nurture Tarbiyah, Taqwa, and Akhlaq so every student becomes a role model.",
-              urduDesc: "تعلیم کے ساتھ ساتھ تربیت، تقویٰ اور اخلاق پر خصوصی توجہ دی جاتی ہے۔",
-              icon: Sparkles,
-              gradient: "from-violet-500 to-purple-600",
-              glow: "shadow-violet-200",
-              iconBg: "bg-violet-100",
-              iconColor: "text-violet-600",
-            },
-            {
-              title: "Support for Deserving Students",
-              urdu: "مستحق طالبات کی مدد",
-              desc: "Fee concessions are available for genuinely poor students. We believe no deserving girl should be denied Islamic education.",
-              urduDesc: "غریب طالبات کے لیے فیس میں رعایت دستیاب ہے۔ کوئی بھی مستحق طالبہ تعلیم سے محروم نہ رہے۔",
-              icon: Heart,
-              gradient: "from-rose-500 to-pink-600",
-              glow: "shadow-rose-200",
-              iconBg: "bg-rose-100",
-              iconColor: "text-rose-600",
-            },
-          ].map((reason, idx) => (
-            <motion.div key={idx} {...fadeUp(idx * 0.12)}>
-              <div className={cn("group relative bg-white rounded-3xl border border-border/30 p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-400 overflow-hidden h-full", "shadow-lg", reason.glow)}>
-                {/* top color bar */}
-                <div className={cn("absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r rounded-t-3xl", reason.gradient)} />
-                {/* bg glow on hover */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-500 bg-gradient-to-br from-primary to-accent rounded-3xl" />
-
-                <div className={cn("inline-flex p-4 rounded-2xl mb-5", reason.iconBg)}>
-                  <reason.icon className={cn("h-8 w-8", reason.iconColor)} />
-                </div>
-                <h3 className="font-serif text-xl font-bold text-primary mb-1">{reason.title}</h3>
-                <p className="font-urdu text-accent text-lg mb-4 leading-relaxed" dir="rtl">{reason.urdu}</p>
-                <p className="text-muted-foreground leading-relaxed text-sm mb-3">{reason.desc}</p>
-                <p className="font-urdu text-muted-foreground text-sm leading-loose" dir="rtl">{reason.urduDesc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════
-          MISSION — Bento-style split layout
-      ═══════════════════════════════════════════ */}
-      <section className="mb-20">
-        <div className="grid lg:grid-cols-5 gap-6">
-          {/* Image */}
-          <motion.div {...fadeLeft()} className="lg:col-span-2 relative rounded-3xl overflow-hidden shadow-2xl min-h-[400px]">
-            <img src={banner2} alt="Students studying" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6">
-              <div className="bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/20">
-                <p className="text-white font-serif text-lg italic mb-2">"Knowledge is a light that Allah throws into the heart."</p>
-                <p className="text-accent text-sm font-semibold">— Imam Malik (RA)</p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right side bento blocks */}
-          <div className="lg:col-span-3 grid grid-cols-1 gap-4">
-            <motion.div {...fadeUp(0.1)}>
-              <div className="bg-primary text-primary-foreground rounded-3xl p-8">
-                <h2 className="font-serif text-2xl md:text-3xl font-bold mb-3">Our Mission</h2>
-                <p className="text-primary-foreground/80 leading-relaxed mb-4">
-                  Empowering the next generation of Muslim women with authentic Islamic knowledge, character, and purpose.
-                </p>
-                <p className="font-urdu text-accent text-xl leading-loose" dir="rtl">
-                  ہمارا مشن: اگلی نسل کی مسلم خواتین کو اسلامی علم، کردار اور مقصد سے آراستہ کرنا۔
-                </p>
-              </div>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Right: stats + image stack */}
+          <div className="hidden lg:flex flex-col gap-3 p-6 justify-center">
+            {/* Stats 2×2 */}
+            <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: BookOpen, title: "Sacred Knowledge", desc: "Quran, Hadith & Fiqh", ur: "قرآن، حدیث و فقہ", color: "bg-emerald-500", bg: "bg-emerald-50 border-emerald-100" },
-                { icon: ShieldCheck, title: "Character Building", desc: "Taqwa & Akhlaq", ur: "تقویٰ اور اخلاق", color: "bg-amber-500", bg: "bg-amber-50 border-amber-100" },
-                { icon: Globe, title: "Ummah Service", desc: "Leaders & Scholars", ur: "علماء اور قائدین", color: "bg-violet-500", bg: "bg-violet-50 border-violet-100" },
-              ].map((item, i) => (
-                <motion.div key={i} {...fadeUp(0.2 + i * 0.1)}>
-                  <div className={cn("rounded-2xl border p-5 text-center hover:-translate-y-1 hover:shadow-md transition-all duration-300", item.bg)}>
-                    <div className={cn("inline-flex p-3 rounded-xl text-white mb-3", item.color)}>
-                      <item.icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-bold text-foreground text-sm mb-1">{item.title}</h3>
-                    <p className="text-xs text-muted-foreground">{item.desc}</p>
-                    <p className="font-urdu text-xs text-accent mt-1" dir="rtl">{item.ur}</p>
+                { num: "30+", label: "Years of Excellence", urdu: "برس کا تجربہ", gradient: "from-emerald-500 to-teal-600" },
+                { num: "150+", label: "Students Enrolled", urdu: "طالبات زیرِ تعلیم", gradient: "from-violet-500 to-purple-600" },
+                { num: "15+", label: "Hafiz-ul-Quran", urdu: "حافظاتِ قرآن", gradient: "from-amber-500 to-orange-600" },
+                { num: "9+", label: "Alima Graduates", urdu: "فارغ التحصیل عالمات", gradient: "from-rose-500 to-pink-600" },
+              ].map((s, i) => (
+                <motion.div key={i} {...fadeUp(0.15 + i * 0.07)}
+                  className="relative rounded-2xl overflow-hidden text-center py-4 px-3 shadow-lg"
+                >
+                  <div className={cn("absolute inset-0 bg-gradient-to-br opacity-90", s.gradient)} />
+                  <div className="relative z-10 text-white">
+                    <div className="text-2xl font-serif font-bold">{s.num}</div>
+                    <div className="text-xs font-semibold opacity-90 leading-tight mt-0.5">{s.label}</div>
+                    <div className="font-urdu text-xs opacity-70 mt-0.5" dir="rtl">{s.urdu}</div>
                   </div>
                 </motion.div>
               ))}
             </div>
-
-            <motion.div {...fadeUp(0.4)}>
-              <div className="bg-accent/10 border border-accent/20 rounded-3xl p-6 font-urdu" dir="rtl">
-                <Flame className="h-5 w-5 text-accent mb-2 ml-auto" />
-                <p className="text-lg text-foreground leading-loose">
-                  ہمارا مشن اعلیٰ معیار کی اسلامی تعلیم فراہم کرنا ہے۔ ہم مستحق طالبات کو فیس میں رعایت دیتے ہیں تاکہ کوئی بھی محروم نہ رہے۔
-                </p>
-              </div>
+            {/* Image */}
+            <motion.div {...fadeUp(0.4)} className="relative rounded-2xl overflow-hidden h-32 shadow-lg opacity-60">
+              <img src={banner2} alt="" className="w-full h-full object-cover" />
             </motion.div>
           </div>
         </div>
-      </section>
 
-      {/* ═══════════════════════════════════════════
-          FOUNDER TRIBUTE — Cinematic dark
-      ═══════════════════════════════════════════ */}
-      <section className="mb-20 relative rounded-[2rem] overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={banner3} alt="" className="w-full h-full object-cover opacity-20" />
-          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/97 to-primary/90" />
-        </div>
-        <div className="absolute top-0 right-0 w-80 h-80 bg-accent/10 rounded-full -mr-40 -mt-40 blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full -ml-40 -mb-40 blur-3xl" />
-
-        <div className="relative z-10 p-10 md:p-16">
-          <div className="grid md:grid-cols-12 gap-12 items-center">
-            <div className="md:col-span-4 space-y-6">
-              <div className="inline-flex p-3 bg-accent/20 rounded-2xl border border-accent/30">
-                <Sparkles className="h-8 w-8 text-accent" />
-              </div>
-              <h2 className="text-3xl md:text-4xl font-serif font-bold text-white leading-tight">
-                A Legacy of Simplicity & Dedication
-              </h2>
-              <div className="w-12 h-1 bg-accent rounded-full" />
-              <blockquote className="text-lg text-white/80 font-serif italic border-l-2 border-accent pl-4">
-                "My only goal is to serve the Ummah and preserve the light of knowledge."
-              </blockquote>
-              <div>
-                <p className="text-white font-bold text-lg">Mufti Imamuddin Jaami'i</p>
-                <p className="text-accent font-medium">Founder & Visionary · 1995</p>
-              </div>
+        {/* Mobile stats strip */}
+        <div className="lg:hidden relative z-10 grid grid-cols-4 border-t border-white/10">
+          {[
+            { num: "30+", label: "Years" },
+            { num: "150+", label: "Students" },
+            { num: "15+", label: "Hafiz" },
+            { num: "9+", label: "Alima" },
+          ].map((s, i) => (
+            <div key={i} className="text-center py-4 border-r border-white/10 last:border-r-0">
+              <div className="text-xl font-serif font-bold text-accent">{s.num}</div>
+              <div className="text-xs text-white/70">{s.label}</div>
             </div>
-
-            <div className="md:col-span-8">
-              <div className="bg-white/5 backdrop-blur-md rounded-3xl border border-white/10 p-8 md:p-10 shadow-2xl">
-                <p className="text-lg text-primary-foreground/90 leading-relaxed mb-6">
-                  Founded by <span className="font-bold text-accent">Mufti Imamuddin Jaami'i</span> in 1995,
-                  Ehya Ul Uloom Niswa is the fruit of a lifetime of dedication. Despite humble village origins
-                  and limited means, he traveled across multiple states, sacrificing personal comfort to master
-                  Islamic sciences. His life embodies profound simplicity and an unwavering commitment to the Muslim Ummah.
-                </p>
-                <div className="h-px bg-white/10 mb-6" />
-                <div className="font-urdu space-y-3" dir="rtl">
-                  <p className="text-2xl text-accent font-bold leading-loose">خدمتِ امت اور سادگی کا نمونہ</p>
-                  <p className="text-lg text-primary-foreground/85 leading-loose">
-                    مفتی امام الدین جمیعی کی زندگی سادگی، تقویٰ اور انتھک محنت کی روشن مثال ہے۔ 1995 میں اس ادارے کی بنیاد رکھ کر انہوں نے امتِ مسلمہ کی خدمت کا بیڑا اٹھایا — محدود وسائل کے باوجود کئی ریاستوں کا سفر کیا اور اپنی پوری زندگی علمِ دین کے لیے وقف کر دی۔
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════
-          FEE STRUCTURE CTA — Eye-catching split
-      ═══════════════════════════════════════════ */}
-      <section className="mb-20">
-        <motion.div {...fadeUp()} className="relative rounded-3xl overflow-hidden shadow-2xl">
-          {/* Background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-amber-500 via-accent to-amber-600" />
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNCI+PHBhdGggZD0iTTM2IDM0di00aC0ydjRoLTR2Mmg0djRoMnYtNGg0di0yaC00em0wLTMwVjBoLTJ2NGgtNHYyaDR2NGgyVjZoNFY0aC00ek02IDM0di00SDR2NGgNdjJoNHY0aDJWNGg0di0ySDZ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-20" />
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-2xl" />
+      {/* ── DEPARTMENTS + CONTACT combined ── */}
+      <section className="grid lg:grid-cols-3 gap-5 mb-6">
 
-          <div className="relative z-10 grid md:grid-cols-2">
-            <div className="p-10 md:p-14">
-              <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 mb-6">
-                <IndianRupee className="h-4 w-4 text-white" />
-                <span className="text-sm font-bold text-white uppercase tracking-widest">Admissions Open</span>
-              </div>
-              <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-3 leading-tight">
-                Fee Structure<br />& Admissions
-              </h2>
-              <p className="font-urdu text-2xl text-white/90 mb-5 leading-relaxed" dir="rtl">
-                فیس اور داخلے کی معلومات
-              </p>
-              <p className="text-white/85 leading-relaxed mb-2">
-                Our programmes are offered at an accessible fee. Contact us for the current schedule.
-                Fee concessions available for genuinely poor families.
-              </p>
-              <p className="font-urdu text-white/80 text-base leading-relaxed" dir="rtl">
-                واقعی غریب گھرانوں کے لیے فیس میں رعایت دستیاب ہے۔
-              </p>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-sm border-l border-white/20 p-10 md:p-14 flex flex-col justify-center gap-5">
-              {[
-                { icon: BookOpen, text: "Hifz, Nazra, Dars-e-Nizami & more", ur: "حفظ، ناظرہ، درسِ نظامی اور مزید" },
-                { icon: Clock, text: "Mon–Sat · 9 AM – 4 PM", ur: "پیر تا ہفتہ · صبح ۹ تا شام ۴" },
-                { icon: ShieldCheck, text: "Fee concession for poor students", ur: "غریب طالبات کے لیے فیس میں رعایت" },
-              ].map((pt, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <div className="bg-white/20 rounded-lg p-2 shrink-0">
-                    <pt.icon className="h-4 w-4 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-white font-semibold text-sm">{pt.text}</p>
-                    <p className="font-urdu text-white/75 text-xs mt-0.5" dir="rtl">{pt.ur}</p>
-                  </div>
+        {/* Departments — 3 compact cards */}
+        {[
+          {
+            num: "١",
+            title: "Hifz with Tajweed",
+            urdu: "شعبہ حفظ بالتجوید",
+            note: "Full Quran memorisation with Tajweed rules.",
+            noteUrdu: "قرآن مجید کا مکمل حفظ بالتجوید۔",
+            gradient: "from-emerald-500 to-teal-600",
+            border: "border-emerald-100",
+            bg: "bg-emerald-50/60",
+          },
+          {
+            num: "٢",
+            title: "Nazra & Qaida",
+            urdu: "شعبہ ناظرہ و قاعدہ",
+            note: "Foundational Quran reading for all ages.",
+            noteUrdu: "قاعدہ و ناظرہ — ابتدائی طالبات کے لیے۔",
+            gradient: "from-violet-500 to-purple-600",
+            border: "border-violet-100",
+            bg: "bg-violet-50/60",
+          },
+          {
+            num: "٣",
+            title: "Alima Course (5 Yrs)",
+            urdu: "شعبہ عربی — عالمہ کورس",
+            note: "5-year Islamic scholarship. Admission after exam.",
+            noteUrdu: "پانچ سالہ کورس — داخلہ بعد از امتحان۔",
+            gradient: "from-amber-500 to-orange-600",
+            border: "border-amber-100",
+            bg: "bg-amber-50/60",
+          },
+        ].map((dept, idx) => (
+          <motion.div key={idx} {...fadeUp(idx * 0.1)}>
+            <div className={cn(
+              "relative rounded-2xl border p-5 h-full shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300",
+              dept.border, dept.bg
+            )}>
+              <div className={cn("absolute top-0 left-0 right-0 h-1 bg-gradient-to-r rounded-t-2xl", dept.gradient)} />
+              <div className="flex items-center gap-3 mb-3">
+                <div className={cn("inline-flex items-center justify-center w-9 h-9 rounded-xl text-white text-xl font-bold font-urdu shrink-0 bg-gradient-to-br shadow", dept.gradient)}>
+                  {dept.num}
                 </div>
-              ))}
-
-              <div className="flex flex-col gap-3 pt-2">
-                <Link href="/fees">
-                  <Button size="lg" className="bg-white text-amber-600 hover:bg-white/90 font-bold shadow-lg w-full hover:-translate-y-0.5 transition-all">
-                    <IndianRupee className="h-4 w-4 mr-2" />
-                    View Fee Details
-                  </Button>
+                <div>
+                  <h3 className="font-serif text-base font-bold text-primary leading-tight">{dept.title}</h3>
+                  <p className="font-urdu text-accent text-sm leading-snug" dir="rtl">{dept.urdu}</p>
+                </div>
+              </div>
+              <p className="text-muted-foreground text-xs leading-relaxed mb-1">{dept.note}</p>
+              <p className="font-urdu text-muted-foreground text-xs leading-relaxed" dir="rtl">{dept.noteUrdu}</p>
+              <div className="mt-3 pt-3 border-t border-border/25">
+                <Link href="/courses">
+                  <span className="text-xs font-semibold text-accent hover:underline cursor-pointer flex items-center gap-0.5">
+                    Details <ChevronRight className="h-3 w-3" />
+                  </span>
                 </Link>
-                <a href="tel:9849132838" className="w-full">
-                  <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/15 font-bold w-full hover:-translate-y-0.5 transition-all">
-                    <Phone className="h-4 w-4 mr-2" />
-                    Call: 9849132838
-                  </Button>
-                </a>
               </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        ))}
       </section>
 
-      {/* ═══════════════════════════════════════════
-          CAMPUS LIFE — Full-bleed image gallery
-      ═══════════════════════════════════════════ */}
-      <section className="mb-20">
-        <div className="text-center mb-10">
-          <motion.h2 {...fadeUp()} className="text-3xl md:text-4xl font-serif font-bold text-primary">Campus Life</motion.h2>
-          <motion.p {...fadeUp(0.1)} className="font-urdu text-xl text-accent mt-2" dir="rtl">کیمپس کی زندگی</motion.p>
-          <motion.p {...fadeUp(0.15)} className="text-muted-foreground mt-2">Glimpses into our vibrant Islamic learning environment.</motion.p>
-          <motion.div {...fadeUp(0.2)} className="h-1 w-16 bg-accent rounded-full mx-auto mt-4" />
-        </div>
+      {/* ── INFO ROW: Admission note + Contact + Fees ── */}
+      <motion.div {...fadeUp(0.2)} className="grid md:grid-cols-3 gap-4 mb-2">
 
-        <div className="grid md:grid-cols-2 gap-6 mb-16">
-          {[
-            { src: libraryImg, title: "Comprehensive Library", urdu: "ادارے کی لائبریری", badge: "Library" },
-            { src: activityImg, title: "Islamic Environment", urdu: "اسلامی ماحول", badge: "Campus" },
-          ].map((img, i) => (
-            <motion.div key={i} {...fadeUp(i * 0.15)}>
-              <div className="group relative rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 aspect-video border border-border/30">
-                <img src={img.src} alt={img.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-accent text-white border-0 font-semibold">{img.badge}</Badge>
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <p className="text-white font-serif text-xl font-bold">{img.title}</p>
-                  <p className="text-accent font-urdu text-base mt-1" dir="rtl">{img.urdu}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════
-          ANNOUNCEMENTS — Colourful card grid
-      ═══════════════════════════════════════════ */}
-      <section className="mb-16">
-        <div className="flex items-end justify-between mb-10">
+        {/* Admission note */}
+        <div className="bg-accent/8 border border-accent/20 rounded-2xl px-5 py-4 flex gap-3 items-start">
+          <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" />
           <div>
-            <motion.h2 {...fadeUp()} className="text-3xl md:text-4xl font-serif font-bold text-primary">Latest Announcements</motion.h2>
-            <motion.p {...fadeUp(0.1)} className="font-urdu text-xl text-accent mt-1" dir="rtl">تازہ اعلانات</motion.p>
-            <motion.div {...fadeUp(0.15)} className="h-1 w-16 bg-accent rounded-full mt-4" />
+            <p className="text-sm font-semibold text-foreground mb-0.5">Admission Note</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">Alima Course admission granted only after a qualifying examination.</p>
+            <p className="font-urdu text-accent text-sm mt-1 leading-loose" dir="rtl">عالمہ کورس میں داخلہ بعد از امتحان۔</p>
           </div>
-          <Link href="/events">
-            <Button variant="ghost" className="text-primary font-semibold hover:text-accent gap-1">
-              View All <ChevronRight className="h-4 w-4" />
-            </Button>
-          </Link>
         </div>
 
-        {isLoading ? (
-          <div className="grid md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-48 bg-muted rounded-2xl animate-pulse" />
-            ))}
+        {/* Contact */}
+        <div className="bg-primary/5 border border-primary/15 rounded-2xl px-5 py-4">
+          <p className="text-sm font-bold text-primary mb-2 flex items-center gap-1.5">
+            <Phone className="h-4 w-4" /> Contact Us · <span className="font-urdu text-accent">رابطہ کریں</span>
+          </p>
+          <a href="tel:9849132838" className="block text-sm text-foreground hover:text-accent transition-colors font-medium mb-1">9849132838</a>
+          <a href="tel:9701013912" className="block text-sm text-foreground hover:text-accent transition-colors font-medium mb-2">9701013912</a>
+          <p className="text-xs text-muted-foreground flex items-start gap-1">
+            <MapPin className="h-3.5 w-3.5 text-accent shrink-0 mt-0.5" />
+            Hasan Nagar, Hyderabad — 500052
+          </p>
+        </div>
+
+        {/* Fee CTA */}
+        <div className="relative rounded-2xl overflow-hidden shadow-sm">
+          <div className="absolute inset-0 bg-gradient-to-br from-amber-500 to-accent" />
+          <div className="relative z-10 px-5 py-4 h-full flex flex-col justify-between">
+            <div>
+              <p className="text-white font-bold text-sm mb-0.5 flex items-center gap-1.5">
+                <IndianRupee className="h-4 w-4" /> Fee Structure
+              </p>
+              <p className="font-urdu text-white/90 text-base leading-relaxed" dir="rtl">فیس اور داخلے کی معلومات</p>
+              <p className="text-white/80 text-xs mt-1">Concessions available for deserving students.</p>
+              <p className="font-urdu text-white/80 text-xs mt-0.5" dir="rtl">مستحق طالبات کے لیے رعایت دستیاب ہے۔</p>
+            </div>
+            <Link href="/fees">
+              <Button size="sm" className="mt-3 bg-white text-accent hover:bg-white/90 font-bold rounded-full px-4 text-xs shadow w-full">
+                View Fee Structure <ArrowRight className="h-3 w-3 ml-1" />
+              </Button>
+            </Link>
           </div>
-        ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {announcements?.length === 0 ? (
-              <div className="col-span-full text-center py-16 bg-secondary/30 rounded-3xl border border-dashed border-border">
-                <Bell className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
-                <p className="text-muted-foreground font-medium">No announcements at the moment.</p>
-              </div>
-            ) : (
-              announcements?.map((announcement, idx) => (
-                <motion.div key={announcement.id} {...fadeUp(idx * 0.1)}>
-                  <Card className="group border-border/40 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 rounded-2xl overflow-hidden h-full">
-                    <div className="h-1.5 bg-gradient-to-r from-primary to-accent" />
-                    <CardHeader className="pb-2">
-                      <div className="flex items-center gap-2 text-sm text-accent font-semibold mb-2">
-                        <Calendar className="h-4 w-4" />
-                        {announcement.date ? format(new Date(announcement.date), 'MMMM d, yyyy') : 'Recent'}
-                      </div>
-                      <CardTitle className="font-serif text-lg text-primary leading-snug group-hover:text-accent transition-colors">
-                        {announcement.title}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground line-clamp-3 leading-relaxed text-sm">
-                        {announcement.content}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))
-            )}
-          </div>
-        )}
-      </section>
+        </div>
+
+      </motion.div>
 
     </Layout>
   );
