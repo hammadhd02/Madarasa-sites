@@ -1,10 +1,10 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
   BookOpen, GraduationCap, Calendar, Users, Mail, Home,
-  Sparkles, BadgeDollarSign,
+  Sparkles, BadgeDollarSign, MoreVertical,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import logoImg from "@/assets/logo.png";
 
@@ -24,79 +24,140 @@ const navItems = [
 ];
 
 export function Layout({ children }: LayoutProps) {
+  const [open, setOpen] = useState(false);
   const [location] = useLocation();
+
+  function handleNavClick() {
+    setOpen(false);
+  }
 
   return (
     <div className="min-h-screen flex bg-background font-sans">
       <div className="absolute inset-0 bg-pattern pointer-events-none z-0" />
 
       {/* ── LEFT SIDEBAR ── */}
-      <aside className="fixed top-0 left-0 h-screen w-56 z-50 flex flex-col bg-primary shadow-2xl">
+      <div className="fixed top-0 left-0 h-screen z-50 flex">
 
-        {/* Logo block */}
-        <Link href="/">
-          <div className="flex flex-col items-center gap-2 px-4 py-6 border-b border-white/15 cursor-pointer hover:bg-white/5 transition-colors">
-            <div className="bg-white p-1.5 rounded-xl shadow-md border border-primary/10">
-              <img src={logoImg} alt="Madrasa Logo" className="h-12 w-12 object-contain" />
+        {/* Collapsed strip — always visible */}
+        <div className="w-12 h-full bg-primary flex flex-col items-center py-4 gap-4 shadow-2xl">
+          {/* Logo icon */}
+          <Link href="/" onClick={handleNavClick}>
+            <div className="bg-white p-0.5 rounded-lg shadow cursor-pointer hover:scale-105 transition-transform">
+              <img src={logoImg} alt="Logo" className="h-8 w-8 object-contain" />
             </div>
-            <div className="text-center">
-              <span className="block font-serif text-sm font-bold text-white leading-tight">
-                Ehya Ul Uloom Niswa
-              </span>
-              <span className="block font-urdu text-xs text-white/70 leading-relaxed mt-0.5" dir="rtl">
-                جامعہ اسلامیہ احیاء العلوم نسواں
-              </span>
-            </div>
-          </div>
-        </Link>
+          </Link>
 
-        {/* Nav links */}
-        <nav className="flex-1 overflow-y-auto py-3">
-          {navItems.map((item) => {
-            const isActive = location === item.href;
-            return (
-              <Link key={item.href} href={item.href}>
-                <div
-                  className={cn(
-                    "flex items-center gap-3 mx-2 px-3 py-2.5 rounded-xl cursor-pointer transition-all duration-150 group",
-                    isActive
-                      ? "bg-accent/25 border border-accent/40"
-                      : "hover:bg-white/10 border border-transparent"
-                  )}
-                  data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
-                >
-                  <div className={cn(
-                    "p-1.5 rounded-lg shrink-0 transition-colors",
-                    isActive ? "bg-accent text-primary" : "bg-white/10 text-white group-hover:bg-accent group-hover:text-primary"
-                  )}>
+          {/* 3-dot toggle */}
+          <button
+            onClick={() => setOpen((v) => !v)}
+            data-testid="three-dot-menu-button"
+            aria-label="Toggle navigation"
+            className={cn(
+              "mt-1 flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-200",
+              open
+                ? "bg-accent border-accent text-primary rotate-90"
+                : "bg-white/10 border-white/20 text-white hover:bg-white/20"
+            )}
+          >
+            <MoreVertical className="h-4 w-4" />
+          </button>
+
+          {/* Mini icon links (always visible in strip) */}
+          <div className="flex flex-col items-center gap-1 mt-2">
+            {navItems.map((item) => {
+              const isActive = location === item.href;
+              return (
+                <Link key={item.href} href={item.href} onClick={handleNavClick}>
+                  <div
+                    title={item.label}
+                    className={cn(
+                      "w-8 h-8 flex items-center justify-center rounded-lg cursor-pointer transition-all duration-150",
+                      isActive
+                        ? "bg-accent text-primary"
+                        : "text-white/60 hover:bg-white/15 hover:text-white"
+                    )}
+                  >
                     <item.icon className="h-3.5 w-3.5" />
                   </div>
-                  <div className="flex flex-col min-w-0">
-                    <span className={cn(
-                      "text-sm font-medium leading-tight truncate",
-                      isActive ? "text-accent font-semibold" : "text-white/90"
-                    )}>{item.label}</span>
-                    <span className="font-urdu text-[10px] text-white/50 leading-snug truncate" dir="rtl">
-                      {item.labelUrdu}
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Footer info */}
-        <div className="px-4 py-4 border-t border-white/15 text-center">
-          <p className="text-white/40 text-[10px] leading-relaxed">
-            Hasan Nagar, Hyderabad<br />
-            9849132838 · 9701013912
-          </p>
+                </Link>
+              );
+            })}
+          </div>
         </div>
-      </aside>
 
-      {/* ── MAIN AREA (offset by sidebar) ── */}
-      <div className="flex-1 flex flex-col ml-56 relative z-10">
+        {/* Expanded panel — slides in when open */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: 200, opacity: 1 }}
+              exit={{ width: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: "easeInOut" }}
+              className="h-full bg-primary border-l border-white/10 overflow-hidden shadow-2xl flex flex-col"
+            >
+              {/* Header */}
+              <div className="px-4 py-5 border-b border-white/15 shrink-0">
+                <p className="font-serif text-sm font-bold text-white whitespace-nowrap leading-tight">
+                  Ehya Ul Uloom Niswa
+                </p>
+                <p className="font-urdu text-xs text-white/60 mt-0.5 whitespace-nowrap" dir="rtl">
+                  جامعہ اسلامیہ احیاء العلوم نسواں
+                </p>
+              </div>
+
+              {/* Nav links */}
+              <nav className="flex-1 overflow-y-auto py-3">
+                {navItems.map((item) => {
+                  const isActive = location === item.href;
+                  return (
+                    <Link key={item.href} href={item.href}>
+                      <div
+                        onClick={handleNavClick}
+                        className={cn(
+                          "flex items-center gap-3 mx-2 px-3 py-2.5 rounded-xl cursor-pointer transition-all duration-150 group whitespace-nowrap",
+                          isActive
+                            ? "bg-accent/25 border border-accent/40"
+                            : "hover:bg-white/10 border border-transparent"
+                        )}
+                        data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
+                      >
+                        <div className={cn(
+                          "p-1.5 rounded-lg shrink-0 transition-colors",
+                          isActive
+                            ? "bg-accent text-primary"
+                            : "bg-white/10 text-white group-hover:bg-accent group-hover:text-primary"
+                        )}>
+                          <item.icon className="h-3.5 w-3.5" />
+                        </div>
+                        <div className="flex flex-col min-w-0">
+                          <span className={cn(
+                            "text-sm font-medium leading-tight",
+                            isActive ? "text-accent font-semibold" : "text-white/90"
+                          )}>{item.label}</span>
+                          <span className="font-urdu text-[10px] text-white/50 leading-snug" dir="rtl">
+                            {item.labelUrdu}
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              {/* Bottom info */}
+              <div className="px-4 py-3 border-t border-white/15 shrink-0">
+                <p className="text-white/40 text-[10px] leading-relaxed whitespace-nowrap">
+                  Hasan Nagar, Hyderabad<br />
+                  9849132838 · 9701013912
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* ── MAIN AREA (offset by collapsed strip) ── */}
+      <div className="flex-1 flex flex-col ml-12 relative z-10">
         <main className="flex-1 container mx-auto px-6 py-8">
           <motion.div
             key={location}
