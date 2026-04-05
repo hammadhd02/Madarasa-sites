@@ -79,6 +79,99 @@ export default function Home() {
       </motion.div>
 
       {/* ══════════════════════════════════════════
+          MADRASA TITLE PAGE
+      ══════════════════════════════════════════ */}
+      <motion.div
+        {...fadeUp(0)}
+        className="relative rounded-3xl overflow-hidden mb-6 shadow-2xl"
+        data-testid="madrasa-title-card"
+      >
+        {/* Background layers */}
+        <div className="absolute inset-0">
+          <img src={banner1} alt="" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/97 via-primary/93 to-primary/85" />
+        </div>
+        {/* Decorative glow orbs */}
+        <div className="absolute top-0 right-0 w-80 h-80 bg-accent/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/8 rounded-full -ml-24 -mb-24 blur-2xl pointer-events-none" />
+        {/* Bismillah watermark */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+          <span className="font-urdu text-white/[0.03] text-[12rem] leading-none">﷽</span>
+        </div>
+
+        <div className="relative z-10 px-8 md:px-16 py-10 md:py-14">
+          <div className="flex flex-col items-center text-center">
+
+            {/* Star divider top */}
+            <motion.div {...fadeUp(0.05)} className="flex items-center gap-3 mb-6">
+              <div className="h-px w-16 bg-accent/50" />
+              <Star className="h-4 w-4 text-accent fill-accent" />
+              <div className="h-px w-16 bg-accent/50" />
+            </motion.div>
+
+            {/* Big Urdu title */}
+            <motion.h1 {...fadeUp(0.1)} className="font-urdu text-4xl md:text-6xl font-bold text-white leading-[1.6] mb-2" dir="rtl">
+              جامعہ اسلامیہ احیاء العلوم (نسواں)
+            </motion.h1>
+
+            {/* English title */}
+            <motion.p {...fadeUp(0.15)} className="font-serif text-xl md:text-3xl font-bold text-accent tracking-wide mb-4">
+              Jamia Islamia Ehya-ul-Uloom Niswa
+            </motion.p>
+
+            {/* Regd & Est. badges */}
+            <motion.div {...fadeUp(0.2)} className="flex flex-wrap items-center justify-center gap-3 mb-6">
+              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-white/85 text-sm font-semibold px-4 py-1.5 rounded-full backdrop-blur-sm">
+                Regd. No. 5598/96
+              </span>
+              <span className="inline-flex items-center gap-1.5 bg-accent/20 border border-accent/40 text-accent text-sm font-bold px-4 py-1.5 rounded-full">
+                <Star className="h-3 w-3 fill-accent" /> Est. 1995
+              </span>
+              <span className="font-urdu inline-flex items-center bg-white/10 border border-white/20 text-white/85 text-sm px-4 py-1.5 rounded-full backdrop-blur-sm">
+                بانی: مفتی امام الدین جمیعی
+              </span>
+            </motion.div>
+
+            {/* Divider */}
+            <motion.div {...fadeUp(0.22)} className="flex items-center gap-3 mb-6 w-full max-w-sm">
+              <div className="h-px flex-1 bg-accent/30" />
+              <BookOpen className="h-4 w-4 text-accent" />
+              <div className="h-px flex-1 bg-accent/30" />
+            </motion.div>
+
+            {/* Address & phones */}
+            <motion.div {...fadeUp(0.25)} className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 mb-6">
+              <div className="flex items-center gap-2 text-white/75 text-sm">
+                <Globe className="h-4 w-4 text-accent shrink-0" />
+                <span>Hasan Nagar, Ranga Reddy Dist., Telangana — 500052</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <a href="tel:9849132838" className="flex items-center gap-1.5 text-white/75 hover:text-accent transition-colors text-sm font-medium">
+                  <Phone className="h-3.5 w-3.5" /> 9849132838
+                </a>
+                <span className="text-white/30">·</span>
+                <a href="tel:9701013912" className="flex items-center gap-1.5 text-white/75 hover:text-accent transition-colors text-sm font-medium">
+                  <Phone className="h-3.5 w-3.5" /> 9701013912
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Urdu address */}
+            <motion.p {...fadeUp(0.28)} className="font-urdu text-white/60 text-sm leading-loose" dir="rtl">
+              حسن نگر، ضلع رنگا ریڈی، تلنگانہ (حیدرآباد) — 500052
+            </motion.p>
+
+            {/* Bottom star divider */}
+            <motion.div {...fadeUp(0.3)} className="flex items-center gap-3 mt-6">
+              <div className="h-px w-16 bg-accent/50" />
+              <Star className="h-4 w-4 text-accent fill-accent" />
+              <div className="h-px w-16 bg-accent/50" />
+            </motion.div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* ══════════════════════════════════════════
           TAARUF — جامعہ کا مختصر تعارف
       ══════════════════════════════════════════ */}
       <section className="mb-8">
